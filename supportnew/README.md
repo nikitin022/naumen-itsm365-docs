@@ -1,0 +1,163 @@
+# Naumen Support New — оглавление
+
+- [ITSM 365.Support](ITSM_365_SupportNew.md)
+- [Быстрый старт](QS/Quick_Start_00.md) — 5 стр.
+  - [Наполнение оргструктуры](QS/Quick_Start_1.md)
+  - [Настройка правил для расчета времени на решение заявок](QS/Quick_Start_2.md)
+  - [Настройка оповещений по email и уведомлений в интерфейсе](QS/Quick_Start_3.md)
+  - [Настройка регистрации заявок по почте](QS/Quick_Start_4.md)
+  - [Регистрация заявки](QS/Quick_Start_5.md)
+- [Каталог услуг и договоры](service_catalog/service_catalog.md) — 2 стр.
+  - [Договор](service_catalog/agreement.md)
+  - [Услуга](service_catalog/servis.md)
+- [Заявки](request/Inc_00.md) — 6 стр.
+  - [Регистрация заявки](request/Inc_1.md)
+  - [Список заявок и карточка заявки](request/Inc_6.md)
+  - [Прием и обработка заявок](request/Inc_2.md)
+  - [Выполнение заявки](request/Inc_3.md)
+  - [Закрытие заявки](request/Inc_4.md)
+  - [Работа с массовыми заявками](request/Inc_7_mass.md)
+- [Задачи](tasks/task_00.md) — 4 стр.
+  - [Создание задачи](tasks/task_01.md)
+  - [Список задач и карточка задачи](tasks/task_04.md)
+  - [Выполнение задачи](tasks/task_02.md)
+  - [Закрытие или возобновление задачи](tasks/task_03.md)
+- [Изменения](changes/rfc_00.md) — 4 стр.
+  - [Создание изменения](changes/rfc_1.md)
+  - [Список изменений и карточка изменения](changes/rfc_4.md)
+  - [Планирование изменения](changes/rfc_2.md)
+  - [Работы по изменению](changes/rfc_3.md)
+- [Проблемы](prb/PRB_00.md) — 5 стр.
+  - [Создание проблемы](prb/PRB_1.md)
+  - [Список проблем и карточка проблемы](prb/PRB_6.md)
+  - [Диагностика проблемы](prb/PRB_2.md)
+  - [Приостановка и возобновление работ по проблеме](prb/PRB_3.md)
+  - [Решение проблемы](prb/PRB_4.md)
+- [Согласование](negotiation/Approval_00.md) — 3 стр.
+  - [Создание согласования](negotiation/Approval_03.md)
+  - [Список согласований и карточка согласования](negotiation/Approval_01.md)
+  - [Голосование согласующего лица](negotiation/Approval_02.md)
+- [Встречи](meetings/meetings_00.md) — 3 стр.
+  - [Создание встречи](meetings/meetings_01.md)
+  - [Список встреч и карточка встречи](meetings/meetings_02.md)
+  - [Проведение встречи](meetings/meetings_03.md)
+- [Работа нелицензированного пользователя](user_unlicensed/user_unlicensed.md) — 8 стр.
+  - [Главная страница](user_unlicensed/emp_n_lk.md)
+  - [Создать заявку](user_unlicensed/user_unlicensed_01.md)
+  - [Работа с заявкой](user_unlicensed/user_unlicensed_02.md)
+  - [Заявки в подписке](user_unlicensed/user_unlicensed_06.md)
+  - [Согласования](user_unlicensed/user_unlicensed_03.md)
+  - [Работа с базой знаний](user_unlicensed/user_unlicensed_05.md)
+  - [Аккаунт](user_unlicensed/user_unlicensed_04.md)
+  - [Избранное](user_unlicensed/user_unlicensed_07.md)
+- [База знаний](kw_base/k_base.md) — 2 стр.
+  - [Просмотр базы знаний](kw_base/k_base_01.md)
+  - [Структура базы знаний](kw_base/k_base_02.md)
+- [Активы и оборудование](active/active_00.md) — 6 стр.
+  - [Добавление актива](active/active_1.md)
+  - [Список активов и карточка актива](active/active_3.md)
+  - [Связь актива с заявкой, проблемой и изменением](active/active_2.md)
+  - [Работа с активами](active/active_6.md)
+  - [Местоположения активов](active/active_4.md)
+  - [Работа с QR-кодами](active/active_7_qr.md)
+- [Трудозатраты](labors/labor_00.md) — 3 стр.
+  - [Списание трудозатрат](labors/labor_2.md)
+  - [Список трудозатрат и карточка трудозатраты](labors/labor_1.md)
+  - [Принятие и отклонение трудозатрат](labors/labor_3.md)
+- [Новости](news/news_00.md) — 2 стр.
+  - [Просмотр новостей](news/news_1.md)
+  - [Настройка новостей](news/news_2.md)
+- [Аналитика](analytic/analytics.md) — 3 стр.
+  - [Дашборд для лидера](analytic/analytics_lider.md)
+  - [Дашборд для пользователя](analytic/analytics_user.md)
+  - [Работа с дашбордами](analytic/analytic_act.md)
+- [Процессы](processes.md) — 9 стр.
+  - [Управление процессом "Заявки"](request/process_inc.md) — 3 стр.
+    - [Аналитика](request/process_inc_3.md)
+    - [Все заявки](request/process_inc_1.md)
+    - [Настройка](request/process_inc_2.md)
+  - [Управление процессом "Задачи"](tasks/process_task.md) — 2 стр.
+    - [Все задачи](tasks/process_task_1.md)
+    - [Настройки](tasks/process_task_2.md)
+  - [Управление процессом "Изменения"](changes/process_rfc_0.md) — 2 стр.
+    - [Аналитика](changes/process_rfc_3.md)
+    - [Все изменения](changes/process_rfc_1.md)
+  - [Управление процессом "Проблемы"](prb/process_problem_3.md)
+  - [Управление процессом "Согласования"](negotiation/process_approval.md) — 2 стр.
+    - [Все согласования](negotiation/process_approval_1.md)
+    - [Настройки](negotiation/process_approval_2.md)
+  - [Управление процессом "Активы"](active/process_itactive.md) — 2 стр.
+    - [Все активы](active/process_itactive_1.md)
+    - [Настройки](active/process_itactive_2.md)
+  - [Управление процессом "Трудозатраты"](labors/process_labor.md) — 2 стр.
+    - [Все трудозатраты](labors/process_labor_1.md)
+    - [Настройки](labors/process_labor_2.md)
+  - [Управление процессом "База знаний"](kw_base/process_k_base.md) — 2 стр.
+    - [Структура базы знаний](kw_base/k_base_02.md)
+    - [Настройка](kw_base/k_base_03.md)
+  - [Управление процессом "Новости"](news/process_news.md)
+- [Оргструктура](org/orgstructura.md) — 3 стр.
+  - [Отделы](org/OU.md)
+  - [Команды](org/team.md)
+  - [Пользователи](org/user.md) — 5 стр.
+    - [Личный кабинет пользователя](org/user_LK.md)
+    - [Добавление пользователя](org/user_add.md)
+    - [Управление пользователями](org/user_management.md)
+    - [Учетная запись пользователя](org/user_accaunt.md)
+    - [Наборы прав пользователей](org/rights_sets.md)
+- [Настройки](setting/settings.md) — 4 стр.
+  - [Настройки компании](setting/settings_general.md)
+  - [Настройки почты](setting/settings_mail.md)
+  - [Настройки оповещений](setting/settings_alerts.md)
+  - [Интеграции](setting/integrations_toc.md) — 2 стр.
+    - [Настройка ВКС](setting/integrations_vcm_0.md) — 3 стр.
+      - [Настройка интеграции с Zoom](setting/integrations_vcm_1.md)
+      - [Настройка интеграции с Яндекс Телемост](setting/integrations_vcm_2.md)
+      - [Настройка интеграции с Контур.Толк](setting/integrations_vcm_3.md)
+    - [Настройка мессенджеров](setting/integrations_messengers.md) — 2 стр.
+      - [Интеграция с Telegram](setting/settings_telegram.md)
+      - [Интеграция с Max](setting/settings_max.md)
+- [Технолог-лайт](technolog/settings_tech.md) — 10 стр.
+  - [Справочники](technolog/cat_ITSM.md) — 3 стр.
+    - [Справочник "Графики работ"](technolog/cat_class_service_ITSM.md)
+    - [Справочник "Часовые пояса"](technolog/cat_time_zone_ITSM.md)
+    - [Черные списки для входящей почты](technolog/blacklist_ITSM.md)
+  - [Метки](technolog/metki_ITSM.md)
+  - [Эскалация](technolog/eskalacig_ITSM.md)
+  - [Комментарии](technolog/comment_set_ITSM.md)
+  - [Действия по событиям](technolog/action_ITSM.md)
+  - [Интерфейс](technolog/int_ITSM.md)
+  - [Задачи планировщика](technolog/planer_ITSM.md)
+  - [Лог входящей почты](technolog/log_incoming_mail_ITSM.md)
+  - [Входящая почта](technolog/incomingMail_ITSM.md)
+  - [Исходящая почта](technolog/outgoing_mail_ITSM.md)
+- [Мобильное приложение](mobil/mobil_TOC.md) — 4 стр.
+  - [Работа с заявками](mobil/work_inc_A.md) — 5 стр.
+    - [Добавление заявки](mobil/mobil_add_Inc_A.md)
+    - [Прием и классификация заявок](mobil/mobil_inc_1_A.md)
+    - [Выполнение заявок](mobil/mobil_inc_2_A.md)
+    - [Возобновление заявки](mobil/mobil_inc_3_A.md)
+    - [Работа с заявками от меня](mobil/mobil_inc_4_A.md)
+  - [Работа с задачами](mobil/work_task_A.md) — 2 стр.
+    - [Добавление задачи](mobil/mobil_add_task_A.md)
+    - [Выполнение задачи](mobil/mobil_task_A.md)
+  - [Согласования](mobil/work_a_A.md)
+  - [Работа с комментариями](mobil/comm_A.md)
+- [Подключаемые модули](modules_TOC.md) — 4 стр.
+  - [Клиенты](clients/clients.md) — 4 стр.
+    - [Компании](clients/clients_companies.md)
+    - [Объекты обслуживания](clients/clients_object.md)
+    - [Контактные лица](clients/clients_contact.md)
+    - [Аналитика по клиенту](clients/analytics_client.md)
+  - [Геосервисы](OS_geo/geo.md) — 2 стр.
+    - [Карты в системе](OS_geo/geo_card.md)
+    - [Настройки геосервисов](OS_geo/geo_data.md)
+  - [Повторяющиеся активности](recurring_activities/recurring_activities.md) — 2 стр.
+    - [Правила повторяющихся заявок](recurring_activities/recurring_requests.md)
+    - [Правила повторяющихся задач](recurring_activities/recurring_tasks.md)
+  - [Управление процессом "Финансы"](financial_management/financial_management.md) — 4 стр.
+    - [Настройка процесса управления финансами](financial_management/financial_management_1.md)
+    - [Управление финансами в договоре](financial_management/financial_management_2.md)
+    - [Управление финансами в заявке](financial_management/financial_management_3.md)
+    - [Управление финансами через мобильное приложение](financial_management/finance_mk.md)
+- [Импорт данных](import/data_import.md)
