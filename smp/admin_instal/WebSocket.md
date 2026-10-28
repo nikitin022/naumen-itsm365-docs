@@ -29,12 +29,38 @@ location /sd/ws {
 
 Для работы WebSockets должен быть установлен соответствующий модуль поддержки данного протокола в IIS:
 
-1. Установите модуль, используя "Диспетчер серверов" меню "Добавить роли и компоненты". https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_04.png
+1. Установите модуль, используя "Диспетчер серверов" меню "Добавить роли и компоненты".
+
+   https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_04.png
 2. После установки модуля перезапустите службу IIS.
-3. Убедитесь, что установленный модуль используется, перейдя в пункт "Модули". https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_05.png Если отмеченного модуля нет в списке, то необходимо добавить его, перейдя в "Выполняется настройка собственных модулей" и отметив пункт "WebSocketModule". https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_06.png
-4. В настройках переопределения URL-адресов дбавьте следующие серверные переменные: HTTP_X_FORWARDED_HOST HTTP_X_FORWARDED_PROTO HTTP_X_FORWARDED_SERVER https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_01.png https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_02.png
-5. Затем в правиле, отвечающем за перенаправление в Apache Tomcat, добавьте значения для серверных переменных: HTTP_X_FORWARDED_HOST: значение {HTTP_HOST}, заменить на true; HTTP_X_FORWARDED_SERVER: значение {HTTP_HOST}, заменить на true; HTTP_X_FORWARDED_PROTO: значение https (если используется HTTP, то указать http), заменить на false. https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_03.png
-6. В параметрах Apache Tomcat в разделе Java — Java Options добавьте опцию: -Dorg.apache.tomcat.websocket.DISABLE_BUILTIN_EXTENSIONS=true Важной особенностью при работе с IIS является необходимость добавления Java-опции в параметрах запуска Apache Tomcat.
+3. Убедитесь, что установленный модуль используется, перейдя в пункт "Модули".
+
+   https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_05.png
+
+   Если отмеченного модуля нет в списке, то необходимо добавить его, перейдя в "Выполняется настройка собственных модулей" и отметив пункт "WebSocketModule".
+
+   https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_06.png
+4. В настройках переопределения URL-адресов дбавьте следующие серверные переменные:
+
+   - HTTP_X_FORWARDED_HOST
+   - HTTP_X_FORWARDED_PROTO
+   - HTTP_X_FORWARDED_SERVER
+
+   https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_01.png
+
+   https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_02.png
+5. Затем в правиле, отвечающем за перенаправление в Apache Tomcat, добавьте значения для серверных переменных:
+
+   - HTTP_X_FORWARDED_HOST: значение {HTTP_HOST}, заменить на true;
+   - HTTP_X_FORWARDED_SERVER: значение {HTTP_HOST}, заменить на true;
+   - HTTP_X_FORWARDED_PROTO: значение https (если используется HTTP, то указать http), заменить на false.
+
+   https://itsm365.com/smp/Content/Resources/Images/admin_web/ws_03.png
+6. В параметрах Apache Tomcat в разделе Java — Java Options добавьте опцию:
+
+   -Dorg.apache.tomcat.websocket.DISABLE_BUILTIN_EXTENSIONS=true
+
+   Важной особенностью при работе с IIS является необходимость добавления Java-опции в параметрах запуска Apache Tomcat.
 
 #### Особенность работы механизма в браузере Mozilla Firefox
 

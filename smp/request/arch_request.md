@@ -7,7 +7,13 @@
 Чтобы просмотреть список архивных запросов, выполните следующие действия:
 
 1. Откройте список запросов.
-2. Нажмите кнопку/ссылку **Просмотреть архив** в панели управления списком. https://itsm365.com/smp/Content/Resources/Images/request/Archive_query.pngНа экране откроется список архивных запросов.https://itsm365.com/smp/Content/Resources/Images/request/Archive_query_list.png
+2. Нажмите кнопку/ссылку **Просмотреть архив** в панели управления списком.
+
+   https://itsm365.com/smp/Content/Resources/Images/request/Archive_query.png
+
+   На экране откроется список архивных запросов.
+
+   https://itsm365.com/smp/Content/Resources/Images/request/Archive_query_list.png
 3. Нажмите кнопку/ссылку **Выйти из архива**.
 
 Список архивных запросов закроется. На экране откроется список активных запросов.

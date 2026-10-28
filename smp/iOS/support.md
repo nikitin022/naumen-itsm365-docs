@@ -8,8 +8,12 @@
 
 Переход к экрану
 
-- Меню мобильного приложения "Поддержка" → экран "Поддержка". https://itsm365.com/smp/Content/Resources/Images/mobile_n/menu_iOS_10.PNG
-- Первый и второй экраны входа → иконка → экран "Поддержка". https://itsm365.com/smp/Content/Resources/Images/mobile_n/authorization_iOS_1_16.PNGhttps://itsm365.com/smp/Content/Resources/Images/mobile_n/authorization_iOS_2_16.PNG
+- Меню мобильного приложения "Поддержка" → экран "Поддержка".
+
+  https://itsm365.com/smp/Content/Resources/Images/mobile_n/menu_iOS_10.PNG
+- Первый и второй экраны входа → иконка → экран "Поддержка".
+
+  https://itsm365.com/smp/Content/Resources/Images/mobile_n/authorization_iOS_1_16.PNGhttps://itsm365.com/smp/Content/Resources/Images/mobile_n/authorization_iOS_2_16.PNG
 
 Содержание экрана
 

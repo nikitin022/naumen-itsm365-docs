@@ -16,8 +16,28 @@
 
 Для deb-based дистрибутивов:
 
-1. Создайте файл /etc/apt/sources.list.d/nginx.list со следующим содержимым: Для Ubuntu: deb http://nginx.org/packages/ubuntu/ $release nginx deb-src http://nginx.org/packages/ubuntu/ $release nginx где $release — кодовое имя релиза, например, xenial. Для Debian: deb http://nginx.org/packages/debian/ $release nginx deb-src http://nginx.org/packages/debian/ $release nginx где $release — кодовое имя релиза, например, stretch.
-2. Выполните команды от root: # apt update # apt install nginx
+1. Создайте файл /etc/apt/sources.list.d/nginx.list со следующим содержимым:
+
+   Для Ubuntu:
+
+   deb http://nginx.org/packages/ubuntu/ $release nginx
+
+   deb-src http://nginx.org/packages/ubuntu/ $release nginx
+
+   где $release — кодовое имя релиза, например, xenial.
+
+   Для Debian:
+
+   deb http://nginx.org/packages/debian/ $release nginx
+
+   deb-src http://nginx.org/packages/debian/ $release nginx
+
+   где $release — кодовое имя релиза, например, stretch.
+2. Выполните команды от root:
+
+   # apt update
+
+   # apt install nginx
 
 При использовании репозитория nginx.org, после apt update может возникнуть ошибка:
 

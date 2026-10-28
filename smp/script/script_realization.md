@@ -9,14 +9,41 @@
 
 Аннотация не влияет на поведение помеченных ей элементов, поэтому применять еe можно различными способами:
 
-1. Создать специальную служебную переменную с произвольным именем и пометить ее аннотацией, таким образом можно все зависимости наглядно описать в начале скрипта:@DependsOn('someAttr') def dependencies; // ...
-2. Применить аннотацию к переменной для хранения результата выполнения скрипта:@DependsOn('someAttr') def result = subject.someAttr.status.code == 'e' return result
-3. Пометить аннотацией функцию, которая использует внутри значение указанного атрибута subject, и таким образом наглядно локализовать место использования атрибута:@DependsOn('someAttr') def compute() { subject.someAttr.status.code == 'e' } return compute()
+1. Создать специальную служебную переменную с произвольным именем и пометить ее аннотацией, таким образом можно все зависимости наглядно описать в начале скрипта:
+
+   ```text
+   @DependsOn('someAttr')
+   def dependencies;
+   // ...
+   ```
+2. Применить аннотацию к переменной для хранения результата выполнения скрипта:
+
+   ```text
+   @DependsOn('someAttr')
+   def result = subject.someAttr.status.code == 'e'
+   return result
+   ```
+3. Пометить аннотацией функцию, которая использует внутри значение указанного атрибута subject, и таким образом наглядно локализовать место использования атрибута:
+
+   ```text
+   @DependsOn('someAttr')
+   def compute() {
+   subject.someAttr.status.code == 'e'
+   }
+   return compute()
+   ```
 
 Можно комбинировать указанные варианты любым способом для достижения максимальной читаемости скрипта:
 
-- указывать несколько зависимостей сразу, передавая массив: @DependsOn(['someAttr', 'someOtherAttr'])
-- указывать несколько аннотаций подряд:@DependsOn('someAttr') @DependsOn('someOtherAttr')
+- указывать несколько зависимостей сразу, передавая массив:
+
+  @DependsOn(['someAttr', 'someOtherAttr'])
+- указывать несколько аннотаций подряд:
+
+  ```text
+  @DependsOn('someAttr')
+  @DependsOn('someOtherAttr')
+  ```
 
 Зависимости можно указывать только в виде константных значений:
 
@@ -48,9 +75,34 @@ def dependencies
 
 Пример:
 
-- В системе создана следующая иерархия классов и типов:class 1: type1 type3 type6 type2
+- В системе создана следующая иерархия классов и типов:
+
+  ```text
+  class 1:
+     type1
+         type3
+             type6
+     type2
+  ```
 - В class 2 создаем атрибут типа "Набор ссылок на БО" на class. В поле "Типы объектов" устанавливает флажки к типов type2, type3. При сохранении автоматически добавится type6, который необходимо исключить.
-- Для атрибута добавляем следующий скрипт фильтрации значений при редактировании:if(null == subject) {return []} def obj = [] logger.info('==1==' + permittedFqns.toString()) // перезаписываем переменную, исключив лишний тип6 permittedFqns=['class$type2', 'class$type3'] logger.info('==2==' + permittedFqns.toString()) permittedFqns.each{ logger.info('==!==' + it.toString()) // tokenize - аналог split obj+=utils.find('сlass',['metaClass':it.tokenize('$')[1]]) } logger.info('==3==' + obj.title.toString()) return obj
+- Для атрибута добавляем следующий скрипт фильтрации значений при редактировании:
+
+  ```text
+  if(null == subject) {return []}
+  def obj = []
+  logger.info('==1==' + permittedFqns.toString())
+  // перезаписываем переменную, исключив лишний тип6
+  permittedFqns=['class$type2', 'class$type3'] 
+  logger.info('==2==' + permittedFqns.toString())
+
+  permittedFqns.each{
+  logger.info('==!==' + it.toString())
+  // tokenize - аналог split
+  obj+=utils.find('сlass',['metaClass':it.tokenize('$')[1]]) 
+  }
+  logger.info('==3==' + obj.title.toString())
+  return obj
+  ```
 
 Если задать permittedFqns и поиск в цикле сделать obj+=utils.find(it,[:]), то объект type6 будет найден, потому что является вложенным в type3.
 

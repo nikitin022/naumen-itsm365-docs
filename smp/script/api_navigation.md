@@ -1,8 +1,14 @@
 # api.navigation Работа с навигационным меню
 
-- **api.navigation.clearLeftMenuCache()** Очистить кэш левого навигационного меню.
-- **api.navigation.clearTopMenuCache()** Очистить кэш верхнего навигационного меню.
-- **api.navigation.clearAllCache()** Очистить кэш левого и верхнего навигационного меню.
+- **api.navigation.clearLeftMenuCache()**
+
+  Очистить кэш левого навигационного меню.
+- **api.navigation.clearTopMenuCache()**
+
+  Очистить кэш верхнего навигационного меню.
+- **api.navigation.clearAllCache()**
+
+  Очистить кэш левого и верхнего навигационного меню.
 
 ---
 

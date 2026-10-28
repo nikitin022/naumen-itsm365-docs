@@ -40,8 +40,15 @@ https://itsm365.com/documents_supportnew/Content/Resources/Images/rfc/rfc_card_1
 
 Чтобы передать изменение другому ответственному, выполните следующие действия:
 
-1. В карточке изменение в блоке "Основное" нажмите кнопку "Передать" рядом с полем "Ответственный". https://itsm365.com/documents_supportnew/Content/Resources/Images/rfc/rfc_card_3.png
-2. На форме изменения ответственного заполните поля: "Ответственный" — выберите ответственного исполнителя заявки. "Комментарий". https://itsm365.com/documents_supportnew/Content/Resources/Images/all/form_resp.png
+1. В карточке изменение в блоке "Основное" нажмите кнопку "Передать" рядом с полем "Ответственный".
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/rfc/rfc_card_3.png
+2. На форме изменения ответственного заполните поля:
+
+   - "Ответственный" — выберите ответственного исполнителя заявки.
+   - "Комментарий".
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/all/form_resp.png
 3. Нажмите кнопку **Сохранить**.
 
 ### Описание планов внедрения и отката

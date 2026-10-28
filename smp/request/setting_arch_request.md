@@ -26,7 +26,42 @@
 
 Для автоматического архивирования запросов:
 
-1. Создайте задачу планировщика "Архивирование запросов", типа скрипт, см. [Планировщик задач](../setting_sistem/planner.md). Пример. Скрипт помещает в архив все запросы, которые находятся в статусе "Закрыт" (closed) и дата входа в статус "Закрыт" (closed) у которых старше заданного в параметре "MAX_CALL_AGE_IN_MONTH" количества месяцев.//ПАРАМЕТРЫ------------------------------------------------------------ def MAX_CALL_AGE_IN_MONTH = 24 //Период времени устаревания запроса, в мес def CALL_STATE_FOR_ARCH = 'closed' //Статус, в котором можно архивировать запросы //ОСНОВНОЙ БЛОК-------------------------------------------------------- Calendar calendar = new GregorianCalendar() // Получение текущей даты def currentDay = new Date() calendar.setTime(currentDay); // Расчет даты, начиная с которой запрос считается актуальным calendar.add(Calendar.MONTH, -(MAX_CALL_AGE_IN_MONTH)) def borderDay = calendar.getTime(); // Поиск и архивирование неактуальных запросов def query = api.db.query("SELECT 'serviceCall\$'||id FROM serviceCall WHERE state='${CALL_STATE_FOR_ARCH}' and stateStartTime < :date and masterMassProblem is null and removed=false") query.set('date', borderDay); def oldCalls = query.list() def params = ['removed':'true']; for (def oldCall : oldCalls) { logger.info("Архивирование запроса: ${oldCall}") try{ utils.edit(oldCall, params, true) } catch(e) { logger.error("Архивирование не удалось ${oldCall}: ${e.toString()}") } } return oldCalls.size() Если при архивировании запроса необходимо произвести дополнительные действия (очистку связанных с объектом файлов, комментариев или истории изменения объекта), то это также выполняется с помощью скрипта.
+1. Создайте задачу планировщика "Архивирование запросов", типа скрипт, см. [Планировщик задач](../setting_sistem/planner.md).
+
+   Пример. Скрипт помещает в архив все запросы, которые находятся в статусе "Закрыт" (closed) и дата входа в статус "Закрыт" (closed) у которых старше заданного в параметре "MAX_CALL_AGE_IN_MONTH" количества месяцев.
+
+   ```python
+   //ПАРАМЕТРЫ------------------------------------------------------------
+   def MAX_CALL_AGE_IN_MONTH = 24 //Период времени устаревания запроса, в мес
+   def CALL_STATE_FOR_ARCH = 'closed' //Статус, в котором можно архивировать запросы
+   //ОСНОВНОЙ БЛОК--------------------------------------------------------
+   Calendar calendar = new GregorianCalendar()
+   // Получение текущей даты
+   def currentDay = new Date()
+   calendar.setTime(currentDay);
+   // Расчет даты, начиная с которой запрос считается актуальным
+   calendar.add(Calendar.MONTH, -(MAX_CALL_AGE_IN_MONTH))
+   def borderDay = calendar.getTime();
+   // Поиск и архивирование неактуальных запросов
+   def query = api.db.query("SELECT 'serviceCall\$'||id FROM serviceCall WHERE state='${CALL_STATE_FOR_ARCH}' and stateStartTime < :date and masterMassProblem is null and removed=false")
+   query.set('date', borderDay);
+   def oldCalls = query.list()
+   def params = ['removed':'true'];
+   for (def oldCall : oldCalls) 
+   {
+   logger.info("Архивирование запроса: ${oldCall}")
+   try{
+   utils.edit(oldCall, params, true)
+   }
+   catch(e)
+   {
+   logger.error("Архивирование не удалось ${oldCall}: ${e.toString()}")
+   }
+   }
+   return oldCalls.size()
+   ```
+
+   Если при архивировании запроса необходимо произвести дополнительные действия (очистку связанных с объектом файлов, комментариев или истории изменения объекта), то это также выполняется с помощью скрипта.
 2. Настройте ежедневное выполнение задачи планировщика, см. [Планировщик задач](../setting_sistem/planner.md).
 
 Отображение архивных запросов. Карточка архивного запроса

@@ -18,8 +18,12 @@
 
 Посмотреть список местоположений можно:
 
-- на странице "Местоположения активов" (левое меню → пункт "Активы" → "Местоположения активов"); https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_19.png
-- на вкладке "Настройки" — "Местоположения" (левое меню **Процессы** → кнопка **Активы**), [подробнее.](process_itactive_2.md) https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_51.png
+- на странице "Местоположения активов" (левое меню → пункт "Активы" → "Местоположения активов");
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_19.png
+- на вкладке "Настройки" — "Местоположения" (левое меню **Процессы** → кнопка **Активы**), [подробнее.](process_itactive_2.md)
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_51.png
 
 При работе со списками можно:
 
@@ -31,8 +35,12 @@
 
 Список вложенных местоположений и активов, расположенных в нем, можно просмотреть:
 
-- в иерархическом списке на странице "Местоположения активов"; https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_21.png
-- в карточках местоположения верхнего уровня. https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_22.png
+- в иерархическом списке на странице "Местоположения активов";
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_21.png
+- в карточках местоположения верхнего уровня.
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_22.png
 
 ### Карточка местоположения актива
 
@@ -40,9 +48,21 @@
 
 Информация на карточке местоположения актива структурирована по блокам и вкладкам:
 
-- блок "Местоположение" содержит иерархический список вложенных местоположений с возможностью перехода на их карточки. https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_22.png
+- блок "Местоположение" содержит иерархический список вложенных местоположений с возможностью перехода на их карточки.
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_22.png
 - блок "Основное" — отображается информация о местоположении актива: название, ссылку на вышестоящее местоположение.
-- вкладка "Связанное оборудование" — содержит список оборудования, связанного с данным местоположением, с возможностью перехода на карточки: [актива](active_3.md); [модели оборудования](process_itactive_2.md); [вида актива](process_itactive_2.md); [производителя](process_itactive_2.md); [отдела](../org/OU.md) или [компании](../clients/clients_companies.md) или [объекта обслуживания](../clients/clients_object.md); [пользователя](../org/user_management.md); местоположения. https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_18.png
+- вкладка "Связанное оборудование" — содержит список оборудования, связанного с данным местоположением, с возможностью перехода на карточки:
+
+  - [актива](active_3.md);
+  - [модели оборудования](process_itactive_2.md);
+  - [вида актива](process_itactive_2.md);
+  - [производителя](process_itactive_2.md);
+  - [отдела](../org/OU.md) или [компании](../clients/clients_companies.md) или [объекта обслуживания](../clients/clients_object.md);
+  - [пользователя](../org/user_management.md);
+  - местоположения.
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/itact_18.png
 - блок "История" — отображает последовательность изменения объекта.
 
 ### Добавление местоположения актива

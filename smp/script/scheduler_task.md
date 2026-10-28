@@ -30,7 +30,15 @@
 
 Переменные контекста:
 
-- **currentTaskInfo** — информация о текущей задаче планировщика. currentTaskInfo.getCode() — UUID задачи планировщикаcurrentTaskInfo.getTitle() — название задачи планировщикаcurrentTaskInfo.getDescription() — описание задачи планировщикаcurrentTaskInfo.getLastExecutionDate() — дата последнего выполнения задачи планировщикаcurrentTaskInfo.getPlanDate() — дата следующего запуска задачи планировщикаcurrentTaskInfo.getTrigger() — правила выполнения задачи планировщикаcurrentTaskInfo.getTrigger(triggerCode) — правила выполнения задачи планировщика по коду правила
+- **currentTaskInfo** — информация о текущей задаче планировщика.
+
+  - currentTaskInfo.getCode() — UUID задачи планировщика
+  - currentTaskInfo.getTitle() — название задачи планировщика
+  - currentTaskInfo.getDescription() — описание задачи планировщика
+  - currentTaskInfo.getLastExecutionDate() — дата последнего выполнения задачи планировщика
+  - currentTaskInfo.getPlanDate() — дата следующего запуска задачи планировщика
+  - currentTaskInfo.getTrigger() — правила выполнения задачи планировщика
+  - currentTaskInfo.getTrigger(triggerCode) — правила выполнения задачи планировщика по коду правила
 
 Особенности скрипта
 
@@ -38,7 +46,7 @@
 
 Примеры скрипта
 
-1. Ежедневная отправка отчетов по почте:
+1\. Ежедневная отправка отчетов по почте:
 
 ```python
 //Код шаблона отчета

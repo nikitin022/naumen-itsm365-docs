@@ -12,7 +12,13 @@
 - [Запуск и остановка приложения](../admin_sd/on_off_sd.md)
 - [Конфигурационные файлы приложения](config_faile.md)
 - [Загрузка лицензий](../admin_sd/license.md)
-- [Сопровождение работы приложения](../admin_sd/Service_application.md) [Резервное копирование приложения](../admin_sd/backup.md) [Мониторинг приложения](../admin_sd/monitor.md) [Ротация и чистка логов](../admin_sd/monitor_log.md) [Сбор служебной информации для анализа ошибок](../admin_sd/service_information_inHouse.md) [Диагностика состояния](../admin_sd/Diagnosis_state.md)
+- [Сопровождение работы приложения](../admin_sd/Service_application.md)
+
+  - [Резервное копирование приложения](../admin_sd/backup.md)
+  - [Мониторинг приложения](../admin_sd/monitor.md)
+  - [Ротация и чистка логов](../admin_sd/monitor_log.md)
+  - [Сбор служебной информации для анализа ошибок](../admin_sd/service_information_inHouse.md)
+  - [Диагностика состояния](../admin_sd/Diagnosis_state.md)
 - [Обслуживание базы данных](../admin_sd/monitor_bd.md)
 - [Режим Silent Mode](../admin_sd/SilentMode.md)
 - [Настройка входящей и исходящей почты для администратора](../mail/mail_admin_TOC.md)
@@ -20,7 +26,12 @@
 - [Работа с внешними системами через SSL](../admin_sd/SSL.md)
 - [Конфигурация производительности Java-машины](java_mach.md)
 - [Обеспечение доступа к приложению по протоколу SSL (HTTPs)](../admin_sd/SSL_HTTPs.md)
-- [Установка и настройка nginx](nginx_apache_iis_TOC.md) [Установка и настройка nginx](nginx.md) [Установка и настройка IIS](IIS.md) [Трансляция удаленных адресов клиентов](remote_client_address.md) [Настройка обратного прокси](WebSocket.md)
+- [Установка и настройка nginx](nginx_apache_iis_TOC.md)
+
+  - [Установка и настройка nginx](nginx.md)
+  - [Установка и настройка IIS](IIS.md)
+  - [Трансляция удаленных адресов клиентов](remote_client_address.md)
+  - [Настройка обратного прокси](WebSocket.md)
 
 ---
 

@@ -1,10 +1,45 @@
 # api.keystore Работа с сертификатами
 
-- **api.keystore.importCertificate(alias, pem)** Добавляет сертификат в локальный KeyStore. Параметры метода: alias — псевдоним сертификата в KeyStore. String; pem — строковое представление сертификата в PEM формате. String Пример: api.keystore.importCertificate("hello", str)
-- **api.keystore.getCertificate(alias)** Получение сертификата из локального KeyStore. Параметр метода: alias — псевдоним сертификата в KeyStore. String; Возвращает найденный сертификат. Пример: def cert = api.keystore.getCertificate("hello")
-- **cert.getValidUntil()** Возвращает срок действия сертификата.
-- **api.keystore.getAllCertificates()** Получение всех сертификатов в системе (из cacert и локального KeyStore). Возвращает список найденных сертификатов.
-- **api.keystore.deleteCertificate(alias)** Удаление сертификата из локального KeyStore. Параметр метода: alias — псевдоним сертификата в KeyStore. String;
+- **api.keystore.importCertificate(alias, pem)**
+
+  Добавляет сертификат в локальный KeyStore.
+
+  Параметры метода:
+
+  - alias — псевдоним сертификата в KeyStore. String;
+  - pem — строковое представление сертификата в PEM формате. String
+
+  Пример:
+
+  api.keystore.importCertificate("hello", str)
+- **api.keystore.getCertificate(alias)**
+
+  Получение сертификата из локального KeyStore.
+
+  Параметр метода:
+
+  - alias — псевдоним сертификата в KeyStore. String;
+
+  Возвращает найденный сертификат.
+
+  Пример:
+
+  def cert = api.keystore.getCertificate("hello")
+- **cert.getValidUntil()**
+
+  Возвращает срок действия сертификата.
+- **api.keystore.getAllCertificates()**
+
+  Получение всех сертификатов в системе (из cacert и локального KeyStore).
+
+  Возвращает список найденных сертификатов.
+- **api.keystore.deleteCertificate(alias)**
+
+  Удаление сертификата из локального KeyStore.
+
+  Параметр метода:
+
+  - alias — псевдоним сертификата в KeyStore. String;
 
 Интерфейс IX509Certificate
 

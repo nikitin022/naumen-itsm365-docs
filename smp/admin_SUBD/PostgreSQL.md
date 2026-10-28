@@ -75,8 +75,14 @@ https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-r
 
 В RedHat дистрибутивах необходимо вручную:
 
-- выполнить инициализацию СУБД: # /usr/pgsql-<version>/bin/postgresql-<pg_version>-setup initdb
-- включить автоматический запуск службы СУБД: # systemctl enable postgresql-<pg_version>.service где <pg_version> — версия Postgresql.
+- выполнить инициализацию СУБД:
+
+  # /usr/pgsql-<version>/bin/postgresql-<pg_version>-setup initdb
+- включить автоматический запуск службы СУБД:
+
+  # systemctl enable postgresql-<pg_version>.service
+
+  где <pg_version> — версия Postgresql.
 
 Команда для запуска и остановки сервиса:
 
@@ -92,7 +98,13 @@ systemctl {start|stop} postgresql-<pg_version>
 
 Файлы по умолчанию расположены в каталоге:
 
-- Linux: deb-based /etc/postgresql/<pg_version>/main rpm-based /var/lib/pgsql/<pg_version>/data где <pg_version> — версия Postgresql.
+- Linux:
+
+  deb-based /etc/postgresql/<pg_version>/main
+
+  rpm-based /var/lib/pgsql/<pg_version>/data
+
+  где <pg_version> — версия Postgresql.
 
 Порт и прослушиваемые системой сетевые интерфейсы указываются в файле postgresql.conf:
 

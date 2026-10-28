@@ -24,9 +24,21 @@ https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_21.p
 
 Поданные трудозатраты можно утвердить или отклонить в списке трудозатрат, выполнив одно из следующих действий:
 
-- Массово утвердить ТЗТ, выбрав трудозатраты (одну или несколько) в статусе "Подана" и нажав "Утвердить" на панели массовых операций; https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_18.png
-- Массово отклонить ТЗТ, выбрав трудозатраты (одну или несколько) в статусе "Подана" и нажав "Отклонить" на панели массовых операций; https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_19.png
-- Утвердить или отклонить отдельную ТЗТ, наведя курсор на ячейку в колонке "Статус" и нажав иконку . https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_13.png На форме изменения статуса выберите "Новый статус" (Отклонена или Утверждена), заполните поле "Замечание" и нажмите кнопку **Сохранить**. https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_14.png Трудозатрата будет переведена в новый статус.
+- Массово утвердить ТЗТ, выбрав трудозатраты (одну или несколько) в статусе "Подана" и нажав "Утвердить" на панели массовых операций;
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_18.png
+- Массово отклонить ТЗТ, выбрав трудозатраты (одну или несколько) в статусе "Подана" и нажав "Отклонить" на панели массовых операций;
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_19.png
+- Утвердить или отклонить отдельную ТЗТ, наведя курсор на ячейку в колонке "Статус" и нажав иконку .
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_13.png
+
+  На форме изменения статуса выберите "Новый статус" (Отклонена или Утверждена), заполните поле "Замечание" и нажмите кнопку **Сохранить**.
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_14.png
+
+  Трудозатрата будет переведена в новый статус.
 
 ### Утверждение или отклонение в карточке трудозатраты
 

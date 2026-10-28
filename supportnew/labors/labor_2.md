@@ -34,8 +34,12 @@ https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_7.pn
 Чтобы изменить параметры трудозатраты, выполните следующие действия:
 
 1. В списке ТЗТ выберите трудозатрату в статусе "Подана".
-2. В карточке трудозатраты в блоке "Описание трудозатраты" нажмите кнопку **Редактировать**. https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_22.png
-3. На форме редактирования измените параметры трудозатраты и нажмите кнопку **Сохранить**. https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_23.png
+2. В карточке трудозатраты в блоке "Описание трудозатраты" нажмите кнопку **Редактировать**.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_22.png
+3. На форме редактирования измените параметры трудозатраты и нажмите кнопку **Сохранить**.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/all/labor_23.png
 
 ### Удаление трудозатраты
 

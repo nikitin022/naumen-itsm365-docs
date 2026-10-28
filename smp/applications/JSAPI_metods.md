@@ -46,7 +46,7 @@ jsApi.findContentCode
 | Описание: Метод позволяет найти код контента, в котором выведено текущее приложение. Поиск осуществляется в DOM дереве. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function findContentCode() : string |
-| Исключения: Error — приложение открыто не внутри iframe; Error — приложение открыто внутри iframe, но код контента не был найден |
+| Исключения: - Error — приложение открыто не внутри iframe;<br>- Error — приложение открыто внутри iframe, но код контента не был найден |
 | Мобильное приложение: Особенность работы метода при вызове встроенного приложения из навигационного меню: возвращает значение параметра "Код контента со встроенным приложением" |
 | Пример использования: Copy `const contentCode = jsApi.findContentCode();` |
 
@@ -55,7 +55,7 @@ jsApi.findApplicationCode
 | Описание: Метод позволяет найти код текущего встроенного приложения |
 | --- |
 | Сигнатура метода: function findApplicationCode() : string |
-| Исключения: Error — приложение открыто не внутри iframe |
+| Исключения: - Error — приложение открыто не внутри iframe |
 | Пример использования: Copy `const applicationCode = jsApi.findApplicationCode();` |
 
 jsApi.extractSubjectUuid
@@ -71,8 +71,8 @@ jsApi.registerAttributeToModification
 | Описание: Метод уведомляет SMP о том, что атрибут редактируется встроенным приложением. Если приложение выведено на формах добавления /редактирования, то значение данного атрибута будет установлено в результат функции resultCallback |
 | --- |
 | Сигнатура метода: function registerAttributeToModification(attributeCode : string, resultCallback : Function) : Void |
-| Описание аргументов: attributeCode — код атрибута, значение которого редактируется встроенным приложением; resultCallback — функция, которая вызывается во время сохранения формы. Результат выполнения функции принимается за значение атрибута |
-| Исключения: TypeError — attributeCode не является строкой; TypeError — resultCallback не является функцией |
+| Описание аргументов: - attributeCode — код атрибута, значение которого редактируется встроенным приложением;<br>- resultCallback — функция, которая вызывается во время сохранения формы. Результат выполнения функции принимается за значение атрибута |
+| Исключения: - TypeError — attributeCode не является строкой;<br>- TypeError — resultCallback не является функцией |
 | Пример использования: Copy `const getTheme = () => document.getElementById('theme-input').value; const getUserMeta = () => JSON.stringify({role: 'user', email: 'user@example.ru'}); if (jsApi.isAddForm() \|\| jsApi.isEditForm()) { jsApi.registerAttributeToModification('shortDescr', getTheme); jsApi.registerAttributeToModification('eaUMeta', getUserMeta); }` |
 
 jsApi.isAddForm
@@ -102,7 +102,7 @@ jsApi.getCurrentUser
 | Описание: Метод для получения объекта, соответствующего текущему пользователю. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function getCurrentUser() |
-| Структура возвращаемого значения:{ uuid: string // UUID пользователя } |
+| Структура возвращаемого значения: { uuid: string // UUID пользователя } |
 | Пример использования: Copy `const currentUser = jsApi.getCurrentUser();` |
 
 jsApi.getCurrentLocale
@@ -139,8 +139,8 @@ jsApi.restCall
 | Описание: Метод выполняет REST-запрос на сервер SMP. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function restCall(restOfTheUrl : string, options : Object) : Promise<string, Object> |
-| Описание аргументов: restOfTheUrl — весь URL, начиная с имени REST-метода. Пример: 'exec/?func=modules.moduleName.functionName&params=' options — опции для конфигурации запроса{ method: string, headers: {[key: string]: string}, body: string \| {[key: string]: string} responseType: string } где: method — метод для обращения к URL; headers — имена свойств == имена заголовков, значения свойств == значения заголовков; body — строка, которая будет записана в тело запроса или объект, который будет превращен в строку в виде property1=value1&property2=value2; responseType — тип ответа сервера: "text" — результат в виде текста; "json" — результат в виде JSON; "blob" — результат в виде Blob; "arraybuffer" — результат в виде буфера данных (ArrayBuffer) |
-| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера в виде строки. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате:{ status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
+| Описание аргументов: - restOfTheUrl — весь URL, начиная с имени REST-метода. Пример: 'exec/?func=modules.moduleName.functionName&params='<br>- options — опции для конфигурации запроса{ method: string, headers: {[key: string]: string}, body: string \| {[key: string]: string} responseType: string } где:<br> - method — метод для обращения к URL;<br> - headers — имена свойств == имена заголовков, значения свойств == значения заголовков;<br> - body — строка, которая будет записана в тело запроса или объект, который будет превращен в строку в виде property1=value1&property2=value2;<br> - responseType — тип ответа сервера:<br> - "text" — результат в виде текста;<br> - "json" — результат в виде JSON;<br> - "blob" — результат в виде Blob;<br> - "arraybuffer" — результат в виде буфера данных (ArrayBuffer) |
+| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера в виде строки. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате: { status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
 | Пример GET-запроса: Copy `const subjectUuid = jsApi.extractSubjectUuid(); const contentCode = jsApi.findContentCode(); const url = `exec/?func=modules.testModule.testMethod&params='${subjectUuid}', '${contentCode}'`; jsApi.restCall(url, {}) .then(stringifiedResponse => { const response = JSON.parse(stringifiedResponse); console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 | Пример POST-запроса: Copy `const subjectUuid = jsApi.extractSubjectUuid(); const contentCode = jsApi.findContentCode(); const url = `exec-post/?func=modules.testModule.testMethod&params=requestContent`; const options = { body: JSON.stringify({ contentCode, subjectUuid }), method: 'POST' }; jsApi.restCall(url, options) .then(stringifiedResponse => { const response = JSON.parse(stringifiedResponse); console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 
@@ -149,18 +149,18 @@ jsApi.restCallAsJson
 | Описание: Метод выполняет REST-запрос на сервер SMP. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function restCallAsJson(restOfTheUrl : string, options : Object) : Promise<Object, Object> |
-| Описание аргументов: restOfTheUrl — весь URL, начиная с имени REST-метода Пример: 'exec/?func=modules.moduleName.functionName&params=' options — опции для конфигурации запроса{ method: string, headers: {[key: string]: string}, body: string \| {[key: string]: string} responseType: string } где: method — метод для обращения к URL; headers — имена свойств == имена заголовков, значения свойств == значения заголовков; body — строка, которая будет записана в тело запроса или объект, который будет превращен в строку в виде property1=value1&property2=value2; responseType — тип ответа сервера: "text" — результат в виде текста; "json" — результат в виде JSON; "blob" — результат в виде Blob; "arraybuffer" — результат в виде буфера данных (ArrayBuffer) |
-| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера, разобранный методом JSON.parse. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате:{ status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
+| Описание аргументов: - restOfTheUrl — весь URL, начиная с имени REST-метода Пример: 'exec/?func=modules.moduleName.functionName&params='<br>- options — опции для конфигурации запроса{ method: string, headers: {[key: string]: string}, body: string \| {[key: string]: string} responseType: string } где:<br> - method — метод для обращения к URL;<br> - headers — имена свойств == имена заголовков, значения свойств == значения заголовков;<br> - body — строка, которая будет записана в тело запроса или объект, который будет превращен в строку в виде property1=value1&property2=value2;<br> - responseType — тип ответа сервера:<br> - "text" — результат в виде текста;<br> - "json" — результат в виде JSON;<br> - "blob" — результат в виде Blob;<br> - "arraybuffer" — результат в виде буфера данных (ArrayBuffer) |
+| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера, разобранный методом JSON.parse. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате: { status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
 | Пример GET-запроса: Copy `const subjectUuid = jsApi.extractSubjectUuid(); const contentCode = jsApi.findContentCode(); const url = `exec/?func=modules.testModule.testMethod&params='${subjectUuid}', '${contentCode}'`; jsApi.restCallAsJson(url, {}) .then(response => { console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 | Пример POST-запроса: Copy `const subjectUuid = jsApi.extractSubjectUuid(); const contentCode = jsApi.findContentCode(); const url = `exec-post/?func=modules.testModule.testMethod&params=requestContent`; const options = { body: JSON.stringify({ contentCode, subjectUuid }), method: 'POST' }; jsApi.restCallAsJson(url, options) .then(response => { console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 
 jsApi.restCallModule
 
-| Описание: Метод вызывает произвольный метод любого скриптового модуля При использовании в контексте встроенного приложения, обращение происходит по следующему правилу: Если есть модуль с кодом "<код встроенного приложения>_<moduleCode>", то метод вызывается в нем. Если такого модуля нет, то вызываем метод модуля с кодом "<moduleCode>" Доступен в мобильном приложении |
+| Описание: Метод вызывает произвольный метод любого скриптового модуля При использовании в контексте встроенного приложения, обращение происходит по следующему правилу: - Если есть модуль с кодом "<код встроенного приложения>_<moduleCode>", то метод вызывается в нем.<br>- Если такого модуля нет, то вызываем метод модуля с кодом "<moduleCode>" Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function restCallModule(moduleCode : string, functionName : string, args: ...Object) : Promise<Object, Object> |
-| Описание аргументов: moduleCode — код скриптового модуля; functionName — имя метода в скриптовом модуле; args — аргументы, которые необходимо передать в функцию. Разрешенные типы аргументов: number, string, boolean, object |
-| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера, разобранный методом JSON.parse. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате:{ status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
+| Описание аргументов: - moduleCode — код скриптового модуля;<br>- functionName — имя метода в скриптовом модуле;<br>- args — аргументы, которые необходимо передать в функцию. Разрешенные типы аргументов: number, string, boolean, object |
+| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера, разобранный методом JSON.parse. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате: { status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
 | Пример использования: Copy `const moduleCode = 'testModule'; const functionName = 'testMethod'; const subjectUuid = jsApi.extractSubjectUuid(); const contentCode = jsApi.findContentCode(); const attrs = { author: 'Новое имя', shortDescr: 'Новое описание' } jsApi.restCallModule(moduleCode, functionName, subjectUuid, contentCode, attrs) .then(response => { console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 
 ##### jsApi.commands — команды
@@ -178,7 +178,7 @@ jsApi.commands.selectObjectDialog
 | Описание: Команда для открытия формы добавления связи и выбора объекта |
 | --- |
 | Сигнатура метода: function selectObjectDialog(classFqn : string, presentAttributesGroupCode : string) : Promise<string \| null> |
-| Описание аргументов: classFqn — FQN класса объектов, которые будут доступны на форме; presentAttributesGroupCode — код группы атрибутов, которая будет отображаться на форме |
+| Описание аргументов: - classFqn — FQN класса объектов, которые будут доступны на форме;<br>- presentAttributesGroupCode — код группы атрибутов, которая будет отображаться на форме |
 | Структура возвращаемого значения: Возвращается Promise<string \| null>, который вернет UUID выбранного объекта или null, если объект не был выбран |
 | Пример использования: Copy `const objectUuid = await jsApi.commands.selectObjectDialog('serviceCall', 'testAttrGroupCode')` |
 
@@ -187,7 +187,7 @@ jsApi.commands.changeState
 | Описание: Команда для смены статуса объекта. Если статусов больше одного или при входе в статус есть обязательные для заполнения атрибуты, открывается форма смены статуса |
 | --- |
 | Сигнатура метода: function changeState(uuid : string, states : string[]) : Void |
-| Описание аргументов: uuid — UUID объекта, чей статус нужно поменять; states — коды целевых статусов |
+| Описание аргументов: - uuid — UUID объекта, чей статус нужно поменять;<br>- states — коды целевых статусов |
 | Пример использования: Copy `const subjectUuid = jsApi.extractSubjectUuid(); const states = [ 'registered', 'resolved' ]; jsApi.commands.changeState(subjectUuid, states);` |
 
 jsApi.commands.editObject
@@ -195,7 +195,7 @@ jsApi.commands.editObject
 | Описание: Команда для перехода на форму редактирования объекта |
 | --- |
 | Сигнатура метода: function editObject(uuid : string) : Void |
-| Описание аргументов: uuid — UUID объекта, на чью форму редактирования будет совершен переход |
+| Описание аргументов: - uuid — UUID объекта, на чью форму редактирования будет совершен переход |
 | Пример использования: Copy `jsApi.commands.editObject('serviceCall$2333202');` |
 
 jsApi.commands.quickAddObject
@@ -203,7 +203,7 @@ jsApi.commands.quickAddObject
 | Описание: Команда для вызова формы быстрого добавления объекта |
 | --- |
 | Сигнатура метода: function quickAddObject(classFqn : string, formCode : string, properties : Map<string, Object>, callback : Function) : Void |
-| Описание аргументов: classFqn — FQN класса или типа, в котором настроена форма быстрого добавления; formCode — код формы быстрого добавления; properties — значения атрибутов, которые необходимо предварительно заполнить на форме. Ключом является код атрибута. Значение зависит от типа атрибута. Допустимые значения описаны в разделе [Формат передачи данных](JSAPI_f.md). Недопустимые значения не предзаполняются. Атрибуты, отсутствующие на форме, не предзаполняются; callback — функция, которая вызывается по результату работы формы. Сигнатура функции: function callback(uuid : string, exception : Error) Параметры функции: uuid — идентификатор созданного объекта или null (если пользователь отказался от создания); exception — исключение, если возникла ошибка |
+| Описание аргументов: - classFqn — FQN класса или типа, в котором настроена форма быстрого добавления;<br>- formCode — код формы быстрого добавления;<br>- properties — значения атрибутов, которые необходимо предварительно заполнить на форме. Ключом является код атрибута. Значение зависит от типа атрибута. Допустимые значения описаны в разделе [Формат передачи данных](JSAPI_f.md). Недопустимые значения не предзаполняются. Атрибуты, отсутствующие на форме, не предзаполняются;<br>- callback — функция, которая вызывается по результату работы формы. Сигнатура функции: function callback(uuid : string, exception : Error) Параметры функции:<br> - uuid — идентификатор созданного объекта или null (если пользователь отказался от создания);<br> - exception — исключение, если возникла ошибка |
 | Пример использования: Copy `const fqn = 'serviceCall$request'; const formCode = 'quickFormForServiceCall'; const properties = { clientEmail: 'example@example.ru' }; jsApi.commands.quickAddObject(fqn, formCode, properties, (uuid, exception) => { if (exception) { console.error('exception', exception); } else { console.log('uuid нового запроса на обслуживание:', uuid); } });` |
 
 jsApi.commands.quickEditObject
@@ -211,7 +211,7 @@ jsApi.commands.quickEditObject
 | Описание: Команда для вызова формы быстрого редактирования объекта |
 | --- |
 | Сигнатура метода: function quickEditObject(uuid : string, formCode : string, properties : Map<string, Object>, callback : Function) : Void |
-| Описание аргументов: uuid — UUID редактируемого объекта formCode — код формы быстрого редактирования properties — значения атрибутов, которые необходимо предварительно заполнить на форме. Допустимые значения описаны в разделе [Формат передачи данных](JSAPI_f.md). callback — функция, которая вызывается по результату работы формы. Сигнатура функции: function callback(uuid : string, exception : Error) Параметры функции: uuid — uuid отредактированного объекта или null (если пользователь отказался от редактирования); exception — исключение, если возникла ошибка |
+| Описание аргументов: - uuid — UUID редактируемого объекта<br>- formCode — код формы быстрого редактирования<br>- properties — значения атрибутов, которые необходимо предварительно заполнить на форме. Допустимые значения описаны в разделе [Формат передачи данных](JSAPI_f.md).<br>- callback — функция, которая вызывается по результату работы формы. Сигнатура функции: function callback(uuid : string, exception : Error) Параметры функции:<br> - uuid — uuid отредактированного объекта или null (если пользователь отказался от редактирования);<br> - exception — исключение, если возникла ошибка |
 | Пример использования: Copy `const uuid = 'employee$1488605'; const formCode = 'quickFormForEmployee'; const properties = {}; jsApi.commands.quickEditObject(uuid, formCode, properties, (uuid, exception) => { if (exception) { console.error('exception', exception); } else { console.log('uuid отредактированного сотрудника:', uuid); } });` |
 
 ##### jsApi.requests — запросы
@@ -226,8 +226,8 @@ jsApi.requests.make
 | Описание: Метод делает запрос на указанный URL. Является оберткой над XmlHttpRequest. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function make(options : Object) : Promise<string, Object> |
-| Описание аргументов: options — опции для конфигурации запроса{ url: string, method: string, headers: {[key: string]: string}, body: string \| {[key: string]: string}responseType: string } где: url — URL, на который будет отправлен запрос; method — метод для обращения к URL; headers — имена свойств == имена заголовков, значения свойств == значения заголовков; body — строка, которая будет записана в тело запроса или объект, который будет превращен в строку в виде property1=value1&property2=value2; responseType — тип ответа сервера: "text" — результат в виде текста; "json" — результат в виде JSON; "blob" — результат в виде Blob; "arraybuffer" — результат в виде буфера данных (ArrayBuffer) |
-| Структура возвращаемого значения Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера в виде строки. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате:{ status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
+| Описание аргументов: - options — опции для конфигурации запроса{ url: string, method: string, headers: {[key: string]: string}, body: string \| {[key: string]: string}responseType: string } где:<br> - url — URL, на который будет отправлен запрос;<br> - method — метод для обращения к URL;<br> - headers — имена свойств == имена заголовков, значения свойств == значения заголовков;<br> - body — строка, которая будет записана в тело запроса или объект, который будет превращен в строку в виде property1=value1&property2=value2;<br> - responseType — тип ответа сервера:<br> - "text" — результат в виде текста;<br> - "json" — результат в виде JSON;<br> - "blob" — результат в виде Blob;<br> - "arraybuffer" — результат в виде буфера данных (ArrayBuffer) |
+| Структура возвращаемого значения Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера в виде строки. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате: { status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
 | Пример GET-запроса: Copy `const appRestBaseUrl = jsApi.getAppRestBaseUrl(); const subjectUuid = jsApi.extractSubjectUuid(); const url = `${appRestBaseUrl}/get/${subjectUuid}?attrs=title,UUID`; jsApi.requests.make({url}) .then(stringifiedResponse => { const response = JSON.parse(stringifiedResponse); console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 | Пример POST-запроса: Copy `const appRestBaseUrl = jsApi.getAppRestBaseUrl(); const subjectUuid = jsApi.extractSubjectUuid(); const url = `${appRestBaseUrl}/edit/${subjectUuid}`; const options = { body: JSON.stringify({ title: 'new title' }), method: 'POST', url }; jsApi.requests.make(options) .then(response => { console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 
@@ -236,7 +236,7 @@ jsApi.requests.json
 | Описание: Метод делает запрос на указанный URL. Является оберткой над XmlHttpRequest. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function json(options : Object) : Promise<Object, Object> |
-| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера, разобранный методом JSON.parse. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате:{ status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
+| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера, разобранный методом JSON.parse. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате: { status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
 | Пример GET-запроса: Copy `const appRestBaseUrl = jsApi.getAppRestBaseUrl(); const subjectUuid = jsApi.extractSubjectUuid(); const url = `${appRestBaseUrl}/get/${subjectUuid}?attrs=title,UUID`; jsApi.requests.json({url}) .then(response => { console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 | Пример POST-запроса: Copy `const appRestBaseUrl = jsApi.getAppRestBaseUrl(); const url = `${appRestBaseUrl}/find/serviceCall$request?attrs=title,UUID&limit=5`; const options = { method: 'POST', url }; jsApi.requests.json(options) .then(response => { console.log(response); return void 0; }).catch(error => { console.error(error); });` |
 
@@ -262,7 +262,7 @@ jsApi.urls.objectCard
 | Описание: Метод возвращает URL на карточку объекта |
 | --- |
 | Сигнатура команды: function objectCard(uuid : string) : string |
-| Описание аргумента: uuid — UUID объекта, на карточку которого нужно сгенерировать ссылку |
+| Описание аргумента: - uuid — UUID объекта, на карточку которого нужно сгенерировать ссылку |
 | Пример использования: Copy `const objectCardUrl = jsApi.urls.objectCard(uuid);` |
 
 jsApi.urls.objectAddForm
@@ -270,7 +270,7 @@ jsApi.urls.objectAddForm
 | Описание: Метод возвращает URL на форму добавления объекта |
 | --- |
 | Сигнатура команды: function objectAddForm(fqn : string) : string |
-| Описание аргумента: fqn — FQN класса, на форму добавления которого нужно сгенерировать ссылку |
+| Описание аргумента: - fqn — FQN класса, на форму добавления которого нужно сгенерировать ссылку |
 | Пример использования: Copy `const addFormUrl = jsApi.urls.objectAddForm(fqn);` |
 
 jsApi.urls.objectEditForm
@@ -278,7 +278,7 @@ jsApi.urls.objectEditForm
 | Описание: Метод возвращает URL на форму редактирования |
 | --- |
 | Сигнатура команды: function objectEditForm(uuid : string) : string |
-| Описание аргумента: uuid — UUID объекта, на форму редактирования которого нужно сгенерировать ссылку |
+| Описание аргумента: - uuid — UUID объекта, на форму редактирования которого нужно сгенерировать ссылку |
 | Пример использования: Copy `const editFormUrl = jsApi.urls.objectEditForm(uuid);` |
 
 jsApi.urls.goTo
@@ -286,7 +286,7 @@ jsApi.urls.goTo
 | Описание: Метод вызывает переход по переданному URL. В мобильном клиенте вызывает обработку URL |
 | --- |
 | Сигнатура команды: function goTo(link : String) |
-| Описание аргумента: link — cсылка для перехода |
+| Описание аргумента: - link — cсылка для перехода |
 
 ##### jsApi.configuration — конфигурирование встроенного приложения
 
@@ -300,13 +300,13 @@ jsApi.configuration.byContentCode
 | Описание: Метод предназначен для конфигурирования встроенного приложения через скриптовый модуль в SMP. Вызывает функцию в скриптовом модуле, имя которой равняется коду контента, в котором выведено встроенное приложение. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function byContentCode(moduleCode : string, args: ...Object) : Promise<Object, Object> |
-| Описание аргументов: moduleCode — код модуля, функция которого будут вызываться; args — аргументы, которые необходимо передать в функцию. Разрешенные типы аргументов: number, string, boolean, object |
-| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера, разобранный методом JSON.parse. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате:{ status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
+| Описание аргументов: - moduleCode — код модуля, функция которого будут вызываться;<br>- args — аргументы, которые необходимо передать в функцию. Разрешенные типы аргументов: number, string, boolean, object |
+| Структура возвращаемого значения: Если запрос завершен успешно и код ответа находится в диапазоне [200;300), то Promise содержит ответ сервера, разобранный методом JSON.parse. Если произошла ошибка, то Promise отклоняется и в ответе приходит объект в формате: { status: Number, // код ответа statusText: string, // расшифровка кода ответа responseText: string // ответ сервера } |
 | Мобильное приложение: Особенность работы метода при вызове встроенного приложения из навигационного меню: в модуле производится поиск метода конфигурации с названием равным значению параметра "Код контента со встроенным приложением" |
 
 jsApi.configuration.byDefault
 
-| Описание Служит для конфигурирования встроенного приложения через скриптовый модуль в SMP. Вызывает функцию в скриптовом модуле, имя которой равняется getConfiguration. При использовании в контексте встроенного приложения, обращение происходит по следующему правилу: Если есть модуль с кодом "<код встроенного приложения>_<moduleCode>", то метод вызывается в нем. Если такого модуля нет, то вызываем метод модуля с кодом "<moduleCode>". |
+| Описание Служит для конфигурирования встроенного приложения через скриптовый модуль в SMP. Вызывает функцию в скриптовом модуле, имя которой равняется getConfiguration. При использовании в контексте встроенного приложения, обращение происходит по следующему правилу: - Если есть модуль с кодом "<код встроенного приложения>_<moduleCode>", то метод вызывается в нем.<br>- Если такого модуля нет, то вызываем метод модуля с кодом "<moduleCode>". |
 | --- |
 | Сигнатура метода: function byDefault(moduleCode : string, args: ...Object) : Promise<Object, Object> |
 
@@ -326,18 +326,18 @@ WebSocket-канал — соединение между клиентом и с�
 
 jsApi.ws.subscribe
 
-| Описание:Метод предназначен для выполнения подписки на сообщения, передаваемые через WebSocket-канал. Автоматически подключается к брокеру сообщений перед подпиской, если еще не подключен |
+| Описание: Метод предназначен для выполнения подписки на сообщения, передаваемые через WebSocket-канал. Автоматически подключается к брокеру сообщений перед подпиской, если еще не подключен |
 | --- |
 | Сигнатура метода: function subscribe(destination : string, callback : Function) : Void |
-| Описание аргументов: destination — адрес в WebSocket-канале, на который подписываемся, может представлять из себя произвольную строку; callback — функция, вызвана при приходе сообщения через WebSocket-канал, на адрес destination. Сигнатура функции: function callback(message : Frame) где message — полученный фрейм с данными, само сообщение можно получить так: message.body |
+| Описание аргументов: - destination — адрес в WebSocket-канале, на который подписываемся, может представлять из себя произвольную строку;<br>- callback — функция, вызвана при приходе сообщения через WebSocket-канал, на адрес destination. Сигнатура функции: function callback(message : Frame) где message — полученный фрейм с данными, само сообщение можно получить так: message.body |
 | Пример использования: jsApi.ws.subscribe('dest', function(message) {console.log(message.body)}); |
 
 jsApi.ws.unsubscribe
 
-| Описание:Метод предназначен для прекращения подписки на рассылку сообщений, передаваемых через WebSocket-канал |
+| Описание: Метод предназначен для прекращения подписки на рассылку сообщений, передаваемых через WebSocket-канал |
 | --- |
 | Сигнатура метода: function unsubscribe(destination : string) : Void |
-| Описание аргумента: destination — адрес в WebSocket-канале, от рассылки на который отписываемся, может представлять из себя произвольную строку |
+| Описание аргумента: - destination — адрес в WebSocket-канале, от рассылки на который отписываемся, может представлять из себя произвольную строку |
 | Пример использования: jsApi.ws.unsubscribe('dest'); |
 
 jsApi.ws.connect
@@ -345,7 +345,7 @@ jsApi.ws.connect
 | Описание: Метод предназначен для подключения к брокеру сообщений, передаваемых через WebSocket-канал |
 | --- |
 | Сигнатура метода: function connect(callback : Function) : Void |
-| Описание аргумента: callback — функция, вызвана после подключения к брокеру сообщений Сигнатура функции: function callback() : Void |
+| Описание аргумента: - callback — функция, вызвана после подключения к брокеру сообщений Сигнатура функции: function callback() : Void |
 | Пример использования: jsApi.ws.connect(function(message) {console.log('Connected!')}); |
 
 jsApi.ws.disconnect
@@ -360,7 +360,7 @@ jsApi.ws.send
 | Описание: Метод предназначен для отправки сообщения в определенный адрес через WebSocket-канал. Автоматически подключается к брокеру сообщений перед отправкой, если еще не подключены |
 | --- |
 | Сигнатура метода: function send(destination : string, message : string) : Void |
-| Описание аргументов: destination — адрес в WebSocket-канале, в который отправляем сообщение, может представлять из себя произвольную строку; message — отправляемое сообщение, может представлять из себя произвольную строку |
+| Описание аргументов: - destination — адрес в WebSocket-канале, в который отправляем сообщение, может представлять из себя произвольную строку;<br>- message — отправляемое сообщение, может представлять из себя произвольную строку |
 | Пример использования: jsApi.ws.send('dest', 'Hello!'); |
 
 Для работы WebSocket JSAPI в браузере Edge во встроенном приложении необходимо подключить скрипты:
@@ -382,16 +382,16 @@ jsApi.events.addFieldChangeListener
 | Описание: Подписка на изменение значения атрибута на форме добавления /редактирования объекта |
 | --- |
 | Сигнатура метода: function addFieldChangeListener(attrCode : string, callback : Function) |
-| Описание аргументов: attrCode — код атрибута, на изменения которого производится подписка; callback — функция, которая будет вызвана при изменении атрибута. Сигнатура функции: function callback(result: Object) где result — объект со следующими полями: attribute — код атрибута, изменение которого было произведено, newValue — новое значение атрибута |
-| Структура поля newValue: В зависимости от типа значения атрибута на форме, newValue будет иметь разные типы значений (формат приведен в разделе "[Формат передачи данных](JSAPI_f.md)"): ссылочный (например ссылка на БО); перечислимый (например список типов); временной интервал; null, например, если для ссылочного типа будет выбрано значение [не указано] в поле выбора; строковой; вложенные в списки атрибуты |
+| Описание аргументов: - attrCode — код атрибута, на изменения которого производится подписка;<br>- callback — функция, которая будет вызвана при изменении атрибута. Сигнатура функции: function callback(result: Object) где result — объект со следующими полями: attribute — код атрибута, изменение которого было произведено, newValue — новое значение атрибута |
+| Структура поля newValue: В зависимости от типа значения атрибута на форме, newValue будет иметь разные типы значений (формат приведен в разделе "[Формат передачи данных](JSAPI_f.md)"): - ссылочный (например ссылка на БО);<br>- перечислимый (например список типов);<br>- временной интервал;<br>- null, например, если для ссылочного типа будет выбрано значение [не указано] в поле выбора;<br>- строковой;<br>- вложенные в списки атрибуты |
 | Пример использования: Copy `const callback = (result) => { console.log('result', result); }; jsApi.events.addFieldChangeListener('clientName', callback);` |
 
 jsApi.events.onFullscreenDisabled
 
 | Описание: Подписка на событие выхода из полноэкранного режима приложения |
 | --- |
-| Сигнатура метода:function onFullscreenDisabled(callback : Function) |
-| Описание аргумента: callback — функция, которая будет вызвана при выходе из полноэкранного режима. Сигнатура функции: function callback() |
+| Сигнатура метода: function onFullscreenDisabled(callback : Function) |
+| Описание аргумента: - callback — функция, которая будет вызвана при выходе из полноэкранного режима. Сигнатура функции: function callback() |
 | Пример использования: Copy `const resizeHandler = () => { // Например, логика изменения высоты ВП }; jsApi.events.onFullscreenDisabled(resizeHandler);` |
 
 jsApi.events.onFullscreenEnabled
@@ -399,7 +399,7 @@ jsApi.events.onFullscreenEnabled
 | Описание: Подписка на событие разворачивания приложения на весь экран |
 | --- |
 | Сигнатура метода: function onFullscreenEnabled(callback : Function) |
-| Описание аргумента: callback — функция, которая будет вызвана при разворачивании приложения на весь экран. Сигнатура функции: function callback() |
+| Описание аргумента: - callback — функция, которая будет вызвана при разворачивании приложения на весь экран. Сигнатура функции: function callback() |
 | Пример использования: Copy `const resizeHandler = () => { // Например, логика изменения высоты ВП }; jsApi.events.onFullscreenDisabled(resizeHandler);` |
 
 jsApi.events.onContentHide
@@ -407,7 +407,7 @@ jsApi.events.onContentHide
 | Описание: Подписка на событие скрытия контента на карточке /форме по условиям отображения |
 | --- |
 | Сигнатура метода: function onContentHide(callback : Function) |
-| Описание аргумента: callback — функция, которая будет вызвана при скрытии контента по условиям отображения. Сигнатура функции: function callback() |
+| Описание аргумента: - callback — функция, которая будет вызвана при скрытии контента по условиям отображения. Сигнатура функции: function callback() |
 | Пример использования: Copy `const callback = () => { console.log('onContentHide'); }; jsApi.events.onContentHide(callback);` |
 
 jsApi.events.onContentShow
@@ -415,7 +415,7 @@ jsApi.events.onContentShow
 | Описание: Подписка на событие показа контента на карточке /форме по условиям отображения |
 | --- |
 | Сигнатура метода: function onContentShow(callback : Function) |
-| Описание аргумента: callback — функция, которая будет вызвана при показе контента по условиям отображения. Сигнатура функции: function callback() |
+| Описание аргумента: - callback — функция, которая будет вызвана при показе контента по условиям отображения. Сигнатура функции: function callback() |
 | Пример использования: Copy `const callback = () => { console.log('onContentShow'); }; jsApi.events.onContentShow(callback);` |
 
 ##### jsApi.forms — взаимодействие с формой
@@ -449,7 +449,7 @@ jsApi.forms.changeResponsible
 | Описание: Команда вызова формы смены ответственного |
 | --- |
 | Сигнатура метода: function changeResponsible(uuid : string) : Promise<Object<string, Object>> |
-| Описание аргумента: uuid — идентификатор объекта, для которого необходимо вызвать форму |
+| Описание аргумента: - uuid — идентификатор объекта, для которого необходимо вызвать форму |
 | Структура возвращаемого значения: Если форма смены ответственного была сохранена, то Promise содержит объект, в котором по ключу responsible находится текущий ответственный в формате агрегирующего атрибута (см. [Формат передачи данных](JSAPI_f.md)). Если на форме смены ответственного было вызвано действие Отмена, то выполнится resolve со значением null/undefined. Если форма не была открыта из-за ошибки (например, в классе объекта не активен функционал назначения ответственного), то выполняется reject с ошибкой |
 
 |  |
@@ -470,7 +470,7 @@ jsApi.forms.getType
 | Описание: Метод определяет тип формы, на которой размещено встроенное приложение |
 | --- |
 | Сигнатура метода: function getType() : string |
-| Структура возвращаемого значения (метод возвращает string): addForm — форма добавления; editForm — форма редактирования; objectCard — карточка объекта; changeStateForm — форма смены статуса; changeResponsibleForm — форма изменения ответственного; changeCaseForm — форма смены типа; changeAssociationForm — форма смены привязки; quickAddForm — быстрая форма добавления; quickEditForm — быстрая форма редактирования addCommentForm — форма добавления комментария; editCommentForm — форма редактирования комментария; addFileForm — форма добавления файла; editFileForm — форма редактирования файла; userEventActionForm — форма пользовательского действия по событию |
+| Структура возвращаемого значения (метод возвращает string): - addForm — форма добавления;<br>- editForm — форма редактирования;<br>- objectCard — карточка объекта;<br>- changeStateForm — форма смены статуса;<br>- changeResponsibleForm — форма изменения ответственного;<br>- changeCaseForm — форма смены типа;<br>- changeAssociationForm — форма смены привязки;<br>- quickAddForm — быстрая форма добавления;<br>- quickEditForm — быстрая форма редактирования<br>- addCommentForm — форма добавления комментария;<br>- editCommentForm — форма редактирования комментария;<br>- addFileForm — форма добавления файла;<br>- editFileForm — форма редактирования файла;<br>- userEventActionForm — форма пользовательского действия по событию |
 | Пример использования. Получить тип текущей формы: jsApi.forms.getType() |
 
 ##### jsApi.eventActions — работа с действиями по событию
@@ -484,7 +484,7 @@ jsApi.eventActions.getEventActionExecutor
 | Описание: Команда для вызова пользовательского действия по событию из встроенного приложения |
 | --- |
 | Сигнатура метода: function getEventActionExecutor(eventUuid: string): EventActionExecutor |
-| Описание аргумента: eventUuid — идентификатор пользовательского действия по событию для выполнения |
+| Описание аргумента: - eventUuid — идентификатор пользовательского действия по событию для выполнения |
 
 Настройка исполнителя
 
@@ -493,21 +493,21 @@ jsApi.eventActions.getEventActionExecutor
 | Сигнатура метода: function setSubject(uuid: string): EventActionExecutor |
 | --- |
 | Описание: Метод задает один объект (контекстная переменная subject) для выполнения пользовательского действия по событию |
-| Описание аргумента: uuid — идентификатор объекта |
+| Описание аргумента: - uuid — идентификатор объекта |
 
 Или
 
 | Сигнатура метода: function setSubjects(uuids: string[]): EventActionExecutor |
 | --- |
 | Описание: Метод задает несколько объектов (контекстная переменная subjects) для выполнения пользовательского действия по событию |
-| Описание аргумента: uuids — идентификатор нескольких объектов |
+| Описание аргумента: - uuids — идентификатор нескольких объектов |
 
 Чтобы получить результат, вызовите метод выполнения действия:
 
 | Описание: Метод выполнения пользовательского действия по событию |
 | --- |
 | Сигнатура метода: function execute() : Promise<ResolveResult \| RejectResult> |
-| Структура возвращаемого значения: Общее описание формата возвращаемого значения приведено в разделе [Формат возвращаемого значения](JSAPI_def.md). При успешном запуске пользовательского действия по событию, SuccessResult (результат успешного выполнения действия) имеет следующий вид:{ eventActionType: 'async' \| 'sync' } где eventActionType — тип выполняемого действия: async — выполняемое действие является асинхронным; sync — выполняемое действие является синхронным |
+| Структура возвращаемого значения: Общее описание формата возвращаемого значения приведено в разделе [Формат возвращаемого значения](JSAPI_def.md). При успешном запуске пользовательского действия по событию, SuccessResult (результат успешного выполнения действия) имеет следующий вид: { eventActionType: 'async' \| 'sync' } где eventActionType — тип выполняемого действия: - async — выполняемое действие является асинхронным;<br>- sync — выполняемое действие является синхронным |
 
 Определение типа
 
@@ -527,8 +527,20 @@ Copy
 
 Примеры:
 
-1. Выполнение пользовательского действия по событию для одного объекта контекста (subject): Copy `jsApi.eventActions.getEventActionExecutor('userEvent$testA') .setSubject('serviceCall$49201') .execute()`
-2. Выполнение пользовательского действия по событию для нескольких объектов контекста (subjects): Copy `jsApi.eventActions.getEventActionExecutor('userEvent$testA') .setSubjects(['serviceCall$49201', 'serviceCall$49202']) .execute()`
+1. Выполнение пользовательского действия по событию для одного объекта контекста (subject):
+
+   Copy
+
+   ```text
+   jsApi.eventActions.getEventActionExecutor('userEvent$testA')     .setSubject('serviceCall$49201')     .execute()
+   ```
+2. Выполнение пользовательского действия по событию для нескольких объектов контекста (subjects):
+
+   Copy
+
+   ```text
+   jsApi.eventActions.getEventActionExecutor('userEvent$testA')     .setSubjects(['serviceCall$49201', 'serviceCall$49202'])     .execute()
+   ```
 
 ##### jsApi.contents — работа с контентом "Встроенное приложение"
 
@@ -545,7 +557,7 @@ jsApi.contents.getParameters
 | Описание: Команда для получения параметров, сохраненных в метаинформации контента, в котором находится встроенное приложение. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function getParameters() : Promise<Object.<string, Object>> |
-| Структура возвращаемого значения:Promise содержит объект, чьи ключи являются кодами параметров, а значения - значениями соответствующего параметра из метаинформации контента. Тип значения зависит от типа параметра. Возвращаемые значения параметров, описаны в разделе [Формат передачи данных](JSAPI_f.md) |
+| Структура возвращаемого значения: Promise содержит объект, чьи ключи являются кодами параметров, а значения - значениями соответствующего параметра из метаинформации контента. Тип значения зависит от типа параметра. Возвращаемые значения параметров, описаны в разделе [Формат передачи данных](JSAPI_f.md) |
 | Мобильное приложение: Особенность работы метода при вызове встроенного приложения из навигационного меню: возвращает пустой ответ |
 
 jsApi.contents.getInitialHeight
@@ -553,21 +565,21 @@ jsApi.contents.getInitialHeight
 | Описание: Команда для получения исходной высоты встроенного приложения в px |
 | --- |
 | Сигнатура метода: function getInitialHeight() : Integer |
-| Исключения: Error — приложение открыто не внутри iframe |
+| Исключения: - Error — приложение открыто не внутри iframe |
 
 jsApi.contents.getHeight
 
 | Описание: Команда для получения текущей высоты встроенного приложения в px |
 | --- |
 | Сигнатура метода: function getHeight() : Integer |
-| Исключения: Error — приложение открыто не внутри iframe |
+| Исключения: - Error — приложение открыто не внутри iframe |
 
 jsApi.contents.setHeight
 
 | Описание: Команда для установки высоты встроенного приложения в px |
 | --- |
 | Сигнатура метода: function setHeight(height: Integer) : Promise<{}> |
-| Описание аргумента: height — требуемая высота встроенного приложения в px |
+| Описание аргумента: - height — требуемая высота встроенного приложения в px |
 | Структура возвращаемого значения: Возвращается Promise<Object>, который вернет пустой объект, когда высота будет изменена |
 
 jsApi.contents.getIframeLayoutInfo
@@ -595,28 +607,28 @@ jsApi.modals.getDialogBuilder
 | Описание: Метод позволяет открыть модальное диалоговое окно. По умолчанию окно содержит кнопку **ОК** |
 | --- |
 | Сигнатура метода: function getDialogBuilder(content: string) : DialogBuilder |
-| Описание аргумента: content — содержание диалогового окна |
+| Описание аргумента: - content — содержание диалогового окна |
 
 Настройка диалогового окна. Заголовок
 
 | Сигнатура метода: function setTitle(title : String) : DialogBuilder |
 | --- |
 | Описание: Метод для настройки заголовка диалогового окна |
-| Описание аргумента: title — заголовок диалогового окна |
+| Описание аргумента: - title — заголовок диалогового окна |
 
 Настройка диалогового окна. Добавление кнопок
 
 | Сигнатуры методов: function addYesButton(title : string \| undefined) : DialogBuilder function addNoButton(title : string \| undefined) : DialogBuilder function addCancelButton(title : string \| undefined) : DialogBuilder |
 | --- |
 | Описание: Методы для настройки кнопок на диалоговом окне, отличных от **ОК** |
-| Описание аргумента: title — название кнопки. По умолчанию "Да", "Нет", **Отмена** в зависимости от типа кнопки |
+| Описание аргумента: - title — название кнопки. По умолчанию "Да", "Нет", **Отмена** в зависимости от типа кнопки |
 
 Настройка диалогового окна. Результат настройки
 
 | Описание: Метод отображения диалогового окна с настроенными заголовком и кнопками |
 | --- |
 | Сигнатура метода: function show() : Promise<{pressedButton: string} \| null, Error> |
-| Структура возвращаемого значения: Общее описание формата возвращаемого значения приведено в разделе [Формат возвращаемого значения](JSAPI_def.md). Если на диалоговое окно выведена кнопка **Отмена**, то ее нажатие является результатом работы, а не отменой действия. При успешном закрытии диалогового окна возвращаемое значение имеет следующий вид:{ pressedButton: 'ok' \| 'yes' \| 'no' \| 'cancel' } где: ok — нажата кнопка **ОК**; yes — нажата кнопка **Да**; no — нажата кнопка **Нет**; cancel — нажата кнопка **Отмена**. Значение null поддерживается, но не используется. При возникновении проблем метод возвращает ошибку |
+| Структура возвращаемого значения: Общее описание формата возвращаемого значения приведено в разделе [Формат возвращаемого значения](JSAPI_def.md). Если на диалоговое окно выведена кнопка **Отмена**, то ее нажатие является результатом работы, а не отменой действия. При успешном закрытии диалогового окна возвращаемое значение имеет следующий вид: { pressedButton: 'ok' \| 'yes' \| 'no' \| 'cancel' } где: - ok — нажата кнопка **ОК**;<br>- yes — нажата кнопка **Да**;<br>- no — нажата кнопка **Нет**;<br>- cancel — нажата кнопка **Отмена**. Значение null поддерживается, но не используется. При возникновении проблем метод возвращает ошибку |
 
 Определение типа
 
@@ -628,9 +640,27 @@ Copy
 
 Примеры:
 
-1. Открыть диалоговое окно с описанием, без заголовка и с кнопкой **ОК** (по умолчанию): Copy `var result = await jsApi.modals.getDialogBuilder('Описание').show() result.pressedButton // ok`
-2. Открыть диалоговое окно с заголовком, описанием и кнопкой **Да**: Copy `var result = await jsApi.modals.getDialogBuilder('Описание') .setTitle('Заголовок') .addYesButton() .show() result.pressedButton // yes`
-3. Открыть диалоговое окно с заголовком, описанием и кнопками **Да**, **Нет** и **Закрыть**: Copy `var result = await jsApi.modals.getDialogBuilder('Описание') .setTitle('Заголовок') .addYesButton() .addNoButton() .addCancelButton('Закрыть') .show() result.pressedButton // yes, no, cancel`
+1. Открыть диалоговое окно с описанием, без заголовка и с кнопкой **ОК** (по умолчанию):
+
+   Copy
+
+   ```javascript
+   var result = await jsApi.modals.getDialogBuilder('Описание').show()result.pressedButton // ok
+   ```
+2. Открыть диалоговое окно с заголовком, описанием и кнопкой **Да**:
+
+   Copy
+
+   ```javascript
+   var result = await jsApi.modals.getDialogBuilder('Описание')    .setTitle('Заголовок')    .addYesButton()    .show()result.pressedButton // yes
+   ```
+3. Открыть диалоговое окно с заголовком, описанием и кнопками **Да**, **Нет** и **Закрыть**:
+
+   Copy
+
+   ```javascript
+   var result = await jsApi.modals.getDialogBuilder('Описание')    .setTitle('Заголовок')    .addYesButton()    .addNoButton()    .addCancelButton('Закрыть')    .show()result.pressedButton // yes, no, cancel
+   ```
 
 jsApi.modals.getBodyLayoutInfo
 
@@ -672,14 +702,14 @@ jsApi.getBrowserType
 | Описание: Команда для получения типа браузера, в котором запущено встроенное приложение. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function getBrowserType() :string |
-| Структура возвращаемого значения. Метод возвращает строку, которая принимает значение: webView — встроенное приложение запущено в мобильном приложении; browser — встроенное приложение запущено в браузере |
+| Структура возвращаемого значения. Метод возвращает строку, которая принимает значение: - webView — встроенное приложение запущено в мобильном приложении;<br>- browser — встроенное приложение запущено в браузере |
 
 jsApi.getWebViewType
 
 | Описание: Команда для получения WebView, в котором запущено встроенное приложение. Доступен в мобильном приложении |
 | --- |
 | Сигнатура метода: function getWebViewType() : string |
-| Структура возвращаемого значения: Метод возвращает строку, которая принимает значение: Android — WebView запущено на устройстве под управлением OC Android; iOS — WebView запущено на устройстве под управлением OC iOS; null — для запуска встроенного приложения используется браузер |
+| Структура возвращаемого значения: Метод возвращает строку, которая принимает значение: - Android — WebView запущено на устройстве под управлением OC Android;<br>- iOS — WebView запущено на устройстве под управлением OC iOS;<br>- null — для запуска встроенного приложения используется браузер |
 
 ##### Устаревшие методы
 
@@ -693,8 +723,8 @@ addFieldChangeListener
 | --- | --- |
 | Описание: | Метод выполняет подписку на изменения значения атрибута на форме добавления /редактирования объекта |
 | Сигнатура метода: | function addFieldChangeListener(attrCode : string, callback : Function) |
-| Описание аргументов: | attrCode — код атрибута, на изменения которого производится подписка callback — функция, которая будет вызвана при изменении атрибута. Сигнатура функции: function callback(result: Object) где result — объект со следующими полями: attribute — код атрибута, изменение которого было произведено, newValue — новое значение атрибута |
-| Структура поля newValue | В зависимости от типа значения атрибута на форме, newValue будет иметь разные типы значений: Ссылочный атрибут, например, Ссылка на бизнес-объект вид result: {"attribute":"код_атрибута", "newValue":{"title":"название_объекта", "UUID":"UUID_Объекта"}} Значение newValue может быть null, например, если для ссылочного типа будет выбрано значение [не указано] вид result: {"attribute":"код_атрибута", "newValue":null} Перечислимый атрибут, например, Список типов вид result: {"attribute":"код_атрибута", "newValue":["type1", "type2", ..., "typeN"]} Временной интервал (значением будет строковое представление числа миллисекунд в интервале) вид result: {"attribute":"код_атрибута", "newValue":"123456"} Для остальных типов атрибутов выбрано их строковое представление вид result: {"attribute":"код_атрибута", "newValue":"строковое_представление_значения"} Для вложенных в списки атрибутов действуют те же правила, пример для атрибута типа "Набор ссылок на БО" вид result: {"attribute":"код_атрибута", "newValue":[{"title":"название_объекта1", "UUID":"UUID_объекта1"}, {"title":"название_объекта2", "UUID":"UUID_объекта2"}]} |
+| Описание аргументов: | - attrCode — код атрибута, на изменения которого производится подписка<br>- callback — функция, которая будет вызвана при изменении атрибута. Сигнатура функции: function callback(result: Object) где result — объект со следующими полями: attribute — код атрибута, изменение которого было произведено, newValue — новое значение атрибута |
+| Структура поля newValue | В зависимости от типа значения атрибута на форме, newValue будет иметь разные типы значений: - Ссылочный атрибут, например, Ссылка на бизнес-объект вид result: {"attribute":"код_атрибута", "newValue":{"title":"название_объекта", "UUID":"UUID_Объекта"}}<br>- Значение newValue может быть null, например, если для ссылочного типа будет выбрано значение [не указано] вид result: {"attribute":"код_атрибута", "newValue":null}<br>- Перечислимый атрибут, например, Список типов вид result: {"attribute":"код_атрибута", "newValue":["type1", "type2", ..., "typeN"]}<br>- Временной интервал (значением будет строковое представление числа миллисекунд в интервале) вид result: {"attribute":"код_атрибута", "newValue":"123456"}<br>- Для остальных типов атрибутов выбрано их строковое представление вид result: {"attribute":"код_атрибута", "newValue":"строковое_представление_значения"}<br>- Для вложенных в списки атрибутов действуют те же правила, пример для атрибута типа "Набор ссылок на БО" вид result: {"attribute":"код_атрибута", "newValue":[{"title":"название_объекта1", "UUID":"UUID_объекта1"}, {"title":"название_объекта2", "UUID":"UUID_объекта2"}]} |
 
 getCurrentContentParameters
 

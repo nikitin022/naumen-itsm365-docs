@@ -45,17 +45,49 @@ HTTPS (HyperText Transfer Protocol Secure) — расширение проток
 Для настройки HTTPs в Apache Tomcat выполните следующие действия:
 
 1. Откройте файл server.xml в папке conf установленного Apache Tomcat.
-2. Найдите и скопируйте блок <Connector>, добавив опции: SSLEnabled="true" scheme="https" secure="true" — включение SSL. clientAuth="false" — отключение клиентской аутентификации. sslProtocol="TLS" — выбор безопасного протокола (TLS). SSLCertificateFile="/path/to/certificate.crt" — путь к файлу сертификата или цепочки сертификатов на сервере. SSLCertificateKeyFile="/path/to/keyfile.key" — путь к файлу закрытого ключа. Ключ не должен требовать пароля.
+2. Найдите и скопируйте блок <Connector>, добавив опции:
+
+   - SSLEnabled="true" scheme="https" secure="true" — включение SSL.
+   - clientAuth="false" — отключение клиентской аутентификации.
+   - sslProtocol="TLS" — выбор безопасного протокола (TLS).
+   - SSLCertificateFile="/path/to/certificate.crt" — путь к файлу сертификата или цепочки сертификатов на сервере.
+   - SSLCertificateKeyFile="/path/to/keyfile.key" — путь к файлу закрытого ключа. Ключ не должен требовать пароля.
 3. Измените значение опции port на значение, отличное от номера порта HTTP коннектора.
 4. Удалите опцию redirectPort.
-5. После внесения изменений, блок будет выглядеть примерно так:<Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" connectionTimeout="20000" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" SSLCertificateFile="/path/to/certificate.crt" SSLCertificateKeyFile="/path/to/keyfile.key" URIEncoding="UTF-8" relaxedPathChars=""}{][|" relaxedQueryChars=""}{][|" maxHttpHeaderSize="32768" />
+5. После внесения изменений, блок будет выглядеть примерно так:
+
+   ```text
+   <Connector port="8443" 
+      protocol="org.apache.coyote.http11.Http11NioProtocol"
+      connectionTimeout="20000"
+      SSLEnabled="true" scheme="https" secure="true"
+      clientAuth="false" sslProtocol="TLS"
+      SSLCertificateFile="/path/to/certificate.crt"
+      SSLCertificateKeyFile="/path/to/keyfile.key"
+      URIEncoding="UTF-8"
+      relaxedPathChars=""}{][|"
+      relaxedQueryChars=""}{][|"
+      maxHttpHeaderSize="32768" />
+   ```
 
 Перенаправление с HTTP на HTTPS
 
 Для настройки автоматического перенаправления http на https выполните следующие действия:
 
 1. Откройте файл web.xml в папке conf установленного Apache Tomcat.
-2. В блок <web-app> добавьте следующие строки:<security-constraint> <web-resource-collection> <web-resource-name>securedapp</web-resource-name> <url-pattern>/*</url-pattern> </web-resource-collection> <user-data-constraint> <transport-guarantee>CONFIDENTIAL</transport-guarantee> </user-data-constraint> </security-constraint>
+2. В блок <web-app> добавьте следующие строки:
+
+   ```text
+   <security-constraint>
+      <web-resource-collection>
+         <web-resource-name>securedapp</web-resource-name>
+         <url-pattern>/*</url-pattern>
+      </web-resource-collection>
+      <user-data-constraint>
+         <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+      </user-data-constraint>
+   </security-constraint>
+   ```
 
 Для работы перенаправления должен быть настроен как https-коннектор, так и http-коннектор, с которого будет осуществляться перенаправление.
 

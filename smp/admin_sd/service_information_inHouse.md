@@ -30,8 +30,12 @@
 
 Выполните следующие действия:
 
-1. Чтобы узнать PID процесса приложения, в терминале (с правами root или пользователя, от имени которого запущено приложение) выполните команду: pgrep -f /opt/naumen/nausd4
-2. Чтобы получить стеки потоков, в терминале (с правами пользователя, от имени которого запущено приложение) выполните команду: /opt/naumen/java/bin/jstack $PID > "/tmp/stack.$(date +%Y%m%d-%H%M%S).$PID.txt"
+1. Чтобы узнать PID процесса приложения, в терминале (с правами root или пользователя, от имени которого запущено приложение) выполните команду:
+
+   pgrep -f /opt/naumen/nausd4
+2. Чтобы получить стеки потоков, в терминале (с правами пользователя, от имени которого запущено приложение) выполните команду:
+
+   /opt/naumen/java/bin/jstack $PID > "/tmp/stack.$(date +%Y%m%d-%H%M%S).$PID.txt"
 
 В результате будет сформирован текстовый файл, содержащий стеки потоков приложения.
 
@@ -41,9 +45,15 @@
 
 Выполните следующие действия:
 
-1. Добавьте удаленное подключение. https://itsm365.com/smp/Content/Resources/Images/adm_sd/sisInf_01.png
-2. Перейдите на вкладку стеков Thread и нажмите Thread dump. https://itsm365.com/smp/Content/Resources/Images/adm_sd/sisInf_02.png
-3. Сохраните стеки потоков на диск. https://itsm365.com/smp/Content/Resources/Images/adm_sd/sisInf_03.png
+1. Добавьте удаленное подключение.
+
+   https://itsm365.com/smp/Content/Resources/Images/adm_sd/sisInf_01.png
+2. Перейдите на вкладку стеков Thread и нажмите Thread dump.
+
+   https://itsm365.com/smp/Content/Resources/Images/adm_sd/sisInf_02.png
+3. Сохраните стеки потоков на диск.
+
+   https://itsm365.com/smp/Content/Resources/Images/adm_sd/sisInf_03.png
 
 Снятие стеков потоков с помощью Java Melody
 
@@ -54,7 +64,9 @@
 1. Войдите в приложение под суперпользователем.
 2. В адресной строке вместо .../sd/operator наберите .../sd/monitoring. Откроется окно мониторинга JavaMelody.
 3. В блоке Threads перейдите по ссылке Details. Откроется перечень потоков приложения.
-4. Внизу страницы перейдите по ссылке Dump threads as text. https://itsm365.com/smp/Content/Resources/Images/adm_sd/sisInf_04.png
+4. Внизу страницы перейдите по ссылке Dump threads as text.
+
+   https://itsm365.com/smp/Content/Resources/Images/adm_sd/sisInf_04.png
 
 В результате откроется стек потоков приложения, который необходимо сохранить в виде текстового файла.
 
@@ -62,9 +74,44 @@
 
 Чтобы настроить автоматическое периодическое снятие стеков потоков, выполните следующие действия:
 
-1. Создайте файл stack.sh. Значения переменных приведены для примера, измените значение переменных в соответствии с имеющейся инсталляцией приложения.#!/bin/bash # Срок хранения стеков потоков в днях DAYS_TO_STORE=3 # Расположение JAVA JAVA_HOME=/opt/naumen/java # Расположение стеков потоков STACK_PATH=/opt/naumen/mon/stack #Директория установки приложения APP_DIR=/opt/naumen/nausd4 if [[ ! -d "$STACK_PATH" ]]; then mkdir -p "$STACK_PATH" fi # Поиск PID приложения PID=$(cat "$APP_DIR/tomcat/temp/catalina.pid") # Снятие стека потоков if [[ "$PID" =~ ^[0-9]+$ ]]; then stack_file="${STACK_PATH}/stack-$(date +%F-%H%M%S)-${PID}.txt" echo "PID: $PID" > "$stack_file" $JAVA_HOME/bin/jstack -l "$PID" >> "$stack_file" # Удаление старых стеков find "$STACK_PATH" -name "stack-*" -mtime +"$DAYS_TO_STORE" -delete else echo "Wrong PID: $PID" fi
-2. Сделайте данный скрипт исполняемым: chmod +x stack.sh
-3. Добавьте скрипт в crontab пользователя, от имени которого запущено приложение (crontab -e): */5 * * * * $SCRIPT_PATH/stack.sh где $SCRIPT_PATH путь до скрипта stack.sh
+1. Создайте файл stack.sh.
+
+   Значения переменных приведены для примера, измените значение переменных в соответствии с имеющейся инсталляцией приложения.
+
+   ```text
+   #!/bin/bash
+   # Срок хранения стеков потоков в днях
+   DAYS_TO_STORE=3
+   # Расположение JAVA
+   JAVA_HOME=/opt/naumen/java
+   # Расположение стеков потоков
+   STACK_PATH=/opt/naumen/mon/stack
+   #Директория установки приложения
+   APP_DIR=/opt/naumen/nausd4
+   if [[ ! -d "$STACK_PATH" ]]; then
+   mkdir -p "$STACK_PATH"
+   fi
+   # Поиск PID приложения
+   PID=$(cat "$APP_DIR/tomcat/temp/catalina.pid")
+   # Снятие стека потоков
+   if [[ "$PID" =~ ^[0-9]+$ ]]; then
+   stack_file="${STACK_PATH}/stack-$(date +%F-%H%M%S)-${PID}.txt"
+   echo "PID: $PID" > "$stack_file"
+   $JAVA_HOME/bin/jstack -l "$PID" >> "$stack_file"
+   # Удаление старых стеков
+   find "$STACK_PATH" -name "stack-*" -mtime +"$DAYS_TO_STORE" -delete
+   else
+   echo "Wrong PID: $PID"
+   fi
+   ```
+2. Сделайте данный скрипт исполняемым:
+
+   chmod +x stack.sh
+3. Добавьте скрипт в crontab пользователя, от имени которого запущено приложение (crontab -e):
+
+   */5 * * * * $SCRIPT_PATH/stack.sh
+
+   где $SCRIPT_PATH путь до скрипта stack.sh
 
 Особенности. При автоматическом периодическом снятии стеков потоков можно пропустить искомый период. Например, если проблема возникает периодически при выполнении пользователем определенных действий. В этом случае рекомендуется производить частое снятие стеков потоков вручную и по мере снятия производить действия, приводящие к проблеме.
 
@@ -137,7 +184,10 @@ HAR-файл — это лог сетевых HTTP запросов браузе
 
 Для сбора сетевой статистики браузера выполните следующие действия:
 
-1. Откройте "Инструменты разработчика" (Developer tools) одним из способов:Меню браузера (в верхнем правом углу) → "Дополнительные инструменты" (More tools) → "Инструменты разработчика" (Developer tools).Нажмите на клавиатуре Ctrl+Shift+I.
+1. Откройте "Инструменты разработчика" (Developer tools) одним из способов:
+
+   - Меню браузера (в верхнем правом углу) → "Дополнительные инструменты" (More tools) → "Инструменты разработчика" (Developer tools).
+   - Нажмите на клавиатуре Ctrl+Shift+I.
 2. Перейдите на вкладку "Сеть" (Network).
 3. Проверьте — круглая кнопка в левом верхнем углу панели инструментов должна быть красной. Если кнопка серая, нажмите ее, чтобы начать запись.
 4. Установите флажок "Сохранять журнал" (Preserve log).

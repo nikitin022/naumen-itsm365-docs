@@ -22,8 +22,14 @@ https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_01.
 Чтобы добавить новую позицию, выполните следующие действия:
 
 1. Откройте карточку заявки.
-2. Откройте меню действий с объектом и выберите **Добавить новую позицию**. Меню действий с объектом можно открыть из списка объектов или из карточки объекта. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_02.png
-3. На экране добавления объекта заполните поля. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_03.png
+2. Откройте меню действий с объектом и выберите **Добавить новую позицию**.
+
+   Меню действий с объектом можно открыть из списка объектов или из карточки объекта.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_02.png
+3. На экране добавления объекта заполните поля.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_03.png
 4. Нажмите (Android) или **Добавить** (iOS) на верхней панели справа. На экране отобразится сообщение "Объект успешно создан".
 
 ### Добавить позицию из прайс-листа, связанного с договором
@@ -31,8 +37,14 @@ https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_01.
 Чтобы выбрать позицию из прайс-листа, выполните следующие действия:
 
 1. Откройте карточку заявки.
-2. Откройте меню действий с объектом и выберите **Добавить позицию из прайс-листа**. Меню действий с объектом можно открыть из списка объектов или из карточки объекта. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_02.png
-3. На экране добавления объекта заполните поля. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_04.png
+2. Откройте меню действий с объектом и выберите **Добавить позицию из прайс-листа**.
+
+   Меню действий с объектом можно открыть из списка объектов или из карточки объекта.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_02.png
+3. На экране добавления объекта заполните поля.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_04.png
 4. Нажмите (Android) или **Добавить** (iOS) на верхней панели справа. На экране отобразится сообщение "Объект успешно создан".
 
 ### Просмотр списка позиции спецификации
@@ -41,17 +53,31 @@ https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_01.
 
 Чтобы просмотреть список позиций спецификации:
 
-1. Откройте карточку заявки и нажмите **Позиции спецификации ()**. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_01.png
-2. Откроется экран со списком позиций спецификации. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_05.png
+1. Откройте карточку заявки и нажмите **Позиции спецификации ()**.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_01.png
+2. Откроется экран со списком позиций спецификации.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_05.png
 
 ### Формирование документа
 
 Если включена метка "Печатные формы", на любом этапе работы с заявкой можно сформировать документ.
 
 1. Откройте карточку заявки.
-2. Откройте меню действий с объектом и выберите **Сформировать документ**. Меню действий с объектом можно открыть из списка объектов или из карточки объекта. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_02.png
-3. На экране "Сформировать документ" нажмите на поле "Шаблон" и выберите шаблон на отдельном экране. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_06.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_07.png
-4. Выбранный шаблон отобразится в поле шаблон. Нажмите (Android) или **Добавить** (iOS) на верхней панели справа. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_08.png
+2. Откройте меню действий с объектом и выберите **Сформировать документ**.
+
+   Меню действий с объектом можно открыть из списка объектов или из карточки объекта.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_02.png
+3. На экране "Сформировать документ" нажмите на поле "Шаблон" и выберите шаблон на отдельном экране.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_06.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_07.png
+4. Выбранный шаблон отобразится в поле шаблон.
+
+   Нажмите (Android) или **Добавить** (iOS) на верхней панели справа.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_08.png
 
 Документ прикрепится к заявке и будет отображаться в списке файлов. Файлы документов доступны для просмотра заказчику.
 
@@ -63,9 +89,17 @@ https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_09.
 
 Чтобы добавить подпись, выполните следующие действия:
 
-1. Откройте карточку заявки и нажмите **Подпись заказчика**. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_22.png
-2. На открывшемся экране нажмите кнопку добавления подписи. Напишите подпись пальцем или стилусом. Нажмите **Сохранить** внизу экрана. Появится сообщение, что подпись добавлена. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_23.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_24.png
-3. Подпись заказчика будет отображаться на экране карточки заявки. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_25.png
+1. Откройте карточку заявки и нажмите **Подпись заказчика**.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_22.png
+2. На открывшемся экране нажмите кнопку добавления подписи. Напишите подпись пальцем или стилусом.
+
+   Нажмите **Сохранить** внизу экрана. Появится сообщение, что подпись добавлена.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_23.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_24.png
+3. Подпись заказчика будет отображаться на экране карточки заявки.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/fin_25.png
 
 Пример документа "Акт с печатью и подписью" с подписью заказчика.
 

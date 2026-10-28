@@ -16,9 +16,15 @@
 
 Выполнение действия
 
-1. Нажмите **Редактировать**. https://itsm365.com/smp/Content/Resources/Images/mobile/card_m_iOS_4.pnghttps://itsm365.com/smp/Content/Resources/Images/mobile/actions_iOS.png
-2. На экране "Редактирование" заполните значения атрибутов объекта. Набор атрибутов зависит от настройки мобильного приложения. Для ввода значения отдельного атрибута нажмите на поле атрибута и укажите его значение, см. подробнее [Типы атрибутов на формах действий. iOS](attributes_types.md).
-3. Нажмите **Готово** на верхней панели экрана "Редактирование". https://itsm365.com/smp/Content/Resources/Images/mobile/form_edit_ios_1.PNG
+1. Нажмите **Редактировать**.
+
+   https://itsm365.com/smp/Content/Resources/Images/mobile/card_m_iOS_4.pnghttps://itsm365.com/smp/Content/Resources/Images/mobile/actions_iOS.png
+2. На экране "Редактирование" заполните значения атрибутов объекта. Набор атрибутов зависит от настройки мобильного приложения.
+
+   Для ввода значения отдельного атрибута нажмите на поле атрибута и укажите его значение, см. подробнее [Типы атрибутов на формах действий. iOS](attributes_types.md).
+3. Нажмите **Готово** на верхней панели экрана "Редактирование".
+
+   https://itsm365.com/smp/Content/Resources/Images/mobile/form_edit_ios_1.PNG
 
 ---
 

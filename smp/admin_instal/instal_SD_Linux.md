@@ -36,8 +36,40 @@ Oracle. Создание пользователя
 
 Наиболее критична данная настройка на сервере СУБД, т.к. она влияет на правила сортировки. На сервере приложения можно оставить ту, с какой удобнее работать администраторам. Для унификации рекомендуется делать одинаковые настройки на всех серверах системы.
 
-- Дистрибутивы, основанные на Debian, использующие формат пакетов Deb Сгенерируйте локаль: # locale-gen ru_RU.UTF-8 Отсортируйте список существующих локалей, содержащих ru: # localectl list-locales | grep ru Установите локаль: # localectl set-locale ru_RU.UTF-8
-- Дистрибутивы на базе RedHat, использующие формат пакетов RPM Установите языковую библиотеку: # dnf install glibc-langpack-ru Отсортируйте список существующих локалей, содержащих ru: # localectl list-locales | grep ru Установите локаль: # localectl set-locale ru_RU.UTF-8 Чтобы в консоли нормально отображался русский шрифт, выполните команду: # setfont UniCyr_8x16 В файле /etc/vconsole.conf пропишите: FONT="UniCyr_8x16"
+- Дистрибутивы, основанные на Debian, использующие формат пакетов Deb
+
+  Сгенерируйте локаль:
+
+  # locale-gen ru_RU.UTF-8
+
+  Отсортируйте список существующих локалей, содержащих ru:
+
+  # localectl list-locales | grep ru
+
+  Установите локаль:
+
+  # localectl set-locale ru_RU.UTF-8
+- Дистрибутивы на базе RedHat, использующие формат пакетов RPM
+
+  Установите языковую библиотеку:
+
+  # dnf install glibc-langpack-ru
+
+  Отсортируйте список существующих локалей, содержащих ru:
+
+  # localectl list-locales | grep ru
+
+  Установите локаль:
+
+  # localectl set-locale ru_RU.UTF-8
+
+  Чтобы в консоли нормально отображался русский шрифт, выполните команду:
+
+  # setfont UniCyr_8x16
+
+  В файле /etc/vconsole.conf пропишите:
+
+  FONT="UniCyr_8x16"
 
 Установка времени
 
@@ -57,8 +89,12 @@ Oracle. Создание пользователя
 
 Рекомендуем настроить синхронизацию времени с NTP сервером. Установите chrony.
 
-- Дистрибутивы, основанные на Debian, использующие формат пакетов Deb # apt install chrony
-- Дистрибутивы на базе RedHat, использующие формат пакетов RPM # dnf install chrony
+- Дистрибутивы, основанные на Debian, использующие формат пакетов Deb
+
+  # apt install chrony
+- Дистрибутивы на базе RedHat, использующие формат пакетов RPM
+
+  # dnf install chrony
 
 В файле /etc/chrony/chrony.conf укажите с какими NTP серверами нужно синхронизировать время.
 
@@ -68,8 +104,44 @@ Oracle. Создание пользователя
 
 Установка пакетов, необходимых для работы и удобства администрирования
 
-- Установка пакетов для удобства администрирования Установка этих пакетов не является обязательной для работы системы, но рекомендуется для удобства администрирования. Дистрибутивы, основанные на Debian, использующие формат пакетов Deb # apt install iotop atop unzip zip tar wget vim curl nano sysstat net-tools Дистрибутивы на базе RedHat, использующие формат пакетов RPM# dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm # dnf install iotop atop unzip zip tar wget vim curl nano sysstat net-tools
-- Установка пакетов для работы отчетов Для корректного определения шрифтов, установленных в системе, требуется наличие пакета fontconfig. Установите пакет fontconfig следующим образом: Дистрибутивы, основанные на Debian, использующие формат пакетов Deb # apt install fontconfig Дистрибутивы на базе RedHat, использующие формат пакетов RPM # yum install fontconfig Для корректной работы выгрузки в PDF отчетов, использующих шрифты Microsoft (например, Arial), на сервере приложения необходимо установить пакет со шрифтами Microsoft Дистрибутивы, основанные на Debian, использующие формат пакетов Deb # apt install ttf-mscorefonts-installer Дистрибутивы на базе RedHat, использующие формат пакетов RPM# yum install epel-release # yum install cabextract xorg-x11-font-utils # yum install https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm
+- **Установка пакетов для удобства администрирования**
+
+  Установка этих пакетов не является обязательной для работы системы, но рекомендуется для удобства администрирования.
+
+  - Дистрибутивы, основанные на Debian, использующие формат пакетов Deb
+
+    # apt install iotop atop unzip zip tar wget vim curl nano sysstat net-tools
+  - Дистрибутивы на базе RedHat, использующие формат пакетов RPM
+
+    ```bash
+    # dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+    # dnf install iotop atop unzip zip tar wget vim curl nano sysstat net-tools
+    ```
+- **Установка пакетов для работы отчетов**
+
+  Для корректного определения шрифтов, установленных в системе, требуется наличие пакета fontconfig.
+
+  Установите пакет fontconfig следующим образом:
+
+  - Дистрибутивы, основанные на Debian, использующие формат пакетов Deb
+
+    # apt install fontconfig
+  - Дистрибутивы на базе RedHat, использующие формат пакетов RPM
+
+    # yum install fontconfig
+
+  Для корректной работы выгрузки в PDF отчетов, использующих шрифты Microsoft (например, Arial), на сервере приложения необходимо установить пакет со шрифтами Microsoft
+
+  - Дистрибутивы, основанные на Debian, использующие формат пакетов Deb
+
+    # apt install ttf-mscorefonts-installer
+  - Дистрибутивы на базе RedHat, использующие формат пакетов RPM
+
+    ```bash
+    # yum install epel-release
+    # yum install cabextract xorg-x11-font-utils
+    # yum install https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm
+    ```
 
 Настройка swappiness
 
@@ -129,10 +201,21 @@ EOF
 
 Для установки OpenJDK выполните следующие действия:
 
-1. Загрузите (https://cloud.naumen.ru/index.php/s/JlzlgRLhdNbonl4) дистрибутив OpenJDK нужной версии и разрядности с сайта компании NAUMEN. Также можно загрузить дистрибутив OpenJDK с сайта adoptopenjdk.net (https://adoptopenjdk.net/)
-2. Скопируйте дистрибутив OpenJDK в подготовленную директорию приложения. cp <файл дистрибутива OpenJDK> /opt/naumen/
-3. Разархивируйте дистрибутив.cd /opt/naumen tar -xaf <файл дистрибутива OpenJDK>
-4. Создайте символическую ссылку "java", указывающую на распакованный каталог java (для удобства администрирования). ln -s <папка OpenJDK> java
+1. Загрузите (https://cloud.naumen.ru/index.php/s/JlzlgRLhdNbonl4) дистрибутив OpenJDK нужной версии и разрядности с сайта компании NAUMEN.
+
+   Также можно загрузить дистрибутив OpenJDK с сайта adoptopenjdk.net (https://adoptopenjdk.net/)
+2. Скопируйте дистрибутив OpenJDK в подготовленную директорию приложения.
+
+   cp <файл дистрибутива OpenJDK> /opt/naumen/
+3. Разархивируйте дистрибутив.
+
+   ```text
+   cd /opt/naumen
+   tar -xaf <файл дистрибутива OpenJDK>
+   ```
+4. Создайте символическую ссылку "java", указывающую на распакованный каталог java (для удобства администрирования).
+
+   ln -s <папка OpenJDK> java
 
 ## Установка сервера приложений Apache Tomcat
 
@@ -140,8 +223,17 @@ EOF
 
 Для установки Apache Tomcat выполните следующие действия:
 
-1. Загрузите (https://cloud.naumen.ru/index.php/s/DtaUGIyyf2eNLn0) дистрибутив Apache Tomcat соответствующей разрядности и для нужной версии Java с сайта компании NAUMEN. Не рекомендуется загружать Apache Tomcat с официального сайта Apache, т.к. дистрибутив не адаптирован для запуска приложения SMP (не создан файл bin/setenv.sh с нужными настройками, не поправлен специальным образом conf/server.xml).
-2. Распакуйте архив Apache Tomcat и переименуйте полученную директорию в tomcat:cd /opt/naumen/nausd4 wget <ссылка на дистрибутив tomcat> tar -xaf <файл дистрибутива tomcat> mv <папка tomcat> tomcat
+1. Загрузите (https://cloud.naumen.ru/index.php/s/DtaUGIyyf2eNLn0) дистрибутив Apache Tomcat соответствующей разрядности и для нужной версии Java с сайта компании NAUMEN.
+
+   Не рекомендуется загружать Apache Tomcat с официального сайта Apache, т.к. дистрибутив не адаптирован для запуска приложения SMP (не создан файл bin/setenv.sh с нужными настройками, не поправлен специальным образом conf/server.xml).
+2. Распакуйте архив Apache Tomcat и переименуйте полученную директорию в tomcat:
+
+   ```text
+   cd /opt/naumen/nausd4
+   wget <ссылка на дистрибутив tomcat>
+   tar -xaf <файл дистрибутива tomcat>
+   mv <папка tomcat> tomcat
+   ```
 3. Если необходимо определить нестандартные ограничения на потребление памяти java (Xmx, Xms) отредактируйте параметры в файле /opt/naumen/nausd4/tomcat/bin/setenv.sh, см. Приложение 1. Файл setenv.sh.
 
 ## Автозапуск приложения на ОС Linux
@@ -152,30 +244,113 @@ EOF
 
 Чтобы настроить автозапуск приложения для Linux-систем, использующих при загрузке систему systemd (например, CentOS 7, Ubuntu 18.04, Debian 9), выполните следующие действия:
 
-1. Создайте файл /lib/systemd/system/tomcat.service:[Unit] Description=Naumen SD 4 Tomcat service After=network.target [Service] Type=forking User=nausd4 Group=nausd4 ExecStart=/opt/naumen/nausd4/tomcat/bin/startup.sh ExecStop=/opt/naumen/nausd4/tomcat/bin/shutdown.sh 60 -force SuccessExitStatus=143 [Install] WantedBy=multi-user.target
-2. Выполните команду:# systemctl daemon-reload # systemctl enable tomcat # systemctl start tomcat
+1. Создайте файл /lib/systemd/system/tomcat.service:
+
+   ```text
+   [Unit]
+   Description=Naumen SD 4 Tomcat service
+   After=network.target
+
+   [Service]
+   Type=forking
+   User=nausd4
+   Group=nausd4
+   ExecStart=/opt/naumen/nausd4/tomcat/bin/startup.sh
+   ExecStop=/opt/naumen/nausd4/tomcat/bin/shutdown.sh 60 -force
+   SuccessExitStatus=143
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+2. Выполните команду:
+
+   ```text
+   # systemctl daemon-reload
+   # systemctl enable tomcat
+   # systemctl start tomcat
+   ```
 
 Для Linux-систем, использующих при загрузке скрипт инициализации /sbin/init
 
 Чтобы настроить автозапуск для Linux-систем, использующих при загрузке скрипт инициализации /sbin/init, выполните следующие действия:
 
-1. Добавьте скрипт tomcat в /etc/init.d:#!/bin/bash # # Startup script for the Apache Tomcat server # # chkconfig: - 85 15 # description: tomcat # processname: tomcat # config: PREFIX="/opt/naumen/nausd4/tomcat/bin" NAUUSER="nausd4" STRTCMD="startup.sh" STPCMD="shutdown.sh 60 -force" case "$1" in start) echo "Starting up NAUMEN SD 4" su - ${NAUUSER} -c ${PREFIX}/${STRTCMD} ;; stop) echo "Shutting down NAUMEN SD 4" su - ${NAUUSER} -c ${PREFIX}/${STPCMD} ;; *) echo "Usage: nausd4 start|stop" ;; esac exit 0
-2. Добавьте скрипт в автоматический запуск. Для redhat-based дистрибутивов Linux:# chmod +x /etc/init.d/tomcat # chkconfig --add tomcat # chkconfig tomcat on Для debian-based дистрибутивов Linux:# chmod +x /etc/init.d/tomcat # update-rc.d tomcat defaults
+1. Добавьте скрипт tomcat в /etc/init.d:
+
+   ```text
+   #!/bin/bash
+   #
+   # Startup script for the Apache Tomcat server
+   #
+   # chkconfig: - 85 15
+   # description: tomcat
+   # processname: tomcat
+   # config:
+   PREFIX="/opt/naumen/nausd4/tomcat/bin"
+   NAUUSER="nausd4"
+   STRTCMD="startup.sh"
+   STPCMD="shutdown.sh 60 -force"
+   case "$1" in
+   start)
+   echo "Starting up NAUMEN SD 4"
+   su - ${NAUUSER} -c ${PREFIX}/${STRTCMD}
+   ;;
+   stop)
+   echo "Shutting down NAUMEN SD 4"
+   su - ${NAUUSER} -c ${PREFIX}/${STPCMD}
+   ;;
+   *)
+   echo "Usage: nausd4 start|stop"
+   ;;
+   esac
+   exit 0
+   ```
+2. Добавьте скрипт в автоматический запуск.
+
+   - Для redhat-based дистрибутивов Linux:
+
+     ```text
+     # chmod +x /etc/init.d/tomcat
+     # chkconfig --add tomcat
+     # chkconfig tomcat on
+     ```
+   - Для debian-based дистрибутивов Linux:
+
+     ```text
+     # chmod +x /etc/init.d/tomcat
+     # update-rc.d tomcat defaults
+     ```
 
 После данной настройки сервер приложений Apache Tomcat будет автоматически запускаться при старте системы и останавливаться при выключении или перезагрузке.
 
 Для управления сервисом приложения можно также использовать init-скрипты:
 
-- Для запуска приложения #/etc/init.d/tomcat start
-- Для остановки приложения #/etc/init.d/tomcat stop
+- Для запуска приложения
+
+  #/etc/init.d/tomcat start
+- Для остановки приложения
+
+  #/etc/init.d/tomcat stop
 
 ## Установка файлов приложения
 
 Для установки файлов приложения выполните следующие действия:
 
-1. В папке /opt/naumen/nausd4/deploy/ создайте каталог, соответствующий текущей дате и скопируйте в него предоставленный файл дистрибутива sdng-war-*.war.mkdir -p /opt/naumen/nausd4/deploy/2020-01-24 mv ./sdng-war-*.war /opt/naumen/nausd4/deploy/2020-01-24
-2. Выполните контроль целостности war-файла путем сравнения его хэш-суммы SHA-1 с хэш-суммой, полученной вместе с дистрибутивом у вашего менеджера. Вычислить хэш-сумму по алгоритму SHA-1 можно при помощи следующей команды: sha1sum /opt/naumen/nausd4/deploy/2020-01-24/sdng-war-*.war Если вычисленная хэш-сумма не соответствует предоставленной, то проводить обновление этим дистрибутивом нельзя.
-3. Скопируйте файл дистрибутива с названием sd.war в папку wepapps сервера приложений tomcat. cp /opt/naumen/nausd4/deploy/2020-01_24/sdng-war-*.war /opt/naumen/nausd4/tomcat/webapps/sd.war
+1. В папке /opt/naumen/nausd4/deploy/ создайте каталог, соответствующий текущей дате и скопируйте в него предоставленный файл дистрибутива sdng-war-*.war.
+
+   ```text
+   mkdir -p /opt/naumen/nausd4/deploy/2020-01-24
+   mv ./sdng-war-*.war /opt/naumen/nausd4/deploy/2020-01-24
+   ```
+2. Выполните контроль целостности war-файла путем сравнения его хэш-суммы SHA-1 с хэш-суммой, полученной вместе с дистрибутивом у вашего менеджера.
+
+   Вычислить хэш-сумму по алгоритму SHA-1 можно при помощи следующей команды:
+
+   sha1sum /opt/naumen/nausd4/deploy/2020-01-24/sdng-war-*.war
+
+   Если вычисленная хэш-сумма не соответствует предоставленной, то проводить обновление этим дистрибутивом нельзя.
+3. Скопируйте файл дистрибутива с названием sd.war в папку wepapps сервера приложений tomcat.
+
+   cp /opt/naumen/nausd4/deploy/2020-01_24/sdng-war-*.war /opt/naumen/nausd4/tomcat/webapps/sd.war
 
 ## Настройка конфигурационных файлов
 
@@ -204,16 +379,52 @@ dbaccess.properties
 Настройка файла dbaccess.properties:
 
 1. Скачайте (https://cloud.naumen.ru/index.php/s/MMJBTOYnrK7w40v) шаблон файла с сайта компании NAUMEN.
-2. Задайте параметр, определяющий корневой URL сервера. Данный URL будет использоваться при формировании ссылок на объекты. baseurl=http://<nsd_server_name>:8080/sd
+2. Задайте параметр, определяющий корневой URL сервера. Данный URL будет использоваться при формировании ссылок на объекты.
+
+   baseurl=http://<nsd_server_name>:8080/sd
 3. При необходимости, поменяйте путь к каталогу, в котором будут сохраняться файлы очереди событий системы, поисковые индексы, почтовые сообщения (параметр data.dir).
-4. Укажите параметры подключения к СУБД. Для СУБД PostgreSQL db.driver=org.postgresql.Driver db.url=jdbc:postgresql://<db_server_name>:<db_port>/<dbname> db_server_name — IP-адрес сервера СУБД dbname — название базы данных, пример, nausd4 db.user=<db_user> Имя пользователя, пример, nausd4 db.password=<db_user_password> Пароль для базы данных, пример, nausd4 db.max_active_connections=50 Количество требуемых соединений может быть вычислено по формуле: [Количество одновременных пользователей] + 10 hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect hibernate.default_schema=public Схема, используемая по умолчанию
+4. Укажите параметры подключения к СУБД.
+
+   **Для СУБД PostgreSQL**
+
+   - db.driver=org.postgresql.Driver
+   - db.url=jdbc:postgresql://<db_server_name>:<db_port>/<dbname>
+
+     db_server_name — IP-адрес сервера СУБД
+
+     dbname — название базы данных, пример, nausd4
+   - db.user=<db_user>
+
+     Имя пользователя, пример, nausd4
+   - db.password=<db_user_password>
+
+     Пароль для базы данных, пример, nausd4
+   - db.max_active_connections=50
+
+     Количество требуемых соединений может быть вычислено по формуле: [Количество одновременных пользователей] + 10
+   - hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+   - hibernate.default_schema=public
+
+     Схема, используемая по умолчанию
 
 ## Завершение установки
 
 После установки приложения, выполните проверку корректности инсталляции:
 
-1. Запустите приложение как сервис или через скрипты tomcat:# как сервис: service tomcat start # с помощью скриптов tomcat: su - nausd4 /opt/naumen/nausd4/tomcat/bin/startup.sh
-2. Через 2—3 минуты откройте в браузере ссылку на приложение. По умолчанию tomсat доступен по порту 8080: http://localhost:8080/sd Должна открыться форма для ввода логина /пароля. Стандартный логин и пароль после установки на пустой базе: system/manager.
+1. Запустите приложение как сервис или через скрипты tomcat:
+
+   ```text
+   # как сервис:
+   service tomcat start
+   # с помощью скриптов tomcat:
+   su - nausd4
+   /opt/naumen/nausd4/tomcat/bin/startup.sh
+   ```
+2. Через 2—3 минуты откройте в браузере ссылку на приложение. По умолчанию tomсat доступен по порту 8080:
+
+   http://localhost:8080/sd
+
+   Должна открыться форма для ввода логина /пароля. Стандартный логин и пароль после установки на пустой базе: system/manager.
 
 После выполнения проверки корректности инсталляции установка считается завершенной.
 
@@ -234,7 +445,11 @@ dbaccess.properties
 
 - **JAVA_HOME** — путь расположения java, например, /opt/naumen/java.
 - **-Dext.prop.dir=/opt/nausd4/conf** — расположение папки с конфигурационными файлами.
-- **HTTP_PORT="8080"** — порт, на котором Tomcat будет слушать http-подключения. Ссылка подключения: http://<nsd_server_name>:8080/sd/ или http://<nsd_server_ip_addr>:8080/sd/. В UNIX-подобных операционных системах необходимы привилегии root для того, чтобы запускать службы на портах с номером менее 1024.
+- **HTTP_PORT="8080"** — порт, на котором Tomcat будет слушать http-подключения.
+
+  Ссылка подключения: http://<nsd_server_name>:8080/sd/ или http://<nsd_server_ip_addr>:8080/sd/.
+
+  В UNIX-подобных операционных системах необходимы привилегии root для того, чтобы запускать службы на портах с номером менее 1024.
 - **CATALINA_OPTS** — список java-опций, передаваемых процессу java при запуске приложения. Подробное описание java-опций см. [Конфигурация производительности Java-машины](java_mach.md).
 
 ## Приложение 2. Отличия дистрибутива Tomcat Naumen от официального дистрибутива Tomcat

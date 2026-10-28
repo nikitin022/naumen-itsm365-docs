@@ -24,16 +24,32 @@ https://itsm365.com/smp/Content/Resources/Images/kan/kan_000_416.png
 
 Создание доски
 
-- Функция для построения доски: Copy `final KanboardParams serviceCallByStatus = new KanboardParams`
+- Функция для построения доски:
+
+  Copy
+
+  ```text
+  final KanboardParams serviceCallByStatus = new KanboardParams
+  ```
 
 Для создания новой доски:
 
-1. Скопируйте функцию, соответствующую желаемому типу доски (разбивка столбцов по статусу, по ответственному, по дедлайну). Примеры типов досок, см. [Преднастроенные доски](kanboard_castom_mod_28_ex.md).
+1. Скопируйте функцию, соответствующую желаемому типу доски (разбивка столбцов по статусу, по ответственному, по дедлайну).
+
+   Примеры типов досок, см. [Преднастроенные доски](kanboard_castom_mod_28_ex.md).
 2. Дайте новое название функции и настройте новую доску.
 
 Добавление кода контента
 
-- Код контента, для которого строится доска: Copy `contentCode: 'statusBoard',` Значение параметра должно совпадать с кодом контента, в котором будет выведена доска с данной настройкой.
+- Код контента, для которого строится доска:
+
+  Copy
+
+  ```text
+  contentCode: 'statusBoard',
+  ```
+
+  Значение параметра должно совпадать с кодом контента, в котором будет выведена доска с данной настройкой.
 
 Настройка доски
 
@@ -41,14 +57,56 @@ https://itsm365.com/smp/Content/Resources/Images/kan/kan_000_416.png
 
 Настройка каждой доски включает в себя несколько частей:
 
-1. Объекты, которые будут отображаться на доске. Например, вывод на доску запросов может быть задан с помощью метода utils.find или api.db.query. Пример с использованием utils.find: Copy `items: { String subjectUuid -> return utils.find('serviceCall', ['responsibleTeam':subjectUuid, 'state': op.in('registered', 'inwork', 'wait', 'closed')])},` Пример с использованием api.db.query: Copy `items : { String subjectUuid -> def query = api.db.query( """ FROM serviceCall WHERE state IN :states AND responsibleTeam.id = :subjectUuid """ ) def params = [ 'states' : ['registered', 'inwork', 'wait', 'closed'], 'subjectUuid' : subjectUuid ] query.set(params) return query.list() },`
-2. Соответствие параметров объекта и элементов плашки объекта на доске. Copy `description: { String subjectUuid, ISDtObject item ->item.hasProperty('descriptionRTF') ? api.string.htmlToText(item.descriptionRTF) : null}, deadline: {String subjectUuid, ISDtObject item -> item.hasProperty('deadLineDate') ? item.deadLineDate.deadLineTime :null},`
-3. Настройку столбцов доски. Copy `columnParams: { String subjectUuid -> return [ new ColumnParam( title: 'Новые', linkValues: ['registered'] ), new ColumnParam( title: 'В работе', linkValues: ['inwork'], color: '#E08A85' ), new ColumnParam( title: 'Отложен', linkValues: ['wait'], color: '#DDC688' ), new ColumnParam( title: 'DONE', linkValues: ['closed'], color: '#008000' ) ] },`
-4. Настройку дорожек доски (опционально). Copy `rowParams: { String subjectUuid -> utils.find('employee', [teams: subjectUuid, removed: false]) .collect { new RowParam(title: it.title as String, linkValues: [it.UUID] as List<String>) } }`
+1. Объекты, которые будут отображаться на доске.
+
+   Например, вывод на доску запросов может быть задан с помощью метода utils.find или api.db.query.
+
+   Пример с использованием utils.find:
+
+   Copy
+
+   ```text
+   items: { String subjectUuid ->return utils.find('serviceCall', ['responsibleTeam':subjectUuid, 'state': op.in('registered', 'inwork', 'wait', 'closed')])},
+   ```
+
+   Пример с использованием api.db.query:
+
+   Copy
+
+   ```python
+   items : { String subjectUuid ->    def query = api.db.query(     """    FROM serviceCall WHERE state IN :states AND responsibleTeam.id = :subjectUuid    """           )    def params = [        'states' : ['registered', 'inwork', 'wait', 'closed'],        'subjectUuid' : subjectUuid           ]    query.set(params)    return query.list()},
+   ```
+2. Соответствие параметров объекта и элементов плашки объекта на доске.
+
+   Copy
+
+   ```text
+   description: { String subjectUuid, ISDtObject item ->item.hasProperty('descriptionRTF') ? api.string.htmlToText(item.descriptionRTF) : null},deadline: {String subjectUuid, ISDtObject item -> item.hasProperty('deadLineDate') ? item.deadLineDate.deadLineTime :null},
+   ```
+3. Настройку столбцов доски.
+
+   Copy
+
+   ```text
+   columnParams: { String subjectUuid ->    return [            new ColumnParam(                title: 'Новые',                linkValues: ['registered']            ),            new ColumnParam(                title: 'В работе',                linkValues: ['inwork'],                color: '#E08A85'            ),             new ColumnParam(                title: 'Отложен',                linkValues:  ['wait'],                 color: '#DDC688'            ),             new ColumnParam(                title: 'DONE',                linkValues: ['closed'],                color: '#008000'            )     ]},
+   ```
+4. Настройку дорожек доски (опционально).
+
+   Copy
+
+   ```text
+   rowParams: { String subjectUuid ->    utils.find('employee', [teams: subjectUuid, removed: false])        .collect {            new RowParam(title: it.title as String,                        linkValues: [it.UUID] as List<String>)        }}
+   ```
 
 Добавление новой функции в параметры функции KanboardSettings
 
-- Для отображения доски в интерфейсе добавьте название новой функции в параметры функции KanboardSettings: Copy `final KanboardSettings settings = new KanboardSettings([teamServiceCallsByEmployeesBoard, teamServiceCallsByStatesBoard, teamServiceCallsByDeadlinesBoard, teamTasksByStatesExtendedExampleBoard, employeeServiceCallsByStatesBoard, employeeServiceCallsByDeadlinesBoard, employeeTasksByStatesExtendedExampleBoard, название новой функции для новой доски])`
+- Для отображения доски в интерфейсе добавьте название новой функции в параметры функции KanboardSettings:
+
+  Copy
+
+  ```text
+  final KanboardSettings settings = new KanboardSettings([teamServiceCallsByEmployeesBoard,                                                        teamServiceCallsByStatesBoard,                                                        teamServiceCallsByDeadlinesBoard,                                                        teamTasksByStatesExtendedExampleBoard,                                                        employeeServiceCallsByStatesBoard,                                                        employeeServiceCallsByDeadlinesBoard,                                                        employeeTasksByStatesExtendedExampleBoard,                                                        название новой функции для новой доски])
+  ```
 
 Пример
 

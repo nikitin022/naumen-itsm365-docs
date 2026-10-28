@@ -17,7 +17,9 @@
 
 - CREATE — только создание объектов.
 - UPDATE — только обновление существующих объектов.
-- EMPTY — без создания объектов и обновления существующих объектов. В режиме EMPTY выполняются только: script-filter, вычисление значений атрибутов, script-customizer, remove-customizer.
+- EMPTY — без создания объектов и обновления существующих объектов.
+
+  В режиме EMPTY выполняются только: script-filter, вычисление значений атрибутов, script-customizer, remove-customizer.
 
 Примеры
 
@@ -53,7 +55,9 @@ id;title;removed;removalDate; 1;first ou;true;; 2;second ou;false;; 3;3 ou;true;
 
 - CREATE — только создание объектов.
 - UPDATE — только обновление существующих объектов.
-- EMPTY — без создания объектов и обновления существующих объектов. В режиме EMPTY выполняются только: script-filter, вычисление значений атрибутов, script-customizer, remove-customizer.
+- EMPTY — без создания объектов и обновления существующих объектов.
+
+  В режиме EMPTY выполняются только: script-filter, вычисление значений атрибутов, script-customizer, remove-customizer.
 
 Примеры
 

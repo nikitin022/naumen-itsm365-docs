@@ -12,14 +12,46 @@
 
 Для каждой доски используется своя функция:
 
-1. Функция для построения доски final KanboardParams taskByStatus = new KanboardParams
-2. Код контента, для которого строится доска contentCode: 'statusBoard',
+1. Функция для построения доски
+
+   final KanboardParams taskByStatus = new KanboardParams
+2. Код контента, для которого строится доска
+
+   contentCode: 'statusBoard',
 
 Настройка каждой доски состоит из трех смысловых частей:
 
-1. Объекты, которые будут отображаться на доске. Например, вывод на доску запросов может быть задан с помощью метода utils.find: items: { String subjectUuid -> return utils.find('serviceCall', ['responsibleTeam':subjectUuid, 'state': op.in('registered', 'inwork', 'wait', 'closed')])},
-2. Соответствие параметров объекта доски и элементов плашки объекта на доске.title: { String subjectUuid, ISDtObject item -> item.hasProperty('title') ? item.title : null}, description: { String subjectUuid, ISDtObject item ->item.hasProperty('descriptionInRTF') ? api.string.htmlToText(item.descriptionInRTF) : null}, categoryIconUrl: {String subjectUuid, ISDtObject item ->item.hasProperty('system_icon') ? item.system_icon.icon[0].UUID : null}, categoryTitle: {String subjectUuid, ISDtObject item -> item.system_icon?.title}, deadline: {String subjectUuid, ISDtObject item -> item.hasProperty('deadLineDate') ? item.deadLineDate.deadLineTime :null},
-3. Настройка столбцов доски.columnParams: { String subjectUuid -> return [ new ColumnParam('Новые', ['registered']), new ColumnParam('В работе', ['inwork'], '#E08A85'), new ColumnParam('Отложен', ['wait'], '#DDC688'), new ColumnParam('DONE', ['closed'], '#008000') ] } где, new ColumnParam('Название столбца на доске', [коды статусов, отображаемых в столбце, через запятую, каждый статус в одинарных кавычках]), цвет полоски столбца на доске в формате HEX)
+1. Объекты, которые будут отображаться на доске.
+
+   Например, вывод на доску запросов может быть задан с помощью метода utils.find:
+
+   items: { String subjectUuid ->
+
+   return utils.find('serviceCall', ['responsibleTeam':subjectUuid, 'state': op.in('registered', 'inwork', 'wait', 'closed')])},
+2. Соответствие параметров объекта доски и элементов плашки объекта на доске.
+
+   ```text
+   title: { String subjectUuid, ISDtObject item ->
+   item.hasProperty('title') ? item.title : null},
+   description: { String subjectUuid, ISDtObject item ->item.hasProperty('descriptionInRTF') ? api.string.htmlToText(item.descriptionInRTF) : null},
+   categoryIconUrl: {String subjectUuid, ISDtObject item ->item.hasProperty('system_icon') ? item.system_icon.icon[0].UUID : null},
+   categoryTitle: {String subjectUuid, ISDtObject item -> item.system_icon?.title},
+   deadline: {String subjectUuid, ISDtObject item -> item.hasProperty('deadLineDate') ? item.deadLineDate.deadLineTime :null},
+   ```
+3. Настройка столбцов доски.
+
+   ```text
+   columnParams: { String subjectUuid ->
+      return [
+            new ColumnParam('Новые', ['registered']),
+            new ColumnParam('В работе', ['inwork'], '#E08A85'),
+            new ColumnParam('Отложен', ['wait'], '#DDC688'),
+            new ColumnParam('DONE', ['closed'], '#008000')
+            ]
+       }
+   ```
+
+   где, new ColumnParam('Название столбца на доске', [коды статусов, отображаемых в столбце, через запятую, каждый статус в одинарных кавычках]), цвет полоски столбца на доске в формате HEX)
 
 Пример
 
@@ -41,9 +73,13 @@ https://itsm365.com/smp/Content/Resources/Images/kan/kan_000_416.png
 
 Для создания новой доски:
 
-1. Продублируйте функцию, соответствующую желаемому типу доски (разбивка столбцов по статусу, по ответственному, по дедлайну). final KanboardParams taskByStatus = new KanboardParams
+1. Продублируйте функцию, соответствующую желаемому типу доски (разбивка столбцов по статусу, по ответственному, по дедлайну).
+
+   final KanboardParams taskByStatus = new KanboardParams
 2. Дайте новое название функции и настройте новую доску.
-3. Название новой функции добавьте в параметры функции KanboardSettings: final KanboardSettings settings = new KanboardSettings([taskByStatus, taskByEmployee, taskByDeadLine, название новой функции для новой доски])
+3. Название новой функции добавьте в параметры функции KanboardSettings:
+
+   final KanboardSettings settings = new KanboardSettings([taskByStatus, taskByEmployee, taskByDeadLine, название новой функции для новой доски])
 
 ---
 

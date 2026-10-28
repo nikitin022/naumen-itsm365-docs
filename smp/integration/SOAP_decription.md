@@ -268,30 +268,174 @@ Copy
 
 Значение тега value зависит от типа атрибутов:
 
-- Агрегирующий: Copy `<ns2:value> <ns2:aggregate> <team>team$5801</team> <employee>employee$5601</employee> </ns2:aggregate> </ns2:value>`
-- Вещественное число: Copy `<ns2:value> <ns2:string>1.0</ns2:string> </ns2:value>`
-- Временной интервал: Copy `<ns2:value> <ns2:dateTimeInterval interval="MINUTE" length="10"/> </ns2:value>`
-- Группы пользователей: Copy `<ns2:objects xsi:type="ns2:anyType" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"> <ns2:string>SecGroup [code=a15dd65f-77, title=Системная группа]</ns2:string> </ns2:objects>`
-- Дата: Copy `<ns2:value> <ns2:string>2014.10.14 00:00:00</ns2:string> </ns2:value>`
-- Дата/время: Copy `<ns2:value> <ns2:string>2014.10.14 10:03:54</ns2:string> </ns2:value>`
-- Гиперссылка: Copy `<ns2:value> <ns2:hyperlink text="" url=""/> </ns2:value>`
-- Лицензия: Copy `<ns2:value> <ns2:string>concurrent</ns2:string> </ns2:value>`
-- Логический: Copy `<ns2:value> <ns2:string>false</ns2:string> </ns2:value>`
-- Набор ссылок на бизнес-объекты: Copy `<ns2:value> <ns2:objects> <ns2:objects ns2:title="Отдел1" ns2:uuid="ou$10501"/> <ns2:objects ns2:title="Отдел2" ns2:uuid="ou$10502"/> <ns2:objects ns2:title="Отдел3" ns2:uuid="ou$10503"/> </ns2:objects> </ns2:value>`
-- Набор элементов справочника: Copy `<ns2:value> <ns2:catalogItems> <ns2:items ns2:code="category1" ns2:title="category1" ns2:uuid="category$9905"/> <ns2:items ns2:code="category2" ns2:title="category2" ns2:uuid="category$9906"/> <ns2:items ns2:code="category3" ns2:title="category3" ns2:uuid="category$9903"/> </ns2:catalogItems> </ns2:value>`
-- Обратная ссылка: Copy `<ns2:value> <ns2:objects ns2:title="Отдел1" ns2:uuid="ou$10402"/> <ns2:objects ns2:title="Отдел2" ns2:uuid="ou$10411"/> <ns2:objects ns2:title="Отдел3" ns2:uuid="ou$10412"/> </ns2:value>`
-- Папка: Copy `<ns2:value> <ns2:catalogItems> <ns2:items ns2:code="e1" ns2:title="e1" ns2:uuid="folder$9503"/> </ns2:catalogItems> </ns2:value>`
-- Ссылка на бизнес-объект: Copy `<ns2:value> <ns2:entity ns2:title="Департамент управления" ns2:uuid="ou$5501"/> </ns2:value>`
-- Статус: Copy `<ns2:value> <ns2:string>registered</ns2:string> </ns2:value>`
-- Строка: Copy `<ns2:value> <ns2:string>Сервисный отдел</ns2:string> </ns2:value>`
-- Счетчик времени: Copy `<ns2:value> <ns2:string>Timer [status=ACTIVE, elapsed=139981]</ns2:string> </ns2:value>`
-- Счетчик времени (обратный): Copy `<ns2:value> <ns2:string>BackTimerDto [getStatus()=ACTIVE, deadLineTime=Tue Oct 21 11:29:14 CEST 2014, allowance=518260018]</ns2:string> </ns2:value>`
-- Текст: Copy `<ns2:value> <ns2:string>Описание задач отдела</ns2:string> </ns2:value>`
-- Тест в формате RTF: Copy `<ns2:value> <ns2:string><b><font color="#ff0000" size="7">ИНСТРУКЦИЯ ПО ПОДКЛЮЧЕНИЮ</font></b></ns2:string> </ns2:value>`
-- Тип объекта: Copy `<ns2:value> <ns2:string>ou$OUType</ns2:string> </ns2:value>`
-- Элемент справочника: Copy `<ns2:value> <ns2:catalog-item ns2:code="Europe/Moscow" ns2:title="Msk" ns2:uuid="timezone$2101"/> </ns2:value>`
-- Файл: Copy `<ns2:value> <ns2:objectsStr> <ns2:objectsStr>file$11716</ns2:objectsStr> </ns2:objectsStr> </ns2:value>`
-- Целое число: Copy `<ns2:value> <ns2:string>7</ns2:string> </ns2:value>`
+- Агрегирующий:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:aggregate><team>team$5801</team><employee>employee$5601</employee></ns2:aggregate></ns2:value>
+  ```
+- Вещественное число:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>1.0</ns2:string></ns2:value>
+  ```
+- Временной интервал:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:dateTimeInterval interval="MINUTE" length="10"/></ns2:value>
+  ```
+- Группы пользователей:
+
+  Copy
+
+  ```xml
+  <ns2:objects xsi:type="ns2:anyType" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><ns2:string>SecGroup [code=a15dd65f-77, title=Системная группа]</ns2:string></ns2:objects>
+  ```
+- Дата:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>2014.10.14 00:00:00</ns2:string></ns2:value>
+  ```
+- Дата/время:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>2014.10.14 10:03:54</ns2:string></ns2:value>
+  ```
+- Гиперссылка:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:hyperlink text="" url=""/></ns2:value>
+  ```
+- Лицензия:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>concurrent</ns2:string></ns2:value>
+  ```
+- Логический:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>false</ns2:string></ns2:value>
+  ```
+- Набор ссылок на бизнес-объекты:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:objects><ns2:objects ns2:title="Отдел1" ns2:uuid="ou$10501"/><ns2:objects ns2:title="Отдел2" ns2:uuid="ou$10502"/><ns2:objects ns2:title="Отдел3" ns2:uuid="ou$10503"/></ns2:objects></ns2:value>
+  ```
+- Набор элементов справочника:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:catalogItems><ns2:items ns2:code="category1" ns2:title="category1" ns2:uuid="category$9905"/><ns2:items ns2:code="category2" ns2:title="category2" ns2:uuid="category$9906"/><ns2:items ns2:code="category3" ns2:title="category3" ns2:uuid="category$9903"/></ns2:catalogItems></ns2:value>
+  ```
+- Обратная ссылка:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:objects ns2:title="Отдел1" ns2:uuid="ou$10402"/><ns2:objects ns2:title="Отдел2" ns2:uuid="ou$10411"/><ns2:objects ns2:title="Отдел3" ns2:uuid="ou$10412"/></ns2:value>
+  ```
+- Папка:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:catalogItems><ns2:items ns2:code="e1" ns2:title="e1" ns2:uuid="folder$9503"/></ns2:catalogItems></ns2:value>
+  ```
+- Ссылка на бизнес-объект:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:entity ns2:title="Департамент управления" ns2:uuid="ou$5501"/></ns2:value>
+  ```
+- Статус:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>registered</ns2:string></ns2:value>
+  ```
+- Строка:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>Сервисный отдел</ns2:string></ns2:value>
+  ```
+- Счетчик времени:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>Timer [status=ACTIVE, elapsed=139981]</ns2:string></ns2:value>
+  ```
+- Счетчик времени (обратный):
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>BackTimerDto [getStatus()=ACTIVE, deadLineTime=Tue Oct 21 11:29:14 CEST 2014, allowance=518260018]</ns2:string></ns2:value>
+  ```
+- Текст:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>Описание задач отдела</ns2:string></ns2:value>
+  ```
+- Тест в формате RTF:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string><b><font color="#ff0000" size="7">ИНСТРУКЦИЯ ПО ПОДКЛЮЧЕНИЮ</font></b></ns2:string></ns2:value>
+  ```
+- Тип объекта:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>ou$OUType</ns2:string></ns2:value>
+  ```
+- Элемент справочника:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:catalog-item ns2:code="Europe/Moscow" ns2:title="Msk" ns2:uuid="timezone$2101"/></ns2:value>
+  ```
+- Файл:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:objectsStr><ns2:objectsStr>file$11716</ns2:objectsStr></ns2:objectsStr></ns2:value>
+  ```
+- Целое число:
+
+  Copy
+
+  ```xml
+  <ns2:value><ns2:string>7</ns2:string></ns2:value>
+  ```
 
 Ответ (ошибка, объект с указанным идентификатором не существует)
 

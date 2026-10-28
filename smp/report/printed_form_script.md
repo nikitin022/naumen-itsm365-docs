@@ -68,7 +68,17 @@ $[ @listVar.field ]
 
 - Событие: "Пользовательское событие";
 - Синхронное: "да";
-- Скрипт:def file = utils.get('root$101')?.scPrintForm?.UUID //атрибут для хранения шаблона def TEMPLATE = utils.get(file) def bindings = [:] bindings.subject = subject bindings.commentList = utils.comments(subject) //в commentList хранится список комментариев def data = utils.processTemplate(TEMPLATE, bindings) utils.attachFile(subject, 'Заявка.docx', 'unknown', 'шаблон', data)
+- Скрипт:
+
+  ```python
+  def file = utils.get('root$101')?.scPrintForm?.UUID //атрибут для хранения шаблона
+  def TEMPLATE = utils.get(file)
+  def bindings = [:]
+  bindings.subject = subject
+  bindings.commentList = utils.comments(subject) //в commentList хранится список комментариев
+  def data = utils.processTemplate(TEMPLATE, bindings)
+  utils.attachFile(subject, 'Заявка.docx', 'unknown', 'шаблон', data)
+  ```
 
 Описание настройки пользовательского действия по событию, см. [Действие по событию типа "Скрипт"](../setting_sistem/action_add.md).
 

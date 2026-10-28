@@ -46,10 +46,18 @@ https://itsm365.com/documents_supportnew/Content/Resources/Images/kw/bz_25.png
 
 Список статей базы знаний можно посмотреть:
 
-- в иерархическом списке на странице "База знаний"; https://itsm365.com/documents_supportnew/Content/Resources/Images/kw/bz_26.png
-- в карточке раздела базы знаний в блоке "Вложено в раздел"; https://itsm365.com/documents_supportnew/Content/Resources/Images/kw/bz_25.png
-- в карточке заявки в блоке "База знаний"; https://itsm365.com/documents_supportnew/Content/Resources/Images/inc/inc_card_9.png
-- на форме добавления заявки в блоке "Рекомендуемые статьи". https://itsm365.com/documents_supportnew/Content/Resources/Images/kw/bz_16.png
+- в иерархическом списке на странице "База знаний";
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/kw/bz_26.png
+- в карточке раздела базы знаний в блоке "Вложено в раздел";
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/kw/bz_25.png
+- в карточке заявки в блоке "База знаний";
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/inc/inc_card_9.png
+- на форме добавления заявки в блоке "Рекомендуемые статьи".
+
+  https://itsm365.com/documents_supportnew/Content/Resources/Images/kw/bz_16.png
 
 В списке статей отображаются неархивные статьи в статусе "Опубликовано".
 

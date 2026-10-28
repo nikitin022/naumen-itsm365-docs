@@ -32,8 +32,18 @@ https://itsm365.com/smp/Content/Resources/Images/attr/atr_class_add_416.pnghttps
 
 Особенности:
 
-- **Код** Нежелательно создавать атрибуты разных типов с одинаковым кодом для разных типов объектов, так как поведение таких атрибутов на форме смены типа может быть непредсказуемым. Недопустимые значения параметра "Код": user, parent, state, responsible, responsibleTeam, responsibleEmployee, stateStartTime, massProblem.
-- **Описание** Для ввода описания используется поле ввода "Текст в формате RTF". Подробное описание возможностей смотри в разделе [Поле ввода текста в формате RTF](../interface/input_field_RTF.md). В описании атрибута в режиме HTML-разметки нельзя указывать CSS-стили вне тегов. Пример корректного html кода элемента <font size="2"><span style="color: rgb(184, 49, 47); font-family: Roboto, Arial, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><strong style="font-weight: 700;" fr-original-style="font-weight: 700;"><strong style="font-weight: 700; color: rgb(226, 80, 65); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;" fr-original-style="font-weight: 700; color: rgb(226, 80, 65); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Описание название"</strong></strong></span></font>
+- **Код**
+
+  Нежелательно создавать атрибуты разных типов с одинаковым кодом для разных типов объектов, так как поведение таких атрибутов на форме смены типа может быть непредсказуемым.
+
+  Недопустимые значения параметра "Код": user, parent, state, responsible, responsibleTeam, responsibleEmployee, stateStartTime, massProblem.
+- **Описание**
+
+  Для ввода описания используется поле ввода "Текст в формате RTF". Подробное описание возможностей смотри в разделе [Поле ввода текста в формате RTF](../interface/input_field_RTF.md).
+
+  В описании атрибута в режиме HTML-разметки нельзя указывать CSS-стили вне тегов.
+
+  Пример корректного html кода элемента <font size="2"><span style="color: rgb(184, 49, 47); font-family: Roboto, Arial, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><strong style="font-weight: 700;" fr-original-style="font-weight: 700;"><strong style="font-weight: 700; color: rgb(226, 80, 65); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;" fr-original-style="font-weight: 700; color: rgb(226, 80, 65); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Описание название"</strong></strong></span></font>
 
 Результат настройки
 
@@ -41,8 +51,12 @@ https://itsm365.com/smp/Content/Resources/Images/attr/atr_class_add_416.pnghttps
 
 Последующие настройки
 
-- [Группы атрибутов](attribute_group_setting.md) Добавление атрибута в группу атрибутов. Для отображения атрибута на карточке объекта или форме, его необходимо добавить в группу атрибутов.
-- [Настройка атрибутов класса и типа объектов](Attr_setting.md) Редактирование параметров атрибута, восстановление наследования настроек атрибутов и удаление пользовательского атрибута.
+- [Группы атрибутов](attribute_group_setting.md)
+
+  Добавление атрибута в группу атрибутов. Для отображения атрибута на карточке объекта или форме, его необходимо добавить в группу атрибутов.
+- [Настройка атрибутов класса и типа объектов](Attr_setting.md)
+
+  Редактирование параметров атрибута, восстановление наследования настроек атрибутов и удаление пользовательского атрибута.
 
 ---
 

@@ -6,15 +6,27 @@
 
 Чтобы добавить задачу, выполните следующие действия:
 
-1. Разверните меню мобильного приложения и выберите **СОЗДАТЬ** → **Новая задача**. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_01.png
-2. На экране добавления задачи выберите один из доступных шаблонов задач. Шаблон выбирается на отдельном экране. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/t_01.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/t_02.png После выбора шаблона поля "Тема", "Описание" и "Ответственный" будут заполнены значением из шаблона, значение поля "Дедлайн" рассчитается в зависимости от времени решения, указанного в шаблоне. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/t_03.png
+1. Разверните меню мобильного приложения и выберите **СОЗДАТЬ** → **Новая задача**.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_01.png
+2. На экране добавления задачи выберите один из доступных шаблонов задач. Шаблон выбирается на отдельном экране.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/t_01.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/t_02.png
+
+   После выбора шаблона поля "Тема", "Описание" и "Ответственный" будут заполнены значением из шаблона, значение поля "Дедлайн" рассчитается в зависимости от времени решения, указанного в шаблоне.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/t_03.png
 3. Нажмите (Android) или **Добавить** (iOS) на верхней панели справа. На экране отобразится сообщение "Объект успешно создан".
 
 В заявке
 
 Чтобы создать задачу, связанную с заявкой, выполните следующие действия:
 
-1. Откройте меню действий с объектом и выберите **Добавить задачу**. Меню действий с объектом можно открыть из списка объектов или из карточки объекта. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_51.png
+1. Откройте меню действий с объектом и выберите **Добавить задачу**.
+
+   Меню действий с объектом можно открыть из списка объектов или из карточки объекта.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_51.png
 2. На экране добавления задачи заполните поля.
 3. Нажмите (Android) или **Добавить** (iOS) на верхней панели экрана "Добавление объекта". На экране отобразится сообщение "Объект успешно создан".
 

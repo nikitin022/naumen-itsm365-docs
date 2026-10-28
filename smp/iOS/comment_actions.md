@@ -45,9 +45,17 @@ https://itsm365.com/smp/Content/Resources/Images/mobile_n/comm_reply_2_ios.PNG
 
 Выполнение действия
 
-1. Разверните меню действий с комментарием и выберите пункт "Редактировать". https://itsm365.com/smp/Content/Resources/Images/mobile_n/com_menu.PNGhttps://itsm365.com/smp/Content/Resources/Images/mobile_n/comm_reply_2_ios.PNG
-2. На экране "Редактирование" измените значения атрибутов комментария. Для ввода значения отдельного атрибута нажмите на поле атрибута и укажите его значение, см. [Типы атрибутов на формах действий. iOS](attributes_types.md). https://itsm365.com/smp/Content/Resources/Images/mobile/comm_iOS_14.png
-3. Нажмите **Готово** на верхней панели экрана "Редактирование". При выходе с экрана редактирования комментария без нажатия **Готово** внесенные изменения не сохраняются.
+1. Разверните меню действий с комментарием и выберите пункт "Редактировать".
+
+   https://itsm365.com/smp/Content/Resources/Images/mobile_n/com_menu.PNGhttps://itsm365.com/smp/Content/Resources/Images/mobile_n/comm_reply_2_ios.PNG
+2. На экране "Редактирование" измените значения атрибутов комментария.
+
+   Для ввода значения отдельного атрибута нажмите на поле атрибута и укажите его значение, см. [Типы атрибутов на формах действий. iOS](attributes_types.md).
+
+   https://itsm365.com/smp/Content/Resources/Images/mobile/comm_iOS_14.png
+3. Нажмите **Готово** на верхней панели экрана "Редактирование".
+
+   При выходе с экрана редактирования комментария без нажатия **Готово** внесенные изменения не сохраняются.
 
 ### Удаление
 

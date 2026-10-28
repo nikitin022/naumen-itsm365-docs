@@ -2,12 +2,48 @@
 
 Методы вносят изменения в метаинформацию, при использовании методов необходимо включать блокировку входа на время технических работ, см. [Блокировка входа на время технических работ](../admin_sd/Entry_blocking_technicalwork.md).
 
-- **api.commentSettings.isHighlightPrivateCommentInList()** Получение признака выделения цветным фоном приватных комментариев в списке. Возвращает true — приватные комментарии выделяются, иначе false.
-- **api.commentSettings.isHighlightPrivateCommentOnForm()** Получение признака выделения цветным фоном поля "Текст" приватных комментариев на форме. Возвращает true — поле выделяется цветным фоном, иначе false.
-- **api.commentSettings.getPrivateCommentColor()** Получение объекта цвета для выделения приватных комментариев. Возвращает объект цвета.
-- **api.commentSettings.setPrivateCommentHighlightingInList(highlightPrivateCommentInList)** Установка признака необходимости выделения приватных комментариев в списке. Параметр метода: highlightPrivateCommentInList. Boolean. true — приватные комментарии выделяются цветным фоном; false — не выделяются.
-- **api.commentSettings.setPrivateCommentHighlightingOnForm(highlightPrivateCommentOnForm)** Установка признака необходимости выделения приватных комментариев на форме. Параметр метода: highlightPrivateCommentOnForm. Boolean. true — приватные комментарии выделяются цветным фоном; false — не выделяются.
-- **api.commentSettings.setPrivateCommentColor(privateCommentColor)** Установка цвета для выделения приватных комментариев. Параметр метода: privateCommentColor — объект цвета.
+- **api.commentSettings.isHighlightPrivateCommentInList()**
+
+  Получение признака выделения цветным фоном приватных комментариев в списке.
+
+  Возвращает true — приватные комментарии выделяются, иначе false.
+- **api.commentSettings.isHighlightPrivateCommentOnForm()**
+
+  Получение признака выделения цветным фоном поля "Текст" приватных комментариев на форме.
+
+  Возвращает true — поле выделяется цветным фоном, иначе false.
+- **api.commentSettings.getPrivateCommentColor()**
+
+  Получение объекта цвета для выделения приватных комментариев.
+
+  Возвращает объект цвета.
+- **api.commentSettings.setPrivateCommentHighlightingInList(highlightPrivateCommentInList)**
+
+  Установка признака необходимости выделения приватных комментариев в списке.
+
+  Параметр метода:
+
+  - highlightPrivateCommentInList. Boolean.
+
+    - true — приватные комментарии выделяются цветным фоном;
+    - false — не выделяются.
+- **api.commentSettings.setPrivateCommentHighlightingOnForm(highlightPrivateCommentOnForm)**
+
+  Установка признака необходимости выделения приватных комментариев на форме.
+
+  Параметр метода:
+
+  - highlightPrivateCommentOnForm. Boolean.
+
+    - true — приватные комментарии выделяются цветным фоном;
+    - false — не выделяются.
+- **api.commentSettings.setPrivateCommentColor(privateCommentColor)**
+
+  Установка цвета для выделения приватных комментариев.
+
+  Параметр метода:
+
+  - privateCommentColor — объект цвета.
 
 Создание объекта цвета, см. [Работа с цветом](api_attr.md).
 

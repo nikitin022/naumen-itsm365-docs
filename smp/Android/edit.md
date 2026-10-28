@@ -16,9 +16,15 @@
 
 Выполнение действия
 
-1. Нажмите **Редактировать**. https://itsm365.com/smp/Content/Resources/Images/mobile/card_m_A_1_46.pnghttps://itsm365.com/smp/Content/Resources/Images/mobile/actions_A.png
-2. На экране "Редактирование" заполните значения атрибутов объекта. Набор атрибутов зависит от настройки мобильного приложения. Для ввода значения отдельного атрибута нажмите на поле атрибута и укажите его значение, см. подробнее [Типы атрибутов на формах действий. Android](attributes_types.md).
-3. Нажмите на верхней панели экрана "Редактирование". https://itsm365.com/smp/Content/Resources/Images/mobile/form_edit_A_1.png
+1. Нажмите **Редактировать**.
+
+   https://itsm365.com/smp/Content/Resources/Images/mobile/card_m_A_1_46.pnghttps://itsm365.com/smp/Content/Resources/Images/mobile/actions_A.png
+2. На экране "Редактирование" заполните значения атрибутов объекта. Набор атрибутов зависит от настройки мобильного приложения.
+
+   Для ввода значения отдельного атрибута нажмите на поле атрибута и укажите его значение, см. подробнее [Типы атрибутов на формах действий. Android](attributes_types.md).
+3. Нажмите на верхней панели экрана "Редактирование".
+
+   https://itsm365.com/smp/Content/Resources/Images/mobile/form_edit_A_1.png
 
 ---
 

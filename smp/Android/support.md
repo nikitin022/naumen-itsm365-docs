@@ -8,8 +8,12 @@
 
 Переход к экрану
 
-- Меню мобильного приложения "Поддержка" → экран "Поддержка". https://itsm365.com/smp/Content/Resources/Images/mobile/menu_A_09_10.png
-- Первый и второй экраны входа → иконка → экран "Поддержка". https://itsm365.com/smp/Content/Resources/Images/mobile/authorization_A_1_14.pnghttps://itsm365.com/smp/Content/Resources/Images/mobile/authorization_A_2_15.png
+- Меню мобильного приложения "Поддержка" → экран "Поддержка".
+
+  https://itsm365.com/smp/Content/Resources/Images/mobile/menu_A_09_10.png
+- Первый и второй экраны входа → иконка → экран "Поддержка".
+
+  https://itsm365.com/smp/Content/Resources/Images/mobile/authorization_A_1_14.pnghttps://itsm365.com/smp/Content/Resources/Images/mobile/authorization_A_2_15.png
 
 Содержание экрана
 

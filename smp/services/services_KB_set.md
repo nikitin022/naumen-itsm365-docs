@@ -19,7 +19,22 @@
 - Скрипт: новый скрипт.
 - Название скрипта: "Вычислить краткое содержание статьи".
 - Код: произвольный.
-- Текст скрипта://Параметры----------------------------------------------------- String SOURCE_ATTR = 'text' String ADDITIONAL_TEXT = '...' String DEFAULT_TEXT = 'Статья не содержит текст' int MAX_SIZE = 250 //Функции------------------------------------------------------- //Основной блок ------------------------------------------------ String result = api.string.htmlToText(subject[SOURCE_ATTR] ?: DEFAULT_TEXT) if (result.size() > MAX_SIZE) { result = result.take(MAX_SIZE) + ADDITIONAL_TEXT } return result
+- Текст скрипта:
+
+  ```text
+  //Параметры-----------------------------------------------------
+  String SOURCE_ATTR = 'text'
+  String ADDITIONAL_TEXT = '...'
+  String DEFAULT_TEXT = 'Статья не содержит текст'
+  int MAX_SIZE = 250
+  //Функции-------------------------------------------------------
+  //Основной блок ------------------------------------------------
+  String result = api.string.htmlToText(subject[SOURCE_ATTR] ?: DEFAULT_TEXT)
+    if (result.size() > MAX_SIZE) {
+    result = result.take(MAX_SIZE) + ADDITIONAL_TEXT
+  }
+  return result
+  ```
 
 Общее описание добавления атрибутов приведено в документации SMP в разделе Добавление атрибута (https://www.naumen.ru/docs/sd/nsmp/Content/Attr/Attr_add.htm).
 

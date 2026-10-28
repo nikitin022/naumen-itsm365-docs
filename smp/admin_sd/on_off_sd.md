@@ -14,13 +14,21 @@
 
 Для Linux-систем, использующих при загрузке систему systemd, используются следующие команды:
 
-- Запуск приложения: # systemctl start tomcat
-- Остановка приложения: # systemctl stop tomcat
+- Запуск приложения:
+
+  # systemctl start tomcat
+- Остановка приложения:
+
+  # systemctl stop tomcat
 
 Для Linux-систем, использующих при загрузке скрипт инициализации /sbin/init, используются следующие команды:
 
-- Запуск приложения: # /etc/init.d/tomcat start
-- Остановка приложения: # /etc/init.d/tomcat stop
+- Запуск приложения:
+
+  # /etc/init.d/tomcat start
+- Остановка приложения:
+
+  # /etc/init.d/tomcat stop
 
 Запуск приложения вручную от имени текущего пользователя
 
@@ -28,8 +36,18 @@
 
 Не рекомендуется для систем, в которых приложение установлено как служба.
 
-- Запуск приложения:# su - nausd4 # /opt/naumen/nausd4/tomcat/bin/startup.sh
-- Остановка приложения:# su - nausd4 # /opt/naumen/nausd4/tomcat/bin/shutdown.sh
+- Запуск приложения:
+
+  ```text
+  # su - nausd4
+  # /opt/naumen/nausd4/tomcat/bin/startup.sh
+  ```
+- Остановка приложения:
+
+  ```text
+  # su - nausd4
+  # /opt/naumen/nausd4/tomcat/bin/shutdown.sh
+  ```
 
 Команда для проверки остановки Tomcat
 
@@ -50,7 +68,18 @@ pgrep -fa /opt/naumen/nausd4/tomcat
 Для настройки отображения прогресса запуска приложения, выполните следующие действия:
 
 1. Из распакованного war-файла приложения скопируйте файл /путь/до/вашего/tomcat/webapps/sd/startup/**startup.jar** в каталог /путь/до/вашего/tomcat/lib/
-2. Отредактируйте конфигурационный файл /путь/до/вашего/tomcat/conf/**server.xml**: Добавьте в тег Host атрибуты: autoDeploy="true"; deployOnStartup="false". Добавьте в тег Host строку: <Context path="" docBase="/путь/до/вашего/tomcat/webapps/ROOT" antiResourceLocking="false" privileged="true" /> Добавьте в тег Host строку: <Valve className="ru.naumen.tomcat.nsd.StartupProgressValve"/>
+2. Отредактируйте конфигурационный файл /путь/до/вашего/tomcat/conf/**server.xml**:
+
+   - Добавьте в тег Host атрибуты:
+
+     - autoDeploy="true";
+     - deployOnStartup="false".
+   - Добавьте в тег Host строку:
+
+     <Context path="" docBase="/путь/до/вашего/tomcat/webapps/ROOT" antiResourceLocking="false" privileged="true" />
+   - Добавьте в тег Host строку:
+
+     <Valve className="ru.naumen.tomcat.nsd.StartupProgressValve"/>
 
 Пример итогового файла:
 

@@ -17,16 +17,28 @@
 Печатная форма "Заказ-наряд" используется в рамках следующего процесса распределения заказ-нарядов:
 
 - Сотрудники службы поддержки регистрируют запросы типа "Запрос на обслуживание" или "Инцидент". Запрос может быть связан с одним или несколькими IT-активами.
-- Сотрудники службы поддержки могут создавать отдельные задачи для устранения крупного инцидента или распределения работ в рамках запроса на обслуживание. Задачи создаются в привязке к запросам типов "Запрос на обслуживание" и "Инцидент".
-- Сотрудники службы поддержки могут распечатывать заказ-наряды на выполнение работ по запросу и связанным задачам из карточки запроса. В печатной форме отображаются данные конкретного запроса, для которого построен заказ-наряд, а также данные связанных задач и IT-активов.
+- Сотрудники службы поддержки могут создавать отдельные задачи для устранения крупного инцидента или распределения работ в рамках запроса на обслуживание.
+
+  Задачи создаются в привязке к запросам типов "Запрос на обслуживание" и "Инцидент".
+- Сотрудники службы поддержки могут распечатывать заказ-наряды на выполнение работ по запросу и связанным задачам из карточки запроса.
+
+  В печатной форме отображаются данные конкретного запроса, для которого построен заказ-наряд, а также данные связанных задач и IT-активов.
 
 Для реализации описанного процесса в системе должны быть выполнены следующие настройки классов и типов:
 
 1. В системном классе "Запрос" (serviceCall) добавьте типы: "Запрос на обслуживание" и "Инцидент", см. [Настройка классов и типов объектов](../TypesClasses/class_tip_setting.md).
-2. В системном классе "Запрос" (serviceCall) добавьте пользовательские атрибуты: "Тема" (shortDescr) типа "Строка"; "Задачи" (tasks) типа "Набор ссылок на бизнес-объекты"; "Связанные IT-активы" (KEs) типа "Набор ссылок на бизнес-объекты".
+2. В системном классе "Запрос" (serviceCall) добавьте пользовательские атрибуты:
+
+   - "Тема" (shortDescr) типа "Строка";
+   - "Задачи" (tasks) типа "Набор ссылок на бизнес-объекты";
+   - "Связанные IT-активы" (KEs) типа "Набор ссылок на бизнес-объекты".
 3. Добавьте пользовательский класс "IT-актив" (objectBase).
 4. Добавьте пользовательский класс "Задача" (task).
-5. В пользовательском классе "Задача" (task) добавьте пользовательские атрибуты: "Номер" (objectNumber) типа "Целое число"; "Описание" (description) типа "Текст в формате RTF"; "Дедлайн" (deadline) типа "Дата/время".
+5. В пользовательском классе "Задача" (task) добавьте пользовательские атрибуты:
+
+   - "Номер" (objectNumber) типа "Целое число";
+   - "Описание" (description) типа "Текст в формате RTF";
+   - "Дедлайн" (deadline) типа "Дата/время".
 
 ### Разработка макета печатной формы
 
@@ -47,10 +59,45 @@ https://itsm365.com/smp/Content/Resources/Images/print_form/print_fopm_eckiz_02.
 
 В таблице печатной формы должны отображаться следующие атрибуты:
 
-- Атрибуты объекта класса "Запрос" (serviceCall) (информация о запросе, по которому построен заказ-наряд): "Название" (title); "Тема" (shortDescr); "Контрагент" (client); "Тип" (metaClass); "Услуга" (service); "Статус" (state); "Ответственный" (responsible); "Регламентное время решения" (timeAllowanceTimer); "Контактное лицо" (clientName); "Контактный телефон" (clientPhone); "Контактный e-mail" (clientEmail); "Описание" (descriptionInRTF); "Приоритет" (priority).
-- Атрибуты объекта класса "Задача" (task), связанного с объектами класса "Запрос" (serviceCall). "Номер" (objectNumber); "Описание" (description); "Дедлайн" (deadline); "Ответственный" (responsible); "Связанные заявки" (serviceCalls) типа "Прямая ссылка" в классе "IT-актив" (objectBase). "Связанные IT-активы" (KEs) типа "Обратная ссылка" в классе "Запрос" (serviceCall). Атрибуты связи задачи и запроса: "В рамках заявки" (serviceCall) типа "Прямая ссылка" в классе "Задача" (task). "Задачи" (tasks) типа "Обратная ссылка" в классе "Запрос" (serviceCall).
-- Атрибут объекта класса "IT-актив" (objectBase), связанного с объектами класса "Запрос" (serviceCall): "Название" (title) Атрибуты связи IT-актива и запроса: "Связанные заявки" (serviceCalls) типа "Прямая ссылка" в классе "IT-актив" (objectBase). "Связанные IT-активы" (KEs) типа "Обратная ссылка" в классе "Запрос" (serviceCall).
-- Атрибут объекта класса "Компания" (root): "Название" (title).
+- Атрибуты объекта класса "Запрос" (serviceCall) (информация о запросе, по которому построен заказ-наряд):
+
+  - "Название" (title);
+  - "Тема" (shortDescr);
+  - "Контрагент" (client);
+  - "Тип" (metaClass);
+  - "Услуга" (service);
+  - "Статус" (state);
+  - "Ответственный" (responsible);
+  - "Регламентное время решения" (timeAllowanceTimer);
+  - "Контактное лицо" (clientName);
+  - "Контактный телефон" (clientPhone);
+  - "Контактный e-mail" (clientEmail);
+  - "Описание" (descriptionInRTF);
+  - "Приоритет" (priority).
+- Атрибуты объекта класса "Задача" (task), связанного с объектами класса "Запрос" (serviceCall).
+
+  - "Номер" (objectNumber);
+  - "Описание" (description);
+  - "Дедлайн" (deadline);
+  - "Ответственный" (responsible);
+  - "Связанные заявки" (serviceCalls) типа "Прямая ссылка" в классе "IT-актив" (objectBase).
+  - "Связанные IT-активы" (KEs) типа "Обратная ссылка" в классе "Запрос" (serviceCall).
+
+  Атрибуты связи задачи и запроса:
+
+  - "В рамках заявки" (serviceCall) типа "Прямая ссылка" в классе "Задача" (task).
+  - "Задачи" (tasks) типа "Обратная ссылка" в классе "Запрос" (serviceCall).
+- Атрибут объекта класса "IT-актив" (objectBase), связанного с объектами класса "Запрос" (serviceCall):
+
+  - "Название" (title)
+
+  Атрибуты связи IT-актива и запроса:
+
+  - "Связанные заявки" (serviceCalls) типа "Прямая ссылка" в классе "IT-актив" (objectBase).
+  - "Связанные IT-активы" (KEs) типа "Обратная ссылка" в классе "Запрос" (serviceCall).
+- Атрибут объекта класса "Компания" (root):
+
+  - "Название" (title).
 
 ### Настройка шаблона печатной формы в Pentaho Report Designer
 
@@ -68,8 +115,24 @@ https://itsm365.com/smp/Content/Resources/Images/print_form/print_fopm_eckiz_02.
 Настройка шаблона PRD для печатной формы состоит из следующих этапов:
 
 1. Создание шаблона PRD, см. [Добавление шаблона PRD. Настройка структуры шаблона PRD](PRD_report_create.md).
-2. Составление SQL-запроса, см. [Составление SQL-запроса для извлечения данных](Setting_report_template_PRD_BD.md). Список атрибутов, значения которых должны быть извлечены SQL-запросом, представлен в разделе . Заказ-наряд должен строится для запроса, на карточке которого он расположен. Для этого в SQL-запросе необходимо использовать системный параметр subject_id: значение колонки id текущего объекта в таблице базы данных, т.е. в subject_table. Текст SQL-запроса. Печатная форма "Заказ-наряд": Copy `SELECT servicecall.*, task.deadline, task.title AS taskTitle, task.id AS task_id, task.description AS taskDesc, COALESCE(tbl_employee.title||'/ ', '')||COALESCE(tbl_team.title, '') AS taskResponsible, task.responsibleemployee_id AS tasktaskresponsibleemployee_id, task.responsibleteam_id FROM (SELECT sCall.id AS id, tbl_root.title AS titleRoot, sCall.title, COALESCE(tbl_employee.title||'/ ', '')||COALESCE(tbl_team.title, '') AS responsible, sCall.responsibleemployee_id, sCall.responsibleteam_id, sCall.case_id, metainfo.title AS caseTitle, sCall.number_, sCall.shortdescr, metainfoSt.title AS state, COALESCE(empClient.title||'/ ', '')||COALESCE(ouClient.title, '')||COALESCE('/ '||teamClient.title, '') AS Client, sCall.clientemployee_id, sCall.clientou_id, sCall.clientteam_id, sCall.client_email, sCall.client_name, sCall.client_phone, sCall.descriptionrtf, sCall.timeallowancetimerd, '' AS timeAllowanceTimer, '' AS fDate, slm.title AS titleSlm, sCall.service_id, tbl_priority.priority_level AS priority, (SELECT string_agg(tbl_objectbase.title, '/' ) FROM tbl_objectbase INNER JOIN tbl_objectba_servicec ON tbl_objectbase.id = tbl_objectba_servicec.objectbase_id WHERE tbl_objectba_servicec.servicecalls_id = sCall.id GROUP BY tbl_objectba_servicec.servicecalls_id ) AS titleCMDB FROM tbl_servicecall AS sCall INNER JOIN tbl_sys_metainfo_titles AS metainfo ON (metainfo.kase= sCall.case_id AND metainfo.clazz='serviceCall') LEFT JOIN tbl_sys_metainfo_states AS metainfoSt ON (metainfoSt.code=sCall.state AND metainfoSt .kase=sCall.case_id) LEFT JOIN tbl_slmservice AS slm ON slm.id = sCall.service_id LEFT JOIN tbl_team ON sCall.responsibleteam_id = tbl_team.id LEFT JOIN tbl_employee ON sCall.responsibleemployee_id = tbl_employee.id LEFT JOIN tbl_employee AS empClient ON empClient.id = sCall.clientemployee_id LEFT JOIN tbl_ou AS ouClient ON sCall.clientou_id = ouClient.id LEFT JOIN tbl_team AS teamClient ON sCall.clientteam_id = teamClient.id LEFT JOIN tbl_priority ON sCall.priority_id = tbl_priority.id , tbl_root WHERE sCall.id = ${subject_id} -- sCall.id = 1211004 -- INC6 -- sCall.id = 1211001 -- INC3 -- sCall.id = 1211003 -- SD5*/ ) AS servicecall LEFT JOIN tbl_task AS task ON servicecall.id = task.servicecall LEFT JOIN tbl_employee ON task.responsibleemployee_id = tbl_employee.id LEFT JOIN tbl_team ON tbl_team.id = task.responsibleteam_id ORDER BY task.title:: int`
-3. Формирование печатной формы, на основе макета, который состоит из таблиц: определите области и структурные элементы печатной формы, см. [Добавление шаблона PRD. Настройка структуры шаблона PRD](PRD_report_create.md); добавьте в каждую область необходимые элементы, см.[Управление элементами шаблона PRD](PRD_element_report_action.md). определите значения элементова в шаблоне PRD, см. [Определение значения поля в шаблоне PRD](PRD_element_value.md).
+2. Составление SQL-запроса, см. [Составление SQL-запроса для извлечения данных](Setting_report_template_PRD_BD.md).
+
+   Список атрибутов, значения которых должны быть извлечены SQL-запросом, представлен в разделе .
+
+   Заказ-наряд должен строится для запроса, на карточке которого он расположен. Для этого в SQL-запросе необходимо использовать системный параметр subject_id: значение колонки id текущего объекта в таблице базы данных, т.е. в subject_table.
+
+   Текст SQL-запроса. Печатная форма "Заказ-наряд":
+
+   Copy
+
+   ```text
+   SELECTservicecall.*,task.deadline,task.title AS taskTitle,task.id AS task_id,task.description AS taskDesc,COALESCE(tbl_employee.title||'/ ', '')||COALESCE(tbl_team.title, '') AS taskResponsible,task.responsibleemployee_id AS tasktaskresponsibleemployee_id,task.responsibleteam_idFROM(SELECTsCall.id AS id,tbl_root.title AS titleRoot,sCall.title,COALESCE(tbl_employee.title||'/ ', '')||COALESCE(tbl_team.title, '') AS responsible,sCall.responsibleemployee_id,sCall.responsibleteam_id,sCall.case_id,metainfo.title AS caseTitle,sCall.number_,sCall.shortdescr,metainfoSt.title AS state,COALESCE(empClient.title||'/ ', '')||COALESCE(ouClient.title, '')||COALESCE('/ '||teamClient.title, '') AS Client,sCall.clientemployee_id,sCall.clientou_id,sCall.clientteam_id,sCall.client_email,sCall.client_name,sCall.client_phone,sCall.descriptionrtf,sCall.timeallowancetimerd,'' AS timeAllowanceTimer,'' AS fDate,slm.title AS titleSlm,sCall.service_id,tbl_priority.priority_level AS priority,(SELECT string_agg(tbl_objectbase.title, '/' )FROM tbl_objectbase INNER JOIN tbl_objectba_servicec ON tbl_objectbase.id = tbl_objectba_servicec.objectbase_idWHERE tbl_objectba_servicec.servicecalls_id = sCall.idGROUP BY    tbl_objectba_servicec.servicecalls_id) AS titleCMDBFROMtbl_servicecall AS sCallINNER JOIN tbl_sys_metainfo_titles AS metainfo ON (metainfo.kase= sCall.case_id AND metainfo.clazz='serviceCall')LEFT JOIN tbl_sys_metainfo_states AS metainfoSt  ON (metainfoSt.code=sCall.state AND metainfoSt .kase=sCall.case_id)LEFT JOIN tbl_slmservice AS slm ON slm.id = sCall.service_idLEFT JOIN tbl_team ON sCall.responsibleteam_id = tbl_team.idLEFT JOIN tbl_employee ON sCall.responsibleemployee_id = tbl_employee.idLEFT JOIN tbl_employee AS empClient ON empClient.id = sCall.clientemployee_idLEFT JOIN tbl_ou AS ouClient ON sCall.clientou_id = ouClient.idLEFT JOIN tbl_team AS teamClient ON sCall.clientteam_id = teamClient.idLEFT JOIN tbl_priority ON sCall.priority_id = tbl_priority.id, tbl_root WHEREsCall.id = ${subject_id}--         sCall.id = 1211004  -- INC6--         sCall.id = 1211001  -- INC3--         sCall.id = 1211003  -- SD5*/) AS servicecallLEFT JOIN tbl_task AS task ON servicecall.id = task.servicecallLEFT JOIN tbl_employee ON task.responsibleemployee_id = tbl_employee.idLEFT JOIN tbl_team ON  tbl_team.id = task.responsibleteam_idORDER BY task.title:: int
+   ```
+3. Формирование печатной формы, на основе макета, который состоит из таблиц:
+
+   1. определите области и структурные элементы печатной формы, см. [Добавление шаблона PRD. Настройка структуры шаблона PRD](PRD_report_create.md);
+   2. добавьте в каждую область необходимые элементы, см.[Управление элементами шаблона PRD](PRD_element_report_action.md).
+   3. определите значения элементова в шаблоне PRD, см. [Определение значения поля в шаблоне PRD](PRD_element_value.md).
 4. После выполнения всех настроек сохраните шаблон PRD.
 
 Дополнительные настройки шаблона PRD для печатной формы:
@@ -91,7 +154,15 @@ https://itsm365.com/smp/Content/Resources/Images/Report/Report_templates_01.png
 - **Код**: уникальный идентификатор шаблона в системе.
 - **Описание**.
 - **Файл**: "Шаблон печатной формы заказ-наряд.prpt". Для получения файла обратитесь в службу поддержки NAUMEN.
-- **Скрипт** печатной формы "Заказ-наряд". Скрипт позволяет корректно обрабатывать теги из RTF атрибутов и вычисляет дату первого построения отчета. Содержание скрипта: Copy `//ОСНОВНОЙ БЛОК-------------------------------------------------------- table.rows.each() { row -> row.descriptionRTF = row.descriptionRTF? row.descriptionRTF.replaceAll("\\<.*?>","") : "-"; row.descriptionRTF = row.descriptionRTF.replaceAll("\\ "," "); row.taskDesc = row.taskDesc? row.taskDesc.replaceAll("\\<.*?>","") : "-"; row.taskDesc = row.taskDesc.replaceAll("\\ "," "); row.fdate=new Date(); def backTimerVal = subject.timeAllowanceTimer; row.timeAllowanceTimer = backTimerVal? backTimerVal.deadLineTime : "-"; }; return table;`
+- **Скрипт** печатной формы "Заказ-наряд". Скрипт позволяет корректно обрабатывать теги из RTF атрибутов и вычисляет дату первого построения отчета.
+
+  Содержание скрипта:
+
+  Copy
+
+  ```text
+  //ОСНОВНОЙ БЛОК--------------------------------------------------------table.rows.each() { row ->row.descriptionRTF = row.descriptionRTF?  row.descriptionRTF.replaceAll("\\<.*?>","") : "-";row.descriptionRTF = row.descriptionRTF.replaceAll("\\ "," ");row.taskDesc = row.taskDesc?  row.taskDesc.replaceAll("\\<.*?>","") : "-";row.taskDesc = row.taskDesc.replaceAll("\\ "," ");row.fdate=new Date();def backTimerVal = subject.timeAllowanceTimer;row.timeAllowanceTimer =  backTimerVal? backTimerVal.deadLineTime : "-";};return table;
+  ```
 
 После сохранения форма добавления закроется, новый шаблон отобразится на странице "Шаблоны отчетов и печатных форм".
 
@@ -104,10 +175,36 @@ https://itsm365.com/smp/Content/Resources/Images/Report/Report_templates_01.png
 Работа с печатной формой в интерфейсе оператора в рамках процесса, описанного в разделе Описание процесса использования печатной формы:
 
 1. Зарегистрируйте запрос типа "Инцидент" и свяжите запрос с IT-активом 1С.
-2. В карточке запроса добавьте две задачи для устранения инцидента. https://itsm365.com/smp/Content/Resources/Images/print_form/inc_01.png
-3. В карточке запроса перейдите на вкладку "Печатные формы". Нажмите на название шаблона "Заказ-наряд". https://itsm365.com/smp/Content/Resources/Images/print_form/inc_02.png На экране отобразится список экземпляров печатной формы. https://itsm365.com/smp/Content/Resources/Images/print_form/inc_03.png Чтобы добавить экземпляр печатной формы нажмите кнопку **Добавить**. После добавления на экране отобразится печатная форма. https://itsm365.com/smp/Content/Resources/Images/print_form/print_fopm_02.png На странице экземпляра печатной формы выполняются следующие действия: **Экспорт (выгрузка) в файл печатной формы** . При нажатии кнопки **Экспорт**, раскрывается список для выбора формата файла. Процедура загрузки и место сохранения файла на компьютере зависят от настройки интернет-браузера пользователя. В файл выгружаются данные, которые отображены в печатной форме на момент выгрузки. **Печать экземпляра печатной формы**. При нажатии кнопки **Печать** открывается новая вкладка браузера, на которой отображается сгенерированный отчет/печатная форма. Функция печати вызывается автоматически. **Добавление по текущим параметрам**. При нажатии кнопки **Добавить по текущим параметрам** открывается форма добавления экземпляра печатной формы, при построении экземпляра используются текущие данные объектов системы.
-4. Чтобы вернуться к списку экземпляров печатной формы, перейдите по ссылке **К списку отчетов "Заказ-наряд"**. Действия с экземплярами печатной формы см. [Работа с экземпляром отчета / печатной формы](report_card_list.md).
-5. Перейдите в карточку запроса и добавьте новую задачу. Перейдите на вкладку "Печатные формы" и добавьте новый экземпляр печатной формы "Заказ-наряд". Новая задача будет отображаться в списке задач печатной формы. https://itsm365.com/smp/Content/Resources/Images/print_form/print_fopm_01.png
+2. В карточке запроса добавьте две задачи для устранения инцидента.
+
+   https://itsm365.com/smp/Content/Resources/Images/print_form/inc_01.png
+3. В карточке запроса перейдите на вкладку "Печатные формы". Нажмите на название шаблона "Заказ-наряд".
+
+   https://itsm365.com/smp/Content/Resources/Images/print_form/inc_02.png
+
+   На экране отобразится список экземпляров печатной формы.
+
+   https://itsm365.com/smp/Content/Resources/Images/print_form/inc_03.png
+
+   Чтобы добавить экземпляр печатной формы нажмите кнопку **Добавить**. После добавления на экране отобразится печатная форма.
+
+   https://itsm365.com/smp/Content/Resources/Images/print_form/print_fopm_02.png
+
+   На странице экземпляра печатной формы выполняются следующие действия:
+
+   - **Экспорт (выгрузка) в файл печатной формы** . При нажатии кнопки **Экспорт**, раскрывается список для выбора формата файла. Процедура загрузки и место сохранения файла на компьютере зависят от настройки интернет-браузера пользователя.
+
+     В файл выгружаются данные, которые отображены в печатной форме на момент выгрузки.
+   - **Печать экземпляра печатной формы**. При нажатии кнопки **Печать** открывается новая вкладка браузера, на которой отображается сгенерированный отчет/печатная форма. Функция печати вызывается автоматически.
+   - **Добавление по текущим параметрам**. При нажатии кнопки **Добавить по текущим параметрам** открывается форма добавления экземпляра печатной формы, при построении экземпляра используются текущие данные объектов системы.
+4. Чтобы вернуться к списку экземпляров печатной формы, перейдите по ссылке **К списку отчетов "Заказ-наряд"**.
+
+   Действия с экземплярами печатной формы см. [Работа с экземпляром отчета / печатной формы](report_card_list.md).
+5. Перейдите в карточку запроса и добавьте новую задачу.
+
+   Перейдите на вкладку "Печатные формы" и добавьте новый экземпляр печатной формы "Заказ-наряд". Новая задача будет отображаться в списке задач печатной формы.
+
+   https://itsm365.com/smp/Content/Resources/Images/print_form/print_fopm_01.png
 
 ---
 

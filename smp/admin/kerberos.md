@@ -6,7 +6,9 @@
 
 Основные понятия и определения
 
-- Kerberos — сетевой протокол аутентификации, позволяющий безопасно передавать данные через незащищённые сети для безопасной идентификации. Также Kerberos — набор бесплатного программного обеспечения от Массачусетского технологического института MIT (Massachusetts Institute of Technology), разработавшего этот протокол. Организация протокола направлена в первую очередь на клиент-серверную модель и обеспечивает взаимную аутентификацию — оба пользователя через сервер подтверждают личности друг друга. Сообщения, отправляемые через протокол Kerberos, защищены от прослушивания и атак повторного воспроизведения.
+- Kerberos — сетевой протокол аутентификации, позволяющий безопасно передавать данные через незащищённые сети для безопасной идентификации.
+
+  Также Kerberos — набор бесплатного программного обеспечения от Массачусетского технологического института MIT (Massachusetts Institute of Technology), разработавшего этот протокол. Организация протокола направлена в первую очередь на клиент-серверную модель и обеспечивает взаимную аутентификацию — оба пользователя через сервер подтверждают личности друг друга. Сообщения, отправляемые через протокол Kerberos, защищены от прослушивания и атак повторного воспроизведения.
 - Realm — область (домен) аутентификации в инфраструктуре Kerberos. Значение чувствительно к регистру символов.
 - SPN (Service Principal Name) — имя участника службы — уникальное имя, по которому идентифицируется экземпляр сервиса. Это способ сопоставить учетную запись Windows, ответственную за запуск экземпляра службы, с сервером и службой.
 - UPN (User Principal Name) — логин пользователя. Имя, сокращенное относительно полного имени пользователя. Пример: user@domain.ru.
@@ -19,8 +21,15 @@
 После успешной проверки kerberos-билета от пользователя:
 
 1. Приложение извлекает из него логин, например, user@msk.example.com. Логин, получаемый из билета, соответствует атрибуту sAMAccountName в Active Directory.
-2. Приложение производит последовательный поиск нескольких вариантов логина во внутренней базе данных: user user@MSK.EXAMPLE.COM user@MSK MSK\user
-3. Приложение прекращает дальнейший поиск при первом найденном варианте логина и разрешает вход под этим пользователем. Если найдено несколько пользователей с идентичными логинами, например два user (аномальная ситуация) или ни один вариант логина не найден, будет возвращена ошибка.
+2. Приложение производит последовательный поиск нескольких вариантов логина во внутренней базе данных:
+
+   - user
+   - user@MSK.EXAMPLE.COM
+   - user@MSK
+   - MSK\user
+3. Приложение прекращает дальнейший поиск при первом найденном варианте логина и разрешает вход под этим пользователем.
+
+   Если найдено несколько пользователей с идентичными логинами, например два user (аномальная ситуация) или ни один вариант логина не найден, будет возвращена ошибка.
 
 Включить или отключить регистронезависимость логинов можно в конфигурационном файле dbaccess.properties (параметр login.casesensitive, раздел [Аутентификация и авторизация](../admin_instal/config_faile_dbaccess_properties.md)).
 
@@ -63,11 +72,46 @@
 
 Чтобы настроить сервер аутентификации в инфраструктуре Kerberos (Key Distribution Center), выполните следующие действия:
 
-1. Создайте учетную запись пользователя (User Logon Name = naumen-spnego) в Active Directory с помощью Active Directory Users and Computers: При создании снимите флажок User must change password at next logon; Введите и запомните пароль (myP@ssw0rd). Убедитесь, что в Active Directory нет учетной записи компьютера с таким же именем.
-2. В параметрах созданного аккаунта (Account options) включите AES128 kerberos шифрование, в Java 17 это минимально допустимый тип шифрования kerberos. При переходе на Java 17 перестало поддерживаться шифрование arcfour-hmac, поэтому требуется перегенерировать keytab-файл, если в нем использовано только такое шифрование
-3. Создайте SPN, привязанный к служебной учетной записи, и сгенерируйте keytab-файл, который будет использован для аутентификации сервером приложения, с помощью команды: ktpass -princ HTTP/srv-app.local@MSK.EXAMPLE.COM -crypto AES128-SHA1 -mapuser naumen-spnego@msk.example.com -pass myP@ssw0rd -SetPass -out c:\TEMP\naumen.keytab где -princ HTTP/srv-app.local@MSK.EXAMPLE.COM — principal name, сформированный по следующему принципу: HTTP/srv-app.local — SPN, составленный из специального префикса HTTP/ (не указывать HTTPS!) и имени сервера, на котором работает приложение @MSK.EXAMPLE.COM — реалм, для которого выписывается keytab. Указывается название домена большими буквами.. -crypto AES128-SHA1 — тип шифрования ключа в keytab-файле, рекомендуемые значения AES128-SHA1 или AES256-SHA1, выбранный тип шифрования должен быть включен в параметрах служебной учетной записи -mapuser naumen-spnego@msk.example.com — имя служебной учетной записи, к которой привязывается SPN. -pass myP@ssw0rd — пароль служебной учетной записи, указанной после опции -mapuser. Если пароль не совпадает с действительным паролем этой учетной записи, то keytab считается невалидным. -SetPass — отключение сброса пароля на служебной учетной записи к значению указанному после опции -pass. -out c:\TEMP\naumen.keytab — путь, по которому будет сформирован keytab-файл Если в профиле пользователя AD включены два типа шифрования, то тип шифрования ключа в keytab-файле нужно указать как -crypto ALL В результате будет создан файл naumen.keytab. После генерации keytab-файла пароль служебной учетной записи naumen-spnego не должен меняться, иначе keytab-файл окажется невалидным. При необходимости сменить пароль учетной записи перегенерируйте keytab-файл повторным запуском указанной выше команды. Имя хоста в SPN должно соответствовать полному доменному имени сервера приложения.
-4. Чтобы использовать для доступа к серверу приложения дополнительные имена (при наличии дополнительных записей DNS типа CNAME), зарегистрируйте SPN на основное DNS-имя и добавьте SPN для всех дополнительных записей типа CNAME, с помощью команды: setspn -A HTTP/support.msk.example.com@MSK.EXAMPLE.COM msk.example.com\naumen-spnego где support.msk.example.com — CNAME на основной домен srv-app.local
-5. Выведите список SPN, привязанных к учетной записи, и убедитесь в их корректности с помощью команды: setspn -L msk.example.com\naumen-spnego
+1. Создайте учетную запись пользователя (User Logon Name = naumen-spnego) в Active Directory с помощью Active Directory Users and Computers:
+
+   - При создании снимите флажок User must change password at next logon;
+   - Введите и запомните пароль (myP@ssw0rd).
+
+   Убедитесь, что в Active Directory нет учетной записи компьютера с таким же именем.
+2. В параметрах созданного аккаунта (Account options) включите AES128 kerberos шифрование, в Java 17 это минимально допустимый тип шифрования kerberos.
+
+   При переходе на Java 17 перестало поддерживаться шифрование arcfour-hmac, поэтому требуется перегенерировать keytab-файл, если в нем использовано только такое шифрование
+3. Создайте SPN, привязанный к служебной учетной записи, и сгенерируйте keytab-файл, который будет использован для аутентификации сервером приложения, с помощью команды:
+
+   ktpass -princ HTTP/srv-app.local@MSK.EXAMPLE.COM -crypto AES128-SHA1 -mapuser naumen-spnego@msk.example.com -pass myP@ssw0rd -SetPass -out c:\TEMP\naumen.keytab
+
+   где
+
+   - -princ HTTP/srv-app.local@MSK.EXAMPLE.COM — principal name, сформированный по следующему принципу:
+
+     - HTTP/srv-app.local — SPN, составленный из специального префикса HTTP/ (не указывать HTTPS!) и имени сервера, на котором работает приложение
+     - @MSK.EXAMPLE.COM — реалм, для которого выписывается keytab. Указывается название домена большими буквами..
+   - -crypto AES128-SHA1 — тип шифрования ключа в keytab-файле, рекомендуемые значения AES128-SHA1 или AES256-SHA1, выбранный тип шифрования должен быть включен в параметрах служебной учетной записи
+   - -mapuser naumen-spnego@msk.example.com — имя служебной учетной записи, к которой привязывается SPN.
+   - -pass myP@ssw0rd — пароль служебной учетной записи, указанной после опции -mapuser. Если пароль не совпадает с действительным паролем этой учетной записи, то keytab считается невалидным.
+   - -SetPass — отключение сброса пароля на служебной учетной записи к значению указанному после опции -pass.
+   - -out c:\TEMP\naumen.keytab — путь, по которому будет сформирован keytab-файл
+
+   Если в профиле пользователя AD включены два типа шифрования, то тип шифрования ключа в keytab-файле нужно указать как -crypto ALL
+
+   В результате будет создан файл naumen.keytab.
+
+   После генерации keytab-файла пароль служебной учетной записи naumen-spnego не должен меняться, иначе keytab-файл окажется невалидным. При необходимости сменить пароль учетной записи перегенерируйте keytab-файл повторным запуском указанной выше команды.
+
+   Имя хоста в SPN должно соответствовать полному доменному имени сервера приложения.
+4. Чтобы использовать для доступа к серверу приложения дополнительные имена (при наличии дополнительных записей DNS типа CNAME), зарегистрируйте SPN на основное DNS-имя и добавьте SPN для всех дополнительных записей типа CNAME, с помощью команды:
+
+   setspn -A HTTP/support.msk.example.com@MSK.EXAMPLE.COM msk.example.com\naumen-spnego
+
+   где support.msk.example.com — CNAME на основной домен srv-app.local
+5. Выведите список SPN, привязанных к учетной записи, и убедитесь в их корректности с помощью команды:
+
+   setspn -L msk.example.com\naumen-spnego
 6. Безопасно скопируйте keytab-файл на сервер приложения, например, программой WinSCP, в любой каталог, например, /opt/naumen/nausd4/conf/naumen.keytab.
 
 Сдвиг по времени системных часов компьютеров, входящих в инфраструктуру Kerberos, является достаточно распространенной проблемой в настройке. Разница системного времени не должна превышать 5 минут.
@@ -91,8 +135,23 @@
 
 Чтобы настроить параметры аутентификатора в конфигурационном файле dbaccess.properties:
 
-1. Добавьте аутентификатор SPNEGO в список используемых типов аутентификаторов. ru.naumen.core.authentication.authenticators=SPNEGO,INTERNAL
-2. Укажите необходимые параметры аутентификатора (SPN, путь до keytab-файла):ru.naumen.core.authentication.authenticators=SPNEGO,INTERNAL ru.naumen.core.authentication.spnego-authenticator.service-principal=HTTP/srv-app.local ru.naumen.core.authentication.spnego-authenticator.keytab=file:/opt/naumen/nausd4/conf/naumen.keytab ru.naumen.core.authentication.spnego-authenticator.debug=true ru.naumen.core.authentication.spnego-authenticator.service-principal - SPN, для которого выписан keytab. Возможно дополнительно явно указать realm, тогда можно не указывать default_realm в krb5.conf (krb5.ini). Realm указывается через символ @ после имени SPN: HTTP/srv-app.local@MSK.EXAMPLE.COM. ru.naumen.core.authentication.spnego-authenticator.keytab - путь до keytab-файла, путь обязательно должен содержать префикс file:. Пример значения параметра для Windows: file:C:/naumen/nausd4/conf/naumen.keytab. Также можно использовать переменную, содержащую путь к каталогу с конфигурационными файлами приложения ${ext.prop.dir}: file:${ext.prop.dir}/naumen.keytab. В пути до keytab-файла рекомендуется использовать прямой слеш / не зависимо от используемой операционной системы. Обратный слеш \ в сочетании с некоторыми символами может быть интерпретирован Java как управляющий символ. ru.naumen.core.authentication.spnego-authenticator.debug - рекомендуется устанавливать в true. Дополнительный вывод не может значительно увеличить объем журналов приложения.
+1. Добавьте аутентификатор SPNEGO в список используемых типов аутентификаторов.
+
+   ru.naumen.core.authentication.authenticators=SPNEGO,INTERNAL
+2. Укажите необходимые параметры аутентификатора (SPN, путь до keytab-файла):
+
+   ```text
+   ru.naumen.core.authentication.authenticators=SPNEGO,INTERNAL
+   ru.naumen.core.authentication.spnego-authenticator.service-principal=HTTP/srv-app.local
+   ru.naumen.core.authentication.spnego-authenticator.keytab=file:/opt/naumen/nausd4/conf/naumen.keytab
+   ru.naumen.core.authentication.spnego-authenticator.debug=true
+   ```
+
+   - ru.naumen.core.authentication.spnego-authenticator.service-principal - SPN, для которого выписан keytab. Возможно дополнительно явно указать realm, тогда можно не указывать default_realm в krb5.conf (krb5.ini). Realm указывается через символ @ после имени SPN: HTTP/srv-app.local@MSK.EXAMPLE.COM.
+   - ru.naumen.core.authentication.spnego-authenticator.keytab - путь до keytab-файла, путь обязательно должен содержать префикс file:. Пример значения параметра для Windows: file:C:/naumen/nausd4/conf/naumen.keytab. Также можно использовать переменную, содержащую путь к каталогу с конфигурационными файлами приложения ${ext.prop.dir}: file:${ext.prop.dir}/naumen.keytab.
+
+     В пути до keytab-файла рекомендуется использовать прямой слеш / не зависимо от используемой операционной системы. Обратный слеш \ в сочетании с некоторыми символами может быть интерпретирован Java как управляющий символ.
+   - ru.naumen.core.authentication.spnego-authenticator.debug - рекомендуется устанавливать в true. Дополнительный вывод не может значительно увеличить объем журналов приложения.
 3. Перезапустите сервис приложения, чтобы изменения конфигурации вступили в силу.
 
 ##### Настройка браузера
@@ -107,7 +166,11 @@ Mozilla Firefox
 2. В адресной строке введите about:config и нажмите Enter.
 3. В поле "Поиск" (Filter) введите negotiate, чтобы ограничить список опций.
 4. Дважды кликните на строке с параметром network.negotiate-auth.trusted-uris.
-5. В диалоговом окне введите: Чтобы разрешить SPNEGO аутентификацию только по конкретной ссылке, введите полностью домен из ссылки (например, support.msk.example.com). Чтобы разрешить SPNEGO аутентификацию для целого домена, введите имя домена с точкой в начале (например, .msk.example.com). Чтобы разрешить SPNEGO аутентификацию для нескольких доменов, введите их через запятую. После запятой можно ставить пробел.
+5. В диалоговом окне введите:
+
+   - Чтобы разрешить SPNEGO аутентификацию только по конкретной ссылке, введите полностью домен из ссылки (например, support.msk.example.com).
+   - Чтобы разрешить SPNEGO аутентификацию для целого домена, введите имя домена с точкой в начале (например, .msk.example.com).
+   - Чтобы разрешить SPNEGO аутентификацию для нескольких доменов, введите их через запятую. После запятой можно ставить пробел.
 
 Google Chrome
 
@@ -119,7 +182,11 @@ Google Chrome
 
 1. Кликните правой кнопкой мыши на ярлыке Google Chrome.
 2. Выберите "Свойства".
-3. В поле "Объект" к строке запуска браузера допишите --args --auth-server-allowlist="*.msk.example.com". Пример: "C:\Program Files\Google\Chrome\Application\chrome.exe" --args --auth-server-allowlist="*.msk.example.com"
+3. В поле "Объект" к строке запуска браузера допишите --args --auth-server-allowlist="*.msk.example.com".
+
+   Пример:
+
+   "C:\Program Files\Google\Chrome\Application\chrome.exe" --args --auth-server-allowlist="*.msk.example.com"
 
 Альтернативным вариантом настройки является настройка Edge по инструкции для соответствующего браузера на одной рабочей станции с Chrome. В этом случае Google Chrome берет системные настройки свойств браузера (Internet Options) и не требует запуска с дополнительными параметрами.
 
@@ -146,8 +213,16 @@ Microsoft Edge
 
 Если после добавления сайта в сеть Интранет при переходе в приложение возникает ошибка, выполните проверки:
 
-1. Установлена ли автоматическая аутентификация для зоны Intranet: перейдите на вкладку "Безопасность" (Security), выберете зону "Местная интрасеть" (Local Intranet) и нажмите кнопку "Другой..."(Custom Level); в диалоговом окне "Параметры безопасности" (Security Settings) прокрутите вниз список к секции "Проверка подлинности пользователя" (User Authentication) и выберете "Автоматический вход в сеть только в зоне интрасети" (Automatic logon only in Intranet zone). Эта настройка позволит пользователям избавиться от повторного ввода логина и пароля; нажмите "OK", чтобы закрыть диалоговое окно.
-2. Проверьте разрешение на использование встроенной аутентификации: перейдите на вкладку "Дополнительно" (Advanced); в разделе "Безопасность" (Security) установите флажок "Разрешить встроенную проверку подлинности Windows" (Enable Integrated Windows Authentication); нажмите кнопку "OK".
+1. Установлена ли автоматическая аутентификация для зоны Intranet:
+
+   - перейдите на вкладку "Безопасность" (Security), выберете зону "Местная интрасеть" (Local Intranet) и нажмите кнопку "Другой..."(Custom Level);
+   - в диалоговом окне "Параметры безопасности" (Security Settings) прокрутите вниз список к секции "Проверка подлинности пользователя" (User Authentication) и выберете "Автоматический вход в сеть только в зоне интрасети" (Automatic logon only in Intranet zone). Эта настройка позволит пользователям избавиться от повторного ввода логина и пароля;
+   - нажмите "OK", чтобы закрыть диалоговое окно.
+2. Проверьте разрешение на использование встроенной аутентификации:
+
+   - перейдите на вкладку "Дополнительно" (Advanced);
+   - в разделе "Безопасность" (Security) установите флажок "Разрешить встроенную проверку подлинности Windows" (Enable Integrated Windows Authentication);
+   - нажмите кнопку "OK".
 
 Yandex Browser
 
@@ -165,7 +240,11 @@ Yandex Browser "Домашняя редакция"
 
 1. Наведите курсор на ярлык Yandex Browser и нажмите правую клавишу мыши.
 2. В контекстном меню выберите "Свойства".
-3. В поле "Объект" к строке запуска браузера допишите --args --auth-server-whitelist="*.msk.example.com". Пример: "C:\Users\Username\AppData\Local\Yandex\YandexBrowser\Application\browser.exe" --args --auth-server-whitelist="*.msk.example.com"
+3. В поле "Объект" к строке запуска браузера допишите --args --auth-server-whitelist="*.msk.example.com".
+
+   Пример:
+
+   "C:\Users\Username\AppData\Local\Yandex\YandexBrowser\Application\browser.exe" --args --auth-server-whitelist="*.msk.example.com"
 
 Альтернативным вариантом настройки является настройка Internet Edge по инструкции для соответствующего браузера на одной рабочей станции с Yandex Browser. В этом случае Yandex Browser берет системные настройки свойств браузера (Internet Options) и не требует запуска с дополнительными параметрами.
 
@@ -275,11 +354,21 @@ logger.nauldap.level=DEBUG
 
 Команда setspn используется для управления SPN записями в домене:
 
-- Добавление SPN к учетной записи: setspn -A SPN user@domain
-- Удаление SPN: setspn -D SPN user@domain
-- Список SPN, привязанных к пользователю: setspn -L user@domain
-- Поиск пользователей, к которым привязан указанный SPN: setspn -Q SPN
-- Поиск дублей SPN (может работать медленно): setspn -x
+- Добавление SPN к учетной записи:
+
+  setspn -A SPN user@domain
+- Удаление SPN:
+
+  setspn -D SPN user@domain
+- Список SPN, привязанных к пользователю:
+
+  setspn -L user@domain
+- Поиск пользователей, к которым привязан указанный SPN:
+
+  setspn -Q SPN
+- Поиск дублей SPN (может работать медленно):
+
+  setspn -x
 
 Подробнее о команде setspn можно прочитать в официальной документации Microsoft.
 
@@ -287,8 +376,18 @@ logger.nauldap.level=DEBUG
 
 Существует несколько способов просмотреть список ключей в keytab-файле:
 
-- Утилита klist ОС Linux. Используется утилита klist: klist -K -e -t -k ./naumen.keytab В Ubuntu Server утилита klist является частью пакета krb5-user. В CentOS/RHEL необходимо установить пакет krb5-workstation. После запуска утилиты будут выведены все содержащиеся ключи с типом шифрования, realm и SPN, для которого создавался ключ.
-- Любой текстовый редактор. Keytab-файл является бинарным, но в нем можно найти SPN и realm открытым текстом.
+- Утилита klist
+
+  - ОС Linux. Используется утилита klist:
+
+    klist -K -e -t -k ./naumen.keytab
+
+    В Ubuntu Server утилита klist является частью пакета krb5-user. В CentOS/RHEL необходимо установить пакет krb5-workstation.
+
+    После запуска утилиты будут выведены все содержащиеся ключи с типом шифрования, realm и SPN, для которого создавался ключ.
+- Любой текстовый редактор.
+
+  Keytab-файл является бинарным, но в нем можно найти SPN и realm открытым текстом.
 
 Изменение типа шифрования для keytab-файла
 
@@ -296,8 +395,15 @@ logger.nauldap.level=DEBUG
 
 Чтобы изменить тип шифрования, выполните следующие действия:
 
-1. Установите свойство для служебной учетной записи в Active Directory: "Данная учетная запись поддерживает 128-разрядное шифрование"; "Данная учетная запись поддерживает 256-разрядное шифрование".
-2. Сгенерируйте новый keytab-файл с ключом нужного шифрования. Для этого в команду ktpass передайте опцию /crypto AES128-SHA1 или /crypto AES256-SHA1, см. Создание SPN и keytab-файла. Если в профиле пользователя AD включены два типа шифрования, то в команду ktpass нужно передать /crypto ALL.
+1. Установите свойство для служебной учетной записи в Active Directory:
+
+   - "Данная учетная запись поддерживает 128-разрядное шифрование";
+   - "Данная учетная запись поддерживает 256-разрядное шифрование".
+2. Сгенерируйте новый keytab-файл с ключом нужного шифрования.
+
+   Для этого в команду ktpass передайте опцию /crypto AES128-SHA1 или /crypto AES256-SHA1, см. Создание SPN и keytab-файла.
+
+   Если в профиле пользователя AD включены два типа шифрования, то в команду ktpass нужно передать /crypto ALL.
 3. Скопируйте обновленный keytab-файл на сервер приложения. Путь до файла указан в конфигурационном файле dbaccess.properties (параметр ru.naumen.core.authentication.spnego-authenticator.keytab).
 
 Настройка прозрачной аутентификации при доступе в приложение по разным ссылкам
@@ -305,7 +411,12 @@ logger.nauldap.level=DEBUG
 Чтобы пользователи могли входить в приложение по ссылкам https://support.msk.example.com и https://sc.msk.example.com, выполните следующие действия:
 
 - Если имена support.msk.example.com и sc.msk.example.com являются записями типа CNAME, то для работы прозрачной аутентификации дополнительной настройки не требуется.
-- Если имена support.msk.example.com и sc.msk.example.com являются записями типа A, то создайте дополнительные SPN, соответствующие DNS-именам при помощи команды setspn:setspn -A HTTP/support.msk.example.com naumen-spnego@msk.example.com setspn -A HTTP/sc.msk.example.com naumen-spnego@msk.example.com
+- Если имена support.msk.example.com и sc.msk.example.com являются записями типа A, то создайте дополнительные SPN, соответствующие DNS-именам при помощи команды setspn:
+
+  ```text
+  setspn -A HTTP/support.msk.example.com naumen-spnego@msk.example.com
+  setspn -A HTTP/sc.msk.example.com naumen-spnego@msk.example.com
+  ```
 
 Изменение ссылки на приложение
 
@@ -319,10 +430,20 @@ setspn -A HTTP/sc.msk.example.com msk.example.com\naumen-spnego
 
 Для сохранения работы прозрачной аутентификации при изменении ссылки на приложение, выполните следующие действия:
 
-1. Откройте список всех SPN: setspn -L msk.example.com\naumen-spnego
-2. Удалите все существующие SPN setspn -D HTTP/support.msk.example.com msk.example.com\naumen-spnego (в примере SPN один):
-3. Создайте новый keytab-файл: ktpass -princ HTTP/sc.msk.example.com@MSK.EXAMPLE.COM -mapuser naumen-spnego@msk.example.com -pass myP@ssw0rd -SetPass -out c:\TEMP\naumen.keytab
-4. Безопасно скопируйте новый keytab-файл на сервер приложения вместо старого. Путь до файла указан в конфигурационном файле dbaccess.properties (параметр ru.naumen.core.authentication.spnego-authenticator.keytab). Если имя keytab-файла не изменилось, перезапуск приложения не требуется.
+1. Откройте список всех SPN:
+
+   setspn -L msk.example.com\naumen-spnego
+2. Удалите все существующие SPN
+
+   setspn -D HTTP/support.msk.example.com msk.example.com\naumen-spnego
+
+   (в примере SPN один):
+3. Создайте новый keytab-файл:
+
+   ktpass -princ HTTP/sc.msk.example.com@MSK.EXAMPLE.COM -mapuser naumen-spnego@msk.example.com -pass myP@ssw0rd -SetPass -out c:\TEMP\naumen.keytab
+4. Безопасно скопируйте новый keytab-файл на сервер приложения вместо старого. Путь до файла указан в конфигурационном файле dbaccess.properties (параметр ru.naumen.core.authentication.spnego-authenticator.keytab).
+
+   Если имя keytab-файла не изменилось, перезапуск приложения не требуется.
 
 ---
 

@@ -15,15 +15,91 @@
 
 Параметры
 
-- **name** — код атрибута, в который надо сохранить значение. Тип: Строка. Обязательный
-- **column** — название колонки, из которой надо взять данные для присваивания. Используется название колонки, которое было присвоено в источнике [<...-data-source>](config_file_data-source.md) (вложенный тег <column>, параметр name). Если название колонки не указано, то устанавливается значение из default-value. Тип: Строка. Обязательный При импорте атрибута "Название" (title) нужно указывать конкретную колонку, в которую сохраняется значение. Возможные колонки: title, title_ru, title_en, title_client
-- **default-value** — значение атрибута, устанавливаемое по умолчанию в случае пустого значения из источника данных. Значение, указанное в параметре default-value является более приоритетным, чем значение по умолчанию, указанное в интерфейсе администратора. Если параметр default-value пуст, берется значение по умолчанию, указанное в интерфейсе администратора. Тип: Строка. Необязательный Примеры: 1. Если включен режим Update, следующая строка вернет архивные объекты из архива, если такие объекты присутствуют в источнике импорта: <attr name="removed" default-value="false"/> 2. Импортировать корневой отдел импорта в отдел с заданным UUID, а не в root (Компанию): <attr name="parent" column="parent" default-value="ou$3799801"/> 3. Использование default-value для атрибутов, ссылающихся на объекты, например, parent Copy `<parameter name="importRootOUIdHolder">\c7\c9\ac\ea\c8\29\2c\4d\af\da\9c\be\48\21\d3\84</parameter> <parameter name="ouIdHolder">idHolder</parameter> ... <attr name="parent" column="parent" default-value="${importRootOUIdHolder}"> <object-converter attr="${ouIdHolder}" required="false"/> </attr>` Copy `<parameter name="obMetaClass">objectBase$SpravAsSBS</parameter> ... <attr name="infoSystem" default-value="objectBase$2206702" > <object-converter attr="UUID" metaclass="${obMetaClass}" required="true" /> </attr>`
-- **not-null** — указывает обязательность заполнения значения атрибута. Возможные значения параметра: true — атрибуту в обязательном порядке должно быть присвоено не пустое значение. Если значение будет пустое, то объект импортироваться не будет (ошибка импорта). false (по умолчанию) — значение атрибута может быть пустым. Тип: Логический. Обязательный
+- **name** — код атрибута, в который надо сохранить значение.
+
+  Тип: Строка. Обязательный
+- **column** — название колонки, из которой надо взять данные для присваивания.
+
+  Используется название колонки, которое было присвоено в источнике [<...-data-source>](config_file_data-source.md) (вложенный тег <column>, параметр name).
+
+  Если название колонки не указано, то устанавливается значение из default-value.
+
+  Тип: Строка. Обязательный
+
+  **При импорте атрибута "Название" (title) нужно указывать конкретную колонку, в которую сохраняется значение. Возможные колонки: title, title_ru, title_en, title_client**
+- **default-value** — значение атрибута, устанавливаемое по умолчанию в случае пустого значения из источника данных.
+
+  Значение, указанное в параметре default-value является более приоритетным, чем значение по умолчанию, указанное в интерфейсе администратора. Если параметр default-value пуст, берется значение по умолчанию, указанное в интерфейсе администратора.
+
+  Тип: Строка. Необязательный
+
+  Примеры:
+
+  1\. Если включен режим Update, следующая строка вернет архивные объекты из архива, если такие объекты присутствуют в источнике импорта:
+
+  <attr name="removed" default-value="false"/>
+
+  2\. Импортировать корневой отдел импорта в отдел с заданным UUID, а не в root (Компанию):
+
+  <attr name="parent" column="parent" default-value="ou$3799801"/>
+
+  3\. Использование default-value для атрибутов, ссылающихся на объекты, например, parent
+
+  Copy
+
+  ```text
+  <parameter name="importRootOUIdHolder">\c7\c9\ac\ea\c8\29\2c\4d\af\da\9c\be\48\21\d3\84</parameter><parameter name="ouIdHolder">idHolder</parameter>...<attr name="parent" column="parent" default-value="${importRootOUIdHolder}">            <object-converter attr="${ouIdHolder}" required="false"/>        </attr>
+  ```
+
+  Copy
+
+  ```text
+  <parameter name="obMetaClass">objectBase$SpravAsSBS</parameter>...<attr name="infoSystem" default-value="objectBase$2206702" >             <object-converter attr="UUID" metaclass="${obMetaClass}" required="true" />         </attr>
+  ```
+- **not-null** — указывает обязательность заполнения значения атрибута.
+
+  Возможные значения параметра:
+
+  - true — атрибуту в обязательном порядке должно быть присвоено не пустое значение. Если значение будет пустое, то объект импортироваться не будет (ошибка импорта).
+  - false (по умолчанию) — значение атрибута может быть пустым.
+
+  Тип: Логический. Обязательный
 
 Вложенные теги
 
-- <include-mode>/<exclude-mode> Используя вложенные теги <include-mode>/<exclude-mode>, можно указать необходимость заполнять атрибут только в определенном режиме импорта объекта (CREATE, UPDATE). <include-mode> — внутри тега задается режим, в котором необходимо заполнять (изменять) атрибут. <exclude-mode> — внутри тега задается режим, в котором не требуется заполнять (изменять) атрибут. Вложенные теги <include-mode>/<exclude-mode> указывать необязательно. Если эти теги не заданы, то по умолчанию значение атрибута будет заполнено во всех режимах импорта, где это возможно. Пример 1: необходимо заполнить атрибут в режиме импорта CREATE:<attr name="" column="" default-value="" not-null="true"> <attr name="idHolder" column="id"> <include-mode>CREATE</include-mode> </attr> <attr name="title" column="title" /> Пример 2: не заполнять атрибут в режиме импорта UPDATE:<attr name="" column="" default-value="" not-null="true"> <attr name="idHolder" column="id"> <exclude-mode>UPDATE</exclude-mode> </attr> <attr name="title" column="title" />
-- <...-converter> [<...-converter>](config_file_converter.md) — позволяет указывать преобразователь значения, если требуется преобразовать значение из источника к какому-то специальному виду. Указывать преобразователь значения не обязательно, в этом случае преобразователь будет определен на основе метаинформации.
+- **<include-mode>/<exclude-mode>**
+
+  Используя вложенные теги <include-mode>/<exclude-mode>, можно указать необходимость заполнять атрибут только в определенном режиме импорта объекта (CREATE, UPDATE).
+
+  - <include-mode> — внутри тега задается режим, в котором необходимо заполнять (изменять) атрибут.
+  - <exclude-mode> — внутри тега задается режим, в котором не требуется заполнять (изменять) атрибут.
+
+  Вложенные теги <include-mode>/<exclude-mode> указывать необязательно. Если эти теги не заданы, то по умолчанию значение атрибута будет заполнено во всех режимах импорта, где это возможно.
+
+  Пример 1: необходимо заполнить атрибут в режиме импорта CREATE:
+
+  ```text
+  <attr name="" column="" default-value="" not-null="true">
+  <attr name="idHolder" column="id">
+        <include-mode>CREATE</include-mode>
+  </attr>
+  <attr name="title" column="title" />
+  ```
+
+  Пример 2: не заполнять атрибут в режиме импорта UPDATE:
+
+  ```text
+  <attr name="" column="" default-value="" not-null="true">
+  <attr name="idHolder" column="id">
+        <exclude-mode>UPDATE</exclude-mode>
+  </attr>
+  <attr name="title" column="title" />
+  ```
+- **<...-converter>**
+
+  - [<...-converter>](config_file_converter.md) — позволяет указывать преобразователь значения, если требуется преобразовать значение из источника к какому-то специальному виду.
+
+    Указывать преобразователь значения не обязательно, в этом случае преобразователь будет определен на основе метаинформации.
 
 ---
 

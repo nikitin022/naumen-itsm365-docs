@@ -14,10 +14,30 @@
 
 Чтобы редактировать заявку, выполните следующие действия:
 
-1. В меню мобильного приложения выберите **В МОЕЙ ОТВЕТСТВЕННОСТИ**. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_41.png
-2. В разделе "Заявки" выберите "Новые". https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_1.png
-3. Откройте меню действий с объектом и выберите **Редактировать**. Меню действий с объектом можно открыть из списка объектов или из карточки объекта. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_51.png
-4. На экране "Редактирование" заполните поля с параметрами (при нажатии на поле открывается отдельный экран для выбора значения). https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_3.png **Договор** — нажмите на поле и выберите договор на отдельном экране. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_03.png **Услуга** — нажмите на поле и выберите услугу на отдельном экране. **Тип заявки** — нажмите на поле и выберите тип заявки на отдельном экране. **Ответственный** — нажмите на поле и выберите ответственного на отдельном экране. **Описание** — нажмите на поле и заполните описание заявки на отдельном экране. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_05.png
+1. В меню мобильного приложения выберите **В МОЕЙ ОТВЕТСТВЕННОСТИ**.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_41.png
+2. В разделе "Заявки" выберите "Новые".
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_1.png
+3. Откройте меню действий с объектом и выберите **Редактировать**.
+
+   Меню действий с объектом можно открыть из списка объектов или из карточки объекта.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_51.png
+4. На экране "Редактирование" заполните поля с параметрами (при нажатии на поле открывается отдельный экран для выбора значения).
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_3.png
+
+   - **Договор** — нажмите на поле и выберите договор на отдельном экране.
+
+     https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_03.png
+   - **Услуга** — нажмите на поле и выберите услугу на отдельном экране.
+   - **Тип заявки** — нажмите на поле и выберите тип заявки на отдельном экране.
+   - **Ответственный** — нажмите на поле и выберите ответственного на отдельном экране.
+   - **Описание** — нажмите на поле и заполните описание заявки на отдельном экране.
+
+     https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_05.png
 5. Нажмите (Android) или **Добавить** (iOS) на верхней панели справа. На экране отобразится сообщение "Объект успешно изменен".
 
 ### Отметить заявку как дубль
@@ -25,11 +45,25 @@
 Чтобы пометить заявку как дубль, выполните следующие действия:
 
 1. В меню мобильного приложения выберите **В МОЕЙ ОТВЕТСТВЕННОСТИ**.
-2. В разделе "Заявки" выберите "Новые". https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_1.png
-3. Откройте карточку заявки. В поле "Статус" нажмите плашку "Новая" (выделена цветом с шевроном) и выберите название целевого статуса "Закрыть" внизу экрана. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_4.png
-4. На экране "Изменение статуса" заполните поле "Код решения" — нажмите на поле и выберите на отдельном экране значение **Дубль**. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_6.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_5.png
-5. На экране "Изменение статуса" в поле "Укажите дублирующие заявки" можно оставить поле пустым или нажать на поле и выбрать заявки на отдельном экране. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_7.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_8.png
-6. Нажмите (Android) или **Добавить** (iOS) на верхней панели экрана "Изменение статуса". На экране отобразится сообщение "Статус успешно изменен". Обработка новой заявки прекращается и заявка переходит в статус "Закрыта".
+2. В разделе "Заявки" выберите "Новые".
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_1.png
+3. Откройте карточку заявки.
+
+   В поле "Статус" нажмите плашку "Новая" (выделена цветом с шевроном) и выберите название целевого статуса "Закрыть" внизу экрана.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_4.png
+4. На экране "Изменение статуса" заполните поле "Код решения" — нажмите на поле и выберите на отдельном экране значение **Дубль**.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_6.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_5.png
+5. На экране "Изменение статуса" в поле "Укажите дублирующие заявки" можно оставить поле пустым или нажать на поле и выбрать заявки на отдельном экране.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_7.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_8.png
+6. Нажмите (Android) или **Добавить** (iOS) на верхней панели экрана "Изменение статуса".
+
+   На экране отобразится сообщение "Статус успешно изменен".
+
+   Обработка новой заявки прекращается и заявка переходит в статус "Закрыта".
 
 К заявке, которая дублирует новую заявку, добавляется приватный комментарий с описанием дублирующей заявки.
 
@@ -38,11 +72,25 @@
 Чтобы пометить заявку как спам, выполните следующие действия:
 
 1. В меню мобильного приложения выберите **В МОЕЙ ОТВЕТСТВЕННОСТИ**.
-2. В разделе "Заявки" выберите "Новые". https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_1.png
-3. Откройте карточку заявки. В поле "Статус" нажмите плашку "Новая" (выделена цветом с шевроном) и выберите название целевого статуса "Закрыть" внизу экрана. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_4.png
-4. На экране "Изменение статуса" заполните поле "Код решения" — нажмите на поле и выберите на отдельном экране значение **Спам**. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_6.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_5.png
-5. На экране "Изменение статуса" нажмите на поле "Добавить в черный список" и на отдельном экране установите флажки, чтобы поместить отправителя, тему или содержание в черный список. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_9.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_10.png
-6. Нажмите (Android) или **Добавить** (iOS) на верхней панели экрана "Изменение статуса". На экране отобразится сообщение "Статус успешно изменен". Обработка новой заявки прекращается и заявка переходит в статус "Закрыта".
+2. В разделе "Заявки" выберите "Новые".
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_1.png
+3. Откройте карточку заявки.
+
+   В поле "Статус" нажмите плашку "Новая" (выделена цветом с шевроном) и выберите название целевого статуса "Закрыть" внизу экрана.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_4.png
+4. На экране "Изменение статуса" заполните поле "Код решения" — нажмите на поле и выберите на отдельном экране значение **Спам**.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_6.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_5.png
+5. На экране "Изменение статуса" нажмите на поле "Добавить в черный список" и на отдельном экране установите флажки, чтобы поместить отправителя, тему или содержание в черный список.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_9.pnghttps://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_10.png
+6. Нажмите (Android) или **Добавить** (iOS) на верхней панели экрана "Изменение статуса".
+
+   На экране отобразится сообщение "Статус успешно изменен".
+
+   Обработка новой заявки прекращается и заявка переходит в статус "Закрыта".
 
 В дальнейшем заявки с такой же темой, описанием или от этого же отправителя, которые уже были помещены в черные списки, регистрироваться не будут.
 
@@ -51,16 +99,30 @@
 Чтобы начать работу с заявкой, выполните следующие действия:
 
 1. В меню мобильного приложения выберите **В МОЕЙ ОТВЕТСТВЕННОСТИ**.
-2. В разделе "Заявки" выберите "Новые" или "Новые на команде". https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_11.png
-3. Откройте карточку заявки. В поле "Статус" нажмите плашку "Новая" (выделена цветом с шевроном) и выберите название целевого статуса **В работу** внизу экрана. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_4.png На экране отобразится сообщение "Статус успешно изменен".
+2. В разделе "Заявки" выберите "Новые" или "Новые на команде".
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_11.png
+3. Откройте карточку заявки.
+
+   В поле "Статус" нажмите плашку "Новая" (выделена цветом с шевроном) и выберите название целевого статуса **В работу** внизу экрана.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_4.png
+
+   На экране отобразится сообщение "Статус успешно изменен".
 
 ### Подписаться на заявку
 
 Чтобы подписаться на заявку и получать оповещения о событиях, связанных с заявкой, выполните следующие действия:
 
 1. В меню мобильного приложения выберите **В МОЕЙ ОТВЕТСТВЕННОСТИ** или **МОИ АКТИВНОСТИ**.
-2. В разделе "Заявки" выберите список заявок. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_11.png
-3. Откройте меню действий с объектом и выберите **Подписаться**. Меню действий с объектом можно открыть из списка объектов или из карточки объекта. https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_51.png
+2. В разделе "Заявки" выберите список заявок.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/inc_01_11.png
+3. Откройте меню действий с объектом и выберите **Подписаться**.
+
+   Меню действий с объектом можно открыть из списка объектов или из карточки объекта.
+
+   https://itsm365.com/documents_supportnew/Content/Resources/Images/mobile/add_51.png
 
 Чтобы отписаться от оповещений о событиях, связанных с заявкой, выберите список заявок, откройте меню действий с объектом и выберите "Отписаться".
 

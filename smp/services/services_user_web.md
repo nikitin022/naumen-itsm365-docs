@@ -16,11 +16,25 @@
 
 Чтобы создать запрос:
 
-1. Нажмите кнопку для создания запроса в меню или на панели быстрого доступа. https://itsm365.com/smp/Content/Resources/Images/services/services_web_create.png На экране откроется вкладка с витриной услуг на карточке текущего сотрудника.
-2. Выберите соглашение или популярную услугу из представленных на витрине или воспользуйтесь поиском. https://itsm365.com/smp/Content/Resources/Images/services/services_web_1.png
-3. После выбора соглашения выберите услугу. https://itsm365.com/smp/Content/Resources/Images/services/services_web_2.png
-4. После выбора услуги выберите тип запроса. https://itsm365.com/smp/Content/Resources/Images/services/services_web_3.png
-5. На открывшейся форме добавления запроса укажите тему запроса. Поля "Соглашение /Услуга" и "Тип запроса" уже заполнены. https://itsm365.com/smp/Content/Resources/Images/services/services_web_4.png
+1. Нажмите кнопку для создания запроса в меню или на панели быстрого доступа.
+
+   https://itsm365.com/smp/Content/Resources/Images/services/services_web_create.png
+
+   На экране откроется вкладка с витриной услуг на карточке текущего сотрудника.
+2. Выберите соглашение или популярную услугу из представленных на витрине или воспользуйтесь поиском.
+
+   https://itsm365.com/smp/Content/Resources/Images/services/services_web_1.png
+3. После выбора соглашения выберите услугу.
+
+   https://itsm365.com/smp/Content/Resources/Images/services/services_web_2.png
+4. После выбора услуги выберите тип запроса.
+
+   https://itsm365.com/smp/Content/Resources/Images/services/services_web_3.png
+5. На открывшейся форме добавления запроса укажите тему запроса.
+
+   Поля "Соглашение /Услуга" и "Тип запроса" уже заполнены.
+
+   https://itsm365.com/smp/Content/Resources/Images/services/services_web_4.png
 6. Нажмите **Сохранить** на форме добавления.
 
 Результат действия

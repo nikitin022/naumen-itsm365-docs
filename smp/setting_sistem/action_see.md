@@ -19,9 +19,19 @@
 
 Чтобы просмотреть внешний вид оповещения/уведомления и его исходный код, выполните следующие действия:
 
-1. Нажмите ссылку **открыть предпросмотр** на форме добавления или редактирования действия по событию. https://itsm365.com/smp/Content/Resources/Images/dps/dps_not_add_pr1.png В левой части формы развернется блок предварительного просмотра. https://itsm365.com/smp/Content/Resources/Images/dps/dps_not_add_pr2.png
-2. Нажмите в блоке предварительного просмотра ссылку **посмотреть исходный код** для просмотра исходного кода оповещения. https://itsm365.com/smp/Content/Resources/Images/dps/dps_not_add_pr3.png
-3. Нажмите ссылку **закрыть предпросмотр** или крестик, чтобы свернуть блок предварительного просмотра. https://itsm365.com/smp/Content/Resources/Images/dps/dps_not_add_pr4.png
+1. Нажмите ссылку **открыть предпросмотр** на форме добавления или редактирования действия по событию.
+
+   https://itsm365.com/smp/Content/Resources/Images/dps/dps_not_add_pr1.png
+
+   В левой части формы развернется блок предварительного просмотра.
+
+   https://itsm365.com/smp/Content/Resources/Images/dps/dps_not_add_pr2.png
+2. Нажмите в блоке предварительного просмотра ссылку **посмотреть исходный код** для просмотра исходного кода оповещения.
+
+   https://itsm365.com/smp/Content/Resources/Images/dps/dps_not_add_pr3.png
+3. Нажмите ссылку **закрыть предпросмотр** или крестик, чтобы свернуть блок предварительного просмотра.
+
+   https://itsm365.com/smp/Content/Resources/Images/dps/dps_not_add_pr4.png
 
 ---
 

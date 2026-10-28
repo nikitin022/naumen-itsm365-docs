@@ -417,7 +417,28 @@ def generateBoard(KanboardConfiguration configuration, KanboardTaskPropertiesExt
 
 Возможные изменения:
 
-- переопределить соответствие между параметрами приложения и атрибутами объектов SMP. Для уменьшения объема кода можно выносить общие части extractor в переменную. Далее просто переопределять нужные свойства/// @Field def defaultSmrmTaskPropertiesExtractorBuilder = KanboardTaskPropertiesExtractor.builder() .id({t->t?.UUID}) // Идентификатор объекта, тип String .title({t->t?.shortDescr}) // Тема объекта, тип String .description({t->api.string?.htmlToText(t?.descriptionRTF)}) // Описание объекта - тип String .deadline({t->t?.deadLineTime}) // Регламентное время решения - тип Date .status({t->t?.state}) // Статус объекта - в разрезе статусов это код статуса, в разрезе любых других атрибутов это строковое представление, которое будет передано в REST-запросе на редактирование при переносе объекта в колонку .assigneeTitle({t->t?.responsible?.title}) // Имя ответственного - тип String .assigneeAvatarUrl({t ->t.responsible?.getMain()?.hasProperty('image') && !t?.responsible?.image?.isEmpty() ? generateFileDownloadUrl(t?.responsible?.image[0].UUID) : ''}) // Аватарка ответственного - ссылка на файл изображения .categoryTitle({t->t?.system_icon?.title}) // Название иконки - тип String .categoryColor({t->t?.priority?.color?.string ?: ''}) // Цвет бокоовой плашки элемента - тип String .categoryIconUrl({t->generateFileDownloadUrl(t?.system_icon ? t?.system_icon?.icon[0]?.UUID : null)}) // Иконка - ссылка на файл изображения .priorityColor { it.priority?.color } // Цвет приоритета - тип String .priorityTitle { it.priority?.title } // Наименование приоритета - тип String @Field KanboardTaskPropertiesExtractor smrmTaskPropertiesExtractor = defaultSmrmTaskPropertiesExtractorBuilder.build()
+- переопределить соответствие между параметрами приложения и атрибутами объектов SMP.
+
+  Для уменьшения объема кода можно выносить общие части extractor в переменную. Далее просто переопределять нужные свойства/
+
+  ```python
+  // 
+  @Field def defaultSmrmTaskPropertiesExtractorBuilder = KanboardTaskPropertiesExtractor.builder()
+    .id({t->t?.UUID}) // Идентификатор объекта, тип String
+    .title({t->t?.shortDescr}) // Тема объекта, тип String
+    .description({t->api.string?.htmlToText(t?.descriptionRTF)}) // Описание объекта - тип String
+    .deadline({t->t?.deadLineTime}) // Регламентное время решения - тип Date
+    .status({t->t?.state}) // Статус объекта - в разрезе статусов это код статуса, в разрезе любых других атрибутов это строковое представление, которое будет передано в REST-запросе на редактирование при переносе объекта в колонку
+    .assigneeTitle({t->t?.responsible?.title}) // Имя ответственного - тип String
+    .assigneeAvatarUrl({t ->t.responsible?.getMain()?.hasProperty('image') && !t?.responsible?.image?.isEmpty() ? generateFileDownloadUrl(t?.responsible?.image[0].UUID)
+        : ''}) // Аватарка ответственного - ссылка на файл изображения
+    .categoryTitle({t->t?.system_icon?.title}) // Название иконки - тип String
+    .categoryColor({t->t?.priority?.color?.string ?: ''}) // Цвет бокоовой плашки элемента - тип String
+    .categoryIconUrl({t->generateFileDownloadUrl(t?.system_icon ? t?.system_icon?.icon[0]?.UUID : null)}) // Иконка - ссылка на файл изображения
+    .priorityColor { it.priority?.color } // Цвет приоритета - тип String
+    .priorityTitle { it.priority?.title } // Наименование приоритета - тип String
+  @Field KanboardTaskPropertiesExtractor smrmTaskPropertiesExtractor = defaultSmrmTaskPropertiesExtractorBuilder.build()
+  ```
 
 ---
 

@@ -11,7 +11,10 @@
 
 Для работы сертификатом сервиса, подписанным доверенным корневым удостоверяющим центром, в точке конфигурации подключения к сервису укажите:
 
-- использование SSL: https (вместо http) — для обращения к HTTPs-сервису из скрипта; ldaps (вместо ldap) — для импорта или аутентификации в LDAP).
+- использование SSL:
+
+  - https (вместо http) — для обращения к HTTPs-сервису из скрипта;
+  - ldaps (вместо ldap) — для импорта или аутентификации в LDAP).
 - соответствующий порт.
 
 Список доверенных центров сертификации составляется компанией Oracle и содержится в Java TrustStore. Команда для просмотра списка:
@@ -28,8 +31,18 @@
 
 1. Загрузите на сервер сертификат в нешифрованном (plain-text) формате.
 2. Скопируйте стандартный truststore $JAVA_HOME/lib/security/cacerts в каталог /conf/ приложения Naumen SMP, переименовав его в naumen.keystore
-3. Проимпортируйте сертификат в хранилище командой: /path/to/naumen/java/bin/keytool -import -alias naumen-ssl -file %certificateName%.cer -keystore /path/to/naumen/conf/naumen.keystore При этом будет задан вопрос о пароле для хранилища. Стандартный пароль для хранилища cacerts - "changeit". В опции alias можно задать любое имя сертификата для упрощения его идентификации в хранилище в будущем.
-4. Полученный файл naumen.keystore подключите к приложению. Для этого добавить в параметры запуска Tomcat следующие java опции: -Djavax.net.ssl.trustStore=/path/to/naumen/conf/naumen.keystore -Djavax.net.ssl.trustStoreType=jks
+3. Проимпортируйте сертификат в хранилище командой:
+
+   /path/to/naumen/java/bin/keytool -import -alias naumen-ssl -file %certificateName%.cer -keystore /path/to/naumen/conf/naumen.keystore
+
+   При этом будет задан вопрос о пароле для хранилища. Стандартный пароль для хранилища cacerts - "changeit".
+
+   В опции alias можно задать любое имя сертификата для упрощения его идентификации в хранилище в будущем.
+4. Полученный файл naumen.keystore подключите к приложению. Для этого добавить в параметры запуска Tomcat следующие java опции:
+
+   -Djavax.net.ssl.trustStore=/path/to/naumen/conf/naumen.keystore
+
+   -Djavax.net.ssl.trustStoreType=jks
 5. Перезапустите сервис Tomcat.
 
 ---

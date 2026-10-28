@@ -19,9 +19,17 @@ groupList и lvmSubject являются контекстными перемен
 
 Примеры скриптов для сортировки:
 
-1. Сортировка объектов по UUID: return groupList.sort()
-2. Сортировка объектов по дате создания: return groupList.toSorted{utils.get(it).creationDate}
-3. Сортировка по любому не ссылочному атрибуту: return groupList.toSorted{utils.get(it).attrName} где attrName – название атрибута.
+1. Сортировка объектов по UUID:
+
+   return groupList.sort()
+2. Сортировка объектов по дате создания:
+
+   return groupList.toSorted{utils.get(it).creationDate}
+3. Сортировка по любому не ссылочному атрибуту:
+
+   return groupList.toSorted{utils.get(it).attrName}
+
+   где attrName – название атрибута.
 
 #### Метод для фильтрации и сортировки вертикальных групп
 
@@ -36,7 +44,11 @@ groupToObjectCount и lvmSubject являются контекстными пе�
 
 Метод возвращает коллекцию вертикальных групп в нужном порядке.
 
-- Метод возвращает ['UUID$11']. Иерархия вверх вертикальных групп объекта А = ['UUID$111', 'UUID$11', 'UUID$1']. На схеме группа с UUID = 'UUID$11' будет считаться вертикальной группой объекта А.
+- Метод возвращает ['UUID$11'].
+
+  Иерархия вверх вертикальных групп объекта А = ['UUID$111', 'UUID$11', 'UUID$1'].
+
+  На схеме группа с UUID = 'UUID$11' будет считаться вертикальной группой объекта А.
 - Если ни одного UUID из иерархии не найдено, то вертикальной группой считается самый нижний в иерархии объект.
 - Если в возвращаемой коллекции присутствует более одного UUID из иерархии, то вертикальной группой считается объект, находящийся НИЖЕ по иерархии.
 
@@ -80,12 +92,48 @@ return []
 
 Примеры:
 
-1. Проверка на принадлежность к какому-либо классу (в примере cmdbObject) с помощью строкового значения FQN Copy `toFilter.findAll { String fqn = it.metaClass.toString() if(fqn.startsWith('virtualEntity$ipAddress')){ return true } else { return true } }`
-2. Проверка на принадлежность к некоторому набору типов( фильтрация применяется только к объявленным в коллекции типам). Copy `//Перечисление фильтруемых типов Collection applicableFqns = ['cmdbObject$physicalServer', 'cmdbObject$software', 'cmdbObject$hardware', 'cmdbObject$CI'] //Проверка на принадлежность фильтруемого объекта к фильтруемым типам if (fqn in applicableFqns) { //описание логики фильтра } else { return true } } }`
-3. Проверка на принадлежность к классу и неравенство определенным типам с помощью строкового значения FQN Copy `//Перечисление типов, которые не подлежат фильтрации Collection inapplicableFqns = ['cmdbObject$physicalServer', 'cmdbObject$software', 'cmdbObject$hardware', 'cmdbObject$CI'] //Проверка на тип класса cmdbObject и непринадлежность к нефильтруемым типам. if(fqn.startsWith('cmdbObject') && !(fqn in inapplicableFqns)) { //описание логики фильтра } else { return true } } }`
-4. Проверка на принадлежность к какому-либо классу (в примере cmdbObject) (пример 1), используя объект метакласса api.metainfo. Copy `//Проверка на принадлежность к типам cmdbObject api.metainfo.getTypes(...) может не работать на типы класса if(objMetaClass in api.metainfo.getTypes('cmdbObject')) { //описание логики фильтрации } else { return false } } }`
-5. Проверка на принадлежность к некоторому набору типов, фильтрация применяется только к объявленным в коллекции типам (пример 2), используя объект метакласса. Copy `//Перечисление фильтруемых типов Collection applicableMetaClasses = [api.metainfo.getMetaClass('cmdbObject$physicalServer'), api.metainfo.getMetaClass('cmdbObject$software') ] //Проверка на принадлежность фильтруемого объекта к фильтруемым типам if(objMetaClass in applicableMetaClasses) { //описание логики фильтрации } else { return false } } }`
-6. Проверка на принадлежность к классу и неравенство определенным типам (пример 3), используя объект метакласса Copy `//Перечисление фильтруемых типов Collection inapplicableMetaClasses = [api.metainfo.getMetaClass('cmdbObject$physicalServer'), api.metainfo.getMetaClass('cmdbObject$software')] //Проверка на тип класса cmdbObject и непринадлежность к нефильтруемым типам. if(!(objMetaClass in inapplicableMetaClasses) && objMetaClass in api.metainfo.getTypes('cmdbObject')) { //описание логики фильтрации } else { return false } } }`
+1. Проверка на принадлежность к какому-либо классу (в примере cmdbObject) с помощью строкового значения FQN
+
+   Copy
+
+   ```text
+   toFilter.findAll {              String fqn = it.metaClass.toString()        if(fqn.startsWith('virtualEntity$ipAddress')){             return true        }        else       {             return true        }    }
+   ```
+2. Проверка на принадлежность к некоторому набору типов( фильтрация применяется только к объявленным в коллекции типам).
+
+   Copy
+
+   ```text
+   //Перечисление фильтруемых типов        Collection applicableFqns = ['cmdbObject$physicalServer',                                     'cmdbObject$software',                                     'cmdbObject$hardware',                                     'cmdbObject$CI']//Проверка на принадлежность фильтруемого объекта к фильтруемым типам        if (fqn in applicableFqns)        {            //описание логики фильтра        }        else        {            return true        }    }}
+   ```
+3. Проверка на принадлежность к классу и неравенство определенным типам с помощью строкового значения FQN
+
+   Copy
+
+   ```text
+   //Перечисление типов, которые не подлежат фильтрации                Collection inapplicableFqns = ['cmdbObject$physicalServer',                                               'cmdbObject$software',                                               'cmdbObject$hardware',                                               'cmdbObject$CI']//Проверка на тип класса cmdbObject и непринадлежность к нефильтруемым типам.        if(fqn.startsWith('cmdbObject') && !(fqn in inapplicableFqns))        {            //описание логики фильтра        }        else        {            return true        }    }}
+   ```
+4. Проверка на принадлежность к какому-либо классу (в примере cmdbObject) (пример 1), используя объект метакласса api.metainfo.
+
+   Copy
+
+   ```text
+   //Проверка на принадлежность к типам cmdbObject api.metainfo.getTypes(...) может не работать на типы класса        if(objMetaClass in api.metainfo.getTypes('cmdbObject'))        {            //описание логики фильтрации        }        else        {            return false        }    }}
+   ```
+5. Проверка на принадлежность к некоторому набору типов, фильтрация применяется только к объявленным в коллекции типам (пример 2), используя объект метакласса.
+
+   Copy
+
+   ```text
+   //Перечисление фильтруемых типов        Collection applicableMetaClasses = [api.metainfo.getMetaClass('cmdbObject$physicalServer'),                                            api.metainfo.getMetaClass('cmdbObject$software')        ]//Проверка на принадлежность фильтруемого объекта к фильтруемым типам        if(objMetaClass in applicableMetaClasses)        {            //описание логики фильтрации        }        else        {            return false        }    }}
+   ```
+6. Проверка на принадлежность к классу и неравенство определенным типам (пример 3), используя объект метакласса
+
+   Copy
+
+   ```text
+   //Перечисление фильтруемых типов        Collection inapplicableMetaClasses = [api.metainfo.getMetaClass('cmdbObject$physicalServer'),                                              api.metainfo.getMetaClass('cmdbObject$software')]//Проверка на тип класса cmdbObject и непринадлежность к нефильтруемым типам.        if(!(objMetaClass in inapplicableMetaClasses) && objMetaClass in api.metainfo.getTypes('cmdbObject'))        {            //описание логики фильтрации        }        else        {            return false        }    }}
+   ```
 
 ---
 

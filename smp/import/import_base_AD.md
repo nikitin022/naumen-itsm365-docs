@@ -59,7 +59,11 @@
 Если параметр mode:
 
 - CREATE, то в атрибут "Картинка пользователя" (image) записывается картинка (картинки) из атрибута thumbnailPhoto.
-- UPDATE, то картинки в атрибутах "Картинка пользователя" (image) и thumbnailPhoto сравниваются: если картинки в атрибутах одинаковые, то картинка не заменяется;если атрибут "Картинка пользователя" (image) пуст или картинки отличаются, то в атрибут "Картинка пользователя" (image) записывается картинка (картинки) из атрибута thumbnailPhoto;если атрибут "Картинка пользователя" (image) не пуст, а атрибут thumbnailPhoto пуст, то поведение определяется конвертером [<ad-image-converter>](config_file_converter.md) (параметр eraseOld).
+- UPDATE, то картинки в атрибутах "Картинка пользователя" (image) и thumbnailPhoto сравниваются:
+
+  - если картинки в атрибутах одинаковые, то картинка не заменяется;
+  - если атрибут "Картинка пользователя" (image) пуст или картинки отличаются, то в атрибут "Картинка пользователя" (image) записывается картинка (картинки) из атрибута thumbnailPhoto;
+  - если атрибут "Картинка пользователя" (image) не пуст, а атрибут thumbnailPhoto пуст, то поведение определяется конвертером [<ad-image-converter>](config_file_converter.md) (параметр eraseOld).
 
 Импорт логина сотрудника
 
@@ -82,7 +86,9 @@
 
 Правила формирования логина сотрудника при импорте в зависимости от параметров тега <column>:
 
-- Если src-key=sAMAccountName и значения параметров name и login совпадают, то логин будет формироваться как sAMAccountName+@+доменное имя. Доменное имя определяется параметром domain тега [<ldap-data-source>](config_file_data-source.md) и может быть частичным или полным в зависимости от значения параметра full_domain.
+- Если src-key=sAMAccountName и значения параметров name и login совпадают, то логин будет формироваться как sAMAccountName+@+доменное имя.
+
+  Доменное имя определяется параметром domain тега [<ldap-data-source>](config_file_data-source.md) и может быть частичным или полным в зависимости от значения параметра full_domain.
 - Если src-key=sAMAccountName указан, но значение параметра name отличается от значения параметра login, то логин будет формироваться как sAMAccountName (без домена).
 
 #### Особенности загрузки даты из AD
@@ -111,18 +117,57 @@ Copy
 
 Предопределенные параметры конфигурации [<parameter>](config_file_parameter.md):
 
-- **importRootUUID** — UUID корневого объекта в SMP, в иерархии которого необходима архивация объектов, не участвующих в импорте. Используется в параметре hierarchy-root (тег [<remove-customizer>](config_file_customizer.md)). <parameter name="importRootUUID">root$101</parameter> где root$101 — уровень компании, архивировать все объекты в компании, не участвующие в импорте.
-- **rootDN** — код отдела, являющегося корневым отделом импорта из Active Directory <parameter name="rootDN">DC=bank,DC=ru</parameter>
-- **metaClass** — код метакласса импортируемых объектов в SMP: <parameter name="MetaClass">ou$ou</parameter>
-- **idHolder** — код атрибута объекта, в котором хранится внешний идентификатор в SMP: <parameter name="IdHolder">objectGUID</parameter>
+- **importRootUUID** — UUID корневого объекта в SMP, в иерархии которого необходима архивация объектов, не участвующих в импорте. Используется в параметре hierarchy-root (тег [<remove-customizer>](config_file_customizer.md)).
+
+  <parameter name="importRootUUID">root$101</parameter>
+
+  где root$101 — уровень компании, архивировать все объекты в компании, не участвующие в импорте.
+- **rootDN** — код отдела, являющегося корневым отделом импорта из Active Directory
+
+  <parameter name="rootDN">DC=bank,DC=ru</parameter>
+- **metaClass** — код метакласса импортируемых объектов в SMP:
+
+  <parameter name="MetaClass">ou$ou</parameter>
+- **idHolder** — код атрибута объекта, в котором хранится внешний идентификатор в SMP:
+
+  <parameter name="IdHolder">objectGUID</parameter>
 
 Расширения базовой конфигурации
 
 Расширения базовой конфигурации:
 
-- Исключение при импорте из AD определенных узлов с отделами и сотрудниками. Copy `<!-- distingushedName (DN), которые будут проигнорированы (они и все вложенные объекты не будут проимпортированы). --> <!-- <parameter name="ignoredOU1">OU=Builtin,DC=bank,DC=ru</parameter> --> <!-- <parameter name="ignoredOU2">OU=Class,DC=bank,DC=ru</parameter> --> <ldap-data-source id-column="objectGUID" check-user-disabled="false" import-root="true" full-domain="true" "> <ignored-postfix>${ignoredOU1}</ignored-postfix> <!-- Не будут импортированы все объекты, чей DN заканчивается одной из строк.--> <!-- В перечислении недопустимы лишние пробелы до и после запятых.--> <!-- <ignored-postfix>${ignoredOU1}</ignored-postfix> --> <!-- <ignored-postfix>${ignoredOU2}</ignored-postfix> --> </ldap-data-source>`
-- Импорт отделов и/или сотрудников нескольких типов. Для импорта отделов и/или сотрудников разных типов используется script-metaclass-resolver. При использовании script-metaclass-resolver, необходимо удалить или закомментировать constant-metaclass-resolver. Copy `<script-metaclass-resolver mime-type="application/x-groovy"> <![CDATA[ def MAP = [ 'Клиент' : 'employee$client', 'Сотрудник' : 'employee$employee' ]; def typeValue = MAP[item.properties.type.trim()]; if(!typeValue) { ctx.getLogger().error("script-metaclass-resolver. can't find value by '${item.properties.type}'"); } return typeValue ]]> </script-metaclass-resolver>` `<!-- <script-metaclass-resolver><![CDATA[ --> <!-- def caseCode; --> <!-- //Определяем код типа отдела по какому-нибудь правилу --> <!-- return 'ou$' + caseCode; --> <!-- ]]> </script-metaclass-resolver> -->`
-- Импорт отделов и сотрудников из нескольких корневых отделов одного источника. Для импорта необходимо: указать каждый отдел (OU) в теге <parameter> (вложен в <config>) в отдельном параметре; указать каждый параметр в теге <root-element> для каждого тега <ldap-data-source>. Copy `<!-- Задает код отдела являющегося корневым отделом импорта --> <parameter name="rootDN">OU=First,OU=Partners,OU=ServiceAccounts,DC=domain,DC=local</parameter> <parameter name="rootDN2">OU=Second,OU=Users,OU=ServiceAccounts,DC=domain,DC=local</parameter> ... <!-- Импорт отделов --> <class name="ou" threads-number="1"> ... <ldap-data-source> ... <root-element>${rootDN}</root-element> <root-element>${rootDN2}</root-element> ... </ldap-data-source> ... </class> <!-- Импорт сотрудников --> <class name="employee" threads-number="1"> ... <ldap-data-source> ... <root-element>${rootDN}</root-element> <root-element>${rootDN2}</root-element> ... </ldap-data-source> ... </class>`
+- Исключение при импорте из AD определенных узлов с отделами и сотрудниками.
+
+  Copy
+
+  ```groovy
+  <!-- distingushedName (DN), которые будут проигнорированы (они и все вложенные объекты не будут проимпортированы). --><!-- <parameter name="ignoredOU1">OU=Builtin,DC=bank,DC=ru</parameter> --><!-- <parameter name="ignoredOU2">OU=Class,DC=bank,DC=ru</parameter> --><ldap-data-source id-column="objectGUID" check-user-disabled="false" import-root="true" full-domain="true" "><ignored-postfix>${ignoredOU1}</ignored-postfix> <!-- Не будут импортированы все объекты, чей DN заканчивается одной из строк.--><!-- В перечислении недопустимы лишние пробелы до и после запятых.--><!-- <ignored-postfix>${ignoredOU1}</ignored-postfix> --><!-- <ignored-postfix>${ignoredOU2}</ignored-postfix> --></ldap-data-source>
+  ```
+- Импорт отделов и/или сотрудников нескольких типов. Для импорта отделов и/или сотрудников разных типов используется script-metaclass-resolver.
+
+  При использовании script-metaclass-resolver, необходимо удалить или закомментировать constant-metaclass-resolver.
+
+  Copy
+
+  ```groovy
+  <script-metaclass-resolver mime-type="application/x-groovy">   <![CDATA[       def MAP = [           'Клиент' : 'employee$client',           'Сотрудник' : 'employee$employee'       ];       def typeValue = MAP[item.properties.type.trim()];       if(!typeValue)       {           ctx.getLogger().error("script-metaclass-resolver. can't find value by '${item.properties.type}'");       }       return typeValue   ]]>  </script-metaclass-resolver>
+  ```
+
+  ```groovy
+  <!-- <script-metaclass-resolver><![CDATA[ --><!-- def caseCode; --><!-- //Определяем код типа отдела по какому-нибудь правилу --><!-- return 'ou$' + caseCode; --><!-- ]]></script-metaclass-resolver> -->
+  ```
+- Импорт отделов и сотрудников из нескольких корневых отделов одного источника.
+
+  Для импорта необходимо:
+
+  - указать каждый отдел (OU) в теге <parameter> (вложен в <config>) в отдельном параметре;
+  - указать каждый параметр в теге <root-element> для каждого тега <ldap-data-source>.
+
+  Copy
+
+  ```groovy
+  <!-- Задает код отдела являющегося корневым отделом импорта --><parameter name="rootDN">OU=First,OU=Partners,OU=ServiceAccounts,DC=domain,DC=local</parameter><parameter name="rootDN2">OU=Second,OU=Users,OU=ServiceAccounts,DC=domain,DC=local</parameter>...<!-- Импорт отделов --><class name="ou" threads-number="1">...        <ldap-data-source>...            <root-element>${rootDN}</root-element>            <root-element>${rootDN2}</root-element>...</ldap-data-source>...</class>     <!-- Импорт сотрудников -->    <class name="employee" threads-number="1">...        <ldap-data-source>...            <root-element>${rootDN}</root-element>            <root-element>${rootDN2}</root-element>...</ldap-data-source>...</class>
+  ```
 
 Пример базовой конфигурации импорта отделов и сотрудников из AD
 
